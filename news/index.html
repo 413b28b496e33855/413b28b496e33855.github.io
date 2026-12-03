@@ -14,7 +14,12 @@
   html, body { margin:0; background:var(--bg); color:var(--fg); }
   body { font: 16px/1.6 ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; padding:3rem 2rem; }
   main { max-width: 44rem; margin: 0 auto; }
-  nav { margin-bottom: 2rem; }
+  nav.site { display:flex; flex-wrap:wrap; gap:.25rem 1.5ch; align-items:baseline; margin-bottom: 2rem; padding-bottom:.75rem; border-bottom:1px solid var(--line); }
+  nav.site a { color: var(--dim); }
+  nav.site a:hover { color: var(--accent); }
+  nav.site a.home { color: var(--fg); font-weight:600; margin-right:1ch; letter-spacing:.06em; }
+  nav.site a.home span, nav.site a[aria-current] { color: var(--accent); }
+  nav.site a[aria-current] { border-bottom-color: var(--accent); }
   h1 { font-size: 2rem; letter-spacing: .06em; margin: 0 0 .25rem; font-weight: 600; }
   h1 span { color: var(--accent); }
   .tag { color: var(--dim); margin: 0 0 2rem; }
@@ -36,7 +41,7 @@
 </head>
 <body>
 <main>
-  <nav><a href="/">← 0c0</a></nav>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/bench/">bench</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
   <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->2 days, 20 stories<!-- /NEWS:COUNT --></span></p>
 
