@@ -38,9 +38,75 @@
 <main>
   <nav><a href="/">← 0c0</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->1 day, 10 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->2 days, 20 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-03">
+  <h2><a href="#2026-12-03">2026-12-03</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/03/10-spi2hdmi-module-lets-you-connect-microcontrollers-to-hdmi-monitors-and-tvs/" rel="noopener noreferrer">Sipeed SPI2HDMI: a $10 FPGA module lets any SPI microcontroller drive an HDMI screen</a></h3>
+      <p class="src">CNX Software · 2026-12-03</p>
+      <p>Sipeed's SPI2HDMI is a small module built on a Gowin GW1NSR-LV4C FPGA that lets a microcontroller with SPI output video to an HDMI monitor or TV. CNX Software reports that the SPI side accepts ILI9341 display-controller commands, so existing SPI LCD drivers can be reused. Output reaches 640x480 at 60 Hz or 1280x720 at 30 Hz, with 48 kHz 16-bit mono audio, over SPI at up to 80 MHz or QSPI at up to 40 MHz. Demos include an ESP32-S3, a CH32V004 and an 8-pin STC8 chip.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://blog.arduino.cc/2026/12/02/arduino-ventuno-q-now-runs-debian-the-first-beta-is-here/" rel="noopener noreferrer">Arduino VENTUNO Q gets a first public Debian 13 beta image</a></h3>
+      <p class="src">Arduino Blog · 2026-12-02</p>
+      <p>Arduino has released a first beta of a Debian 13 "trixie" arm64 image for its VENTUNO Q board. According to Arduino, the kernel includes board support for Wi-Fi 6, Bluetooth 5.3, 2.5 Gb Ethernet, HDMI output, USB 3.2 and M.2 NVMe. The beta also provides the Arduino Bridge, flashing of the board's microcontroller from the Linux side, NPU and GPU acceleration, and flashing directly from the command line. Arduino says known issues are tracked in the release notes and will be updated as the beta progresses.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/allenai/molmo3" rel="noopener noreferrer">Ai2 releases Molmo 3, open 4B and 8B vision-language models with depth and 3D grounding</a></h3>
+      <p class="src">Hugging Face Blog (Ai2) · 2026-12-03</p>
+      <p>Ai2 has released Molmo 3, a vision-language model family in 4B and 8B sizes with open weights, training data and code. Ai2 says the models can estimate distances, identify surface orientation and match the same point across camera views, including recognizing when it is hidden. On its Depth-Eval benchmark Ai2 reports a score of 83.0 for Molmo 3 8B against 62.0 for Gemini 4 Argon. The release includes a vLLM implementation supporting the pointing and segmentation heads, plus 11 new datasets and 11 benchmarks.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/qvac/visionpsy2-blog" rel="noopener noreferrer">VisionPsy2: sub-1B vision-language models built to run on phones</a></h3>
+      <p class="src">Hugging Face Blog (Tether AI Research) · 2026-12-03</p>
+      <p>Tether AI Research has released VisionPsy2-850M and VisionPsy2-490M, small vision-language models aimed at on-device use. The team reports that the 850M model answers in under 4 seconds using 1.2 GB of memory on a Galaxy S26+, and that the 490M model keeps 88% of its performance with 0.8 GB. The 490M model was pruned from Qwen3.5-0.8B, cutting 44% of its parameters, and the developers say it still outscores the original. Both models now support multi-image and multi-turn input.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://securityonline.info/mitel-micollab-mivb-svi-zero-day-exploited/" rel="noopener noreferrer">Mitel warns of actively exploited, unpatched MiCollab and MiVB SVI vulnerabilities</a></h3>
+      <p class="src">SecurityOnline · 2026-12-03</p>
+      <p>Mitel warned on December 2 in advisory MISA-2026-0015 that vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) are being actively exploited. According to SecurityOnline, no patch or CVE IDs exist yet, and Mitel is offering hardening scripts that it says will disrupt some product functions. NHS England Digital also issued alert CC-4908 on the activity. The report suggests reviewing logs for new files under <code>/pictures/</code> and unexpected outbound HTTPS traffic.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/" rel="noopener noreferrer">pCloud Pass breach exposed encrypted password vaults and account emails</a></h3>
+      <p class="src">BleepingComputer · 2026-12-02</p>
+      <p>pCloud has told pCloud Pass users that attackers who reached its systems on November 27 could see account email addresses and fully encrypted copies of vault data. The company says vaults are encrypted client-side with master passwords it never receives, and that it stopped the attack within hours, fixed the vulnerability and signed out all sessions. BleepingComputer notes that encrypted LastPass vaults stolen in 2022 were later cracked offline, and advises changing reused master passwords and rotating critical credentials.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Linux-5.10-5.15-LTS-EOL" rel="noopener noreferrer">Linux 5.10 and 5.15 LTS kernels reach end of life with thousands of unfixed CVEs</a></h3>
+      <p class="src">Phoronix · 2026-12-01</p>
+      <p>Greg Kroah-Hartman has marked the Linux 5.10 and 5.15 LTS branches end-of-life after six and five years of support, Phoronix reports. No further point releases will be issued, leaving Linux 6.1 and newer as the maintained LTS branches; 6.1 and 6.6 are due to reach end of life in December 2027. In the EOL commit, Kroah-Hartman counts 2,366 unfixed CVEs in 5.10.276 and 2,264 in 5.15.227 and urges users to move to a modern release.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://9to5linux.com/wireshark-5-0-open-source-network-protocol-analyzer-is-here-as-a-major-update" rel="noopener noreferrer">Wireshark 5.0 adds per-process packet capture, theming and a Lua debugger</a></h3>
+      <p class="src">9to5Linux · 2026-12-02</p>
+      <p>Wireshark 5.0 is a major release of the open-source network protocol analyzer. A new <code>--process-info</code> capture option records which process on the capturing host sent or received each packet, and <code>editcap --discard-process-info</code> strips that data before sharing. The release also adds a full theming system, a built-in Lua script debugger, nested configuration profiles, packet tagging and Zstandard-compressed capture files. 9to5Linux reports that the HTTP/3 dissector gained full reassembly and decompression.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/didymos-and-dimorphos-2" rel="noopener noreferrer">ESA's Hera images the flattened DART impact crater on asteroid Dimorphos</a></h3>
+      <p class="src">ESA · 2026-12-03</p>
+      <p>A new image from ESA's Hera mission picks out in shadow the crater left on Dimorphos by NASA's DART impact in 2022. ESA says the entire side of the 151-metre moonlet facing Didymos was turned into a flattened crater, with an ambiguous landform inside it that may be an elongated boulder. Hera is moving from a 25-30 km orbit to as close as 13 km next week, and plans to deploy two shoebox-sized CubeSats in January 2027 that may land.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/russia-ukraine-war-daylight-attacks-c46876006df0b3579938a48d934652c6" rel="noopener noreferrer">Third straight day of Russian daytime strikes on Ukraine kills four in Kyiv</a></h3>
+      <p class="src">AP News · 2026-12-03</p>
+      <p>A Russian strike on a shopping mall in Kyiv killed four people and wounded seven on Thursday, the city's military administration said, according to the Associated Press. The Interior Ministry said the death toll from Wednesday's attacks rose to 24, and AP reports at least 33 civilians killed over three days. AP says Russia is targeting Ukraine's power grid before winter and that strikes have damaged German and British diplomatic premises in Kyiv, while Moscow says it remains engaged in U.S.-led talks.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-02">
   <h2><a href="#2026-12-02">2026-12-02</a></h2>
   <ol>
