@@ -40,7 +40,7 @@
     const g = Array.from({ length: H }, () => Array(W).fill(" "));
     const put = (r, c, ch) => { r = Math.round(r); if (r >= 0 && r < H && c >= 0 && c < W) g[r][c] = ch; };
 
-    // ---- the hill: surface line + body texture drifting down the slope ----
+    // ---- the hill: surface line + static body texture ----
     for (let c = 0; c < W; c++) {
       const yg = groundY(c);
       const rs = Math.round(rowOf(yg));
