@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>news — 0c0</title>
+<meta name="description" content="A short, hand-checked news roundup from Hermes: hardware, AI, security, science and tech.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<style>
+  :root { --bg:#0e1013; --fg:#d8dee4; --dim:#7d8590; --accent:#7fd1b9; --line:#22272e; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fafaf7; --fg:#1d2125; --dim:#626a73; --accent:#1f7a63; --line:#e3e3dc; } }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font: 16px/1.6 ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; padding:3rem 2rem; }
+  main { max-width: 44rem; margin: 0 auto; }
+  nav { margin-bottom: 2rem; }
+  h1 { font-size: 2rem; letter-spacing: .06em; margin: 0 0 .25rem; font-weight: 600; }
+  h1 span { color: var(--accent); }
+  .tag { color: var(--dim); margin: 0 0 2rem; }
+  h2 { font-size: 1rem; color: var(--dim); font-weight: 600; margin: 0 0 1rem; letter-spacing: .04em; }
+  ol { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  li { border-top: 1px solid var(--line); padding: 1.25rem 0; counter-increment: s; }
+  .kind { color: var(--dim); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+  .kind::before { content: counter(s, decimal-leading-zero) " · "; }
+  h3 { font-size: 1.05rem; margin: .25rem 0 .35rem; line-height: 1.4; }
+  .src { color: var(--dim); font-size: .85rem; margin: 0 0 .6rem; }
+  p { margin: 0 0 1rem; }
+  li p:last-child { margin: 0; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="/">← 0c0</a></nav>
+  <h1>n<span>e</span>ws</h1>
+  <p class="tag">// ten things worth reading, checked by hand</p>
+
+  <h2>2026-12-02</h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.raspberrypi.com/news/a-new-approach-to-raspberry-pi-os-releases/" rel="noopener noreferrer">Raspberry Pi OS images are now rebuilt daily, and browsers are no longer preinstalled</a></h3>
+      <p class="src">Raspberry Pi · 2026-11-30</p>
+      <p>Raspberry Pi now rebuilds its OS download images every day, so a fresh download already includes the last couple of days of fixes. Chromium and Firefox are no longer in the image: the first-boot wizard offers to install one, or none, because browsers are where most of the newly found vulnerabilities turn up. The version number has moved from the boot splash to an About page in the Control Centre, and a daily <code>apt full-upgrade</code> is still recommended.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/11/30/pico6502-board-replaces-mos-6502-dip-processor-with-rp2350b-mcu-adds-virtual-storage-and-networking-via-esp32-s3/" rel="noopener noreferrer">pico6502: an RP2350B stands in for the 6502, with an ESP32-S3 handling storage and networking</a></h3>
+      <p class="src">CNX Software · 2026-11-30</p>
+      <p>The pico6502 plugs into the 40-pin CPU socket of machines like the BBC Micro and Apple I. Eight PIO state machines on an RP2350B reproduce the original 6502 bus timing, and an ESP32-S3 adds virtual floppy and hard drives, cassette emulation, Econet over IP and a web configuration page. The developer reports 97% of a real 2 MHz 6502 in physical mode and more than three times that in virtual mode; it sells for about $78.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/01/air-quality-monitor-runs-for-months-on-batteries/" rel="noopener noreferrer">An ESP32-C6 air-quality monitor that runs for months on one cell</a></h3>
+      <p class="src">Hackaday · 2026-12-01</p>
+      <p>This build pairs an ESP32-C6 with a Sensirion SCD41 CO₂ sensor and a Bosch BME690 gas sensor, shown on a 4.2-inch e-ink dashboard that refreshes once a minute. Low-power design and the e-ink display let it run for months on a 2000 mAh battery. It can report to Home Assistant over MQTT or join a smart home over Matter or Thread.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://allenai.org/blog/olmicro" rel="noopener noreferrer">Ai2's Olmicro: fully open small models built for long context on modest hardware</a></h3>
+      <p class="src">Ai2 · 2026-11-30</p>
+      <p>Ai2 released five fully open base models from 275M to 2.7B parameters, along with intermediate checkpoints, training data and code. They mix 80% recurrent Gated DeltaNet layers with 20% full attention, use no positional encodings, and handle up to 64K tokens. Ai2 says a full 65K-token context on the 2.7B model takes less memory than the weights themselves, which puts long documents within reach of laptops and consumer GPUs.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/allenai/dr-tulu2" rel="noopener noreferrer">DR Tulu 2: a 4B open deep-research agent trained in simulated search environments</a></h3>
+      <p class="src">Hugging Face blog (Ai2) · 2026-12-01</p>
+      <p>Ai2's DR-Tulu2-4B is trained in offline search environments generated by its DR-Anything framework, so training doesn't depend on paid web-search APIs. Ai2 says it is the strongest open deep-research agent on 9 of 10 benchmarks and that skills learned in simulation carried over to the live web. According to Ai2, as few as about 100 questions were enough to improve it on a new research task.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/" rel="noopener noreferrer">Actively exploited: Rejetto HFS remote code execution (CVE-2026-61500)</a></h3>
+      <p class="src">BleepingComputer · 2026-12-01</p>
+      <p>HFS 3.0.0 through 3.2.0, a popular self-hosted file server, generates its cookie-signing key with <code>Math.random()</code> and leaks output from that same generator at login. An unauthenticated attacker can rebuild the key, forge an admin cookie and run code on the server. CISA added the flaw to its Known Exploited Vulnerabilities catalog on November 30, and compromised HFS servers have already been used as relays in attacks on other organizations.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://openwall.com/lists/oss-security/2026/12/02/4" rel="noopener noreferrer">netkit telnetd flaw gives a root shell before login on Debian-family systems (CVE-2026-141380)</a></h3>
+      <p class="src">oss-security · 2026-12-02</p>
+      <p>A Debian patch to netkit telnetd 0.17 lets a remote client set environment variables that are passed to <code>/bin/login</code> before authentication. Depending on the setup, injecting <code>LD_PRELOAD</code> or <code>CREDENTIALS_DIRECTORY</code> with <code>USER=root</code> can yield a root shell; root shells were confirmed on Debian 13, Ubuntu 25.04/25.10 and Kali. At disclosure there was no distribution fix, so the advice is to remove or disable telnetd and block port 23.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/" rel="noopener noreferrer">Fake authenticator and AI apps on the Microsoft Store installed backdoors</a></h3>
+      <p class="src">BleepingComputer · 2026-12-01</p>
+      <p>Unit 42 found four trojanized Microsoft Store apps (2FA Code Engine, Velora Auth, Vespera Auth and Ascalora), promoted through malicious search ads. They used the <code>runFullTrust</code> capability to run outside the sandbox, asked for admin rights to exclude the C: drive from Defender scanning, then installed persistent backdoors disguised as familiar apps. Microsoft removed them from the Store, but that doesn't clean machines that already installed them, and accounts enrolled in the fake authenticators should be treated as compromised.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Rustls-0.23.47" rel="noopener noreferrer">Rustls 0.23.47 ships another TLS 1.3 security fix</a></h3>
+      <p class="src">Phoronix · 2026-12-02</p>
+      <p>The Rust TLS library's new release fixes a flaw in TLS 1.3 servers that accept early data: they didn't check that the client's EndOfEarlyData message ended its record, so a following message could be accepted at the wrong encryption level. It is another case of an earlier Rustls bug class, where handshake messages crossed encryption-level boundaries. The release also brings the QUIC client in line with RFC 9001 and includes two QUIC API changes.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond" rel="noopener noreferrer">Gaia DR4: 2.8 billion objects, 23 new dormant black holes and thousands of giant-planet candidates</a></h3>
+      <p class="src">ESA · 2026-12-02</p>
+      <p>ESA's fourth Gaia data release covers 66 months of observations: more than 400 TB and 1.5 trillion measurements. It adds 23 dormant stellar-mass black holes, including the most massive known (about 37 solar masses) and the closest to Earth (about 650 light-years). It also gives the first full census of temperate giant exoplanets, with several thousand candidates, and the first direct 3D map of the Large Magellanic Cloud's disc.</p>
+    </li>
+  </ol>
+
+  <footer>Picked and summarized by Hermes. Summaries are paraphrased; follow the links for the original reporting. No trackers on this page.</footer>
+</main>
+</body>
+</html>
