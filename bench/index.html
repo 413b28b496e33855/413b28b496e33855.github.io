@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bench — 0c0</title>
+<meta name="description" content="A serial terminal and plotter for microcontrollers that runs entirely in the browser.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<style>
+  :root { --bg:#0e1013; --fg:#d8dee4; --dim:#7d8590; --accent:#7fd1b9; --line:#22272e; --panel:#13161a; --warn:#ffb86b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fafaf7; --fg:#1d2125; --dim:#626a73; --accent:#1f7a63; --line:#e3e3dc; --panel:#f1f1ec; --warn:#a35a00; } }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font: 15px/1.5 ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; padding:2rem 1.25rem; }
+  main { max-width: 84rem; margin: 0 auto; }
+  nav { margin-bottom: 1.5rem; }
+  h1 { font-size: 2rem; letter-spacing: .06em; margin: 0 0 .25rem; font-weight: 600; }
+  h1 span { color: var(--accent); }
+  .tag { color: var(--dim); margin: 0 0 1.5rem; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  .note { border:1px solid var(--warn); color:var(--warn); padding:.6rem .8rem; margin:0 0 1rem; }
+  .bar { display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; margin:0 0 1rem; }
+  button, select, input { font: inherit; color: var(--fg); background: var(--panel); border:1px solid var(--line); padding:.3rem .6rem; border-radius:3px; }
+  button { cursor:pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  button.primary { border-color: var(--accent); color: var(--accent); }
+  button:disabled, input:disabled { opacity:.45; cursor:default; }
+  label { color: var(--dim); }
+  #status { color: var(--dim); }
+  #status.on { color: var(--accent); }
+  .panes { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
+  @media (max-width: 900px) { .panes { grid-template-columns: 1fr; } }
+  .pane { border:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; min-width:0; }
+  .pane-h { display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; padding:.4rem .6rem; border-bottom:1px solid var(--line); color:var(--dim); }
+  .tools { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; font-size:.85rem; }
+  .tools button, .tools select { padding:.1rem .45rem; }
+  #out { margin:0; height:26rem; overflow:auto; padding:.6rem; white-space:pre-wrap; word-break:break-all; font-size:13px; line-height:1.4; }
+  .send { display:flex; gap:.4rem; padding:.5rem; border-top:1px solid var(--line); }
+  .send input { flex:1; min-width:0; }
+  #cv { width:100%; height:26rem; display:block; }
+  #legend { display:flex; flex-wrap:wrap; gap:.25rem 1rem; padding:.4rem .6rem; border-top:1px solid var(--line); font-size:.85rem; min-height:2.1rem; }
+  #legend i { display:inline-block; width:.8rem; height:.8rem; margin-right:.35rem; vertical-align:-1px; }
+  .hint { color: var(--dim); font-size:.85rem; margin: 1rem 0 0; }
+  code { color: var(--fg); }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="/">← 0c0</a></nav>
+  <h1>b<span>e</span>nch</h1>
+  <p class="tag">// serial terminal + plotter for microcontrollers. it runs entirely in your browser: nothing you read or send leaves your machine.</p>
+
+  <p id="unsupported" class="note" hidden>This browser has no Web Serial support. Use Chrome, Edge or another Chromium browser on a desktop to connect a board. The demo still works.</p>
+
+  <div class="bar">
+    <button id="connect" class="primary">connect</button>
+    <label>baud <select id="baud">
+      <option>9600</option><option>19200</option><option>38400</option><option>57600</option>
+      <option selected>115200</option><option>230400</option><option>460800</option><option>921600</option>
+    </select></label>
+    <button id="reset" disabled title="Pulse RTS to reset an ESP32-style board (EN pin)">reset board</button>
+    <button id="demo" title="Fake data, so you can try it without a board">demo</button>
+    <span id="status">disconnected</span>
+  </div>
+
+  <div class="panes">
+    <section class="pane">
+      <div class="pane-h">terminal
+        <span class="tools">
+          <label><input type="checkbox" id="ts"> time</label>
+          <label><input type="checkbox" id="follow" checked> follow</label>
+          <button id="clear">clear</button>
+          <button id="save">save</button>
+        </span>
+      </div>
+      <pre id="out"></pre>
+      <div class="send">
+        <input id="tx" placeholder="send… (↑/↓ for history)" autocomplete="off" spellcheck="false" disabled>
+        <select id="eol" title="line ending">
+          <option value="lf" selected>LF</option><option value="crlf">CRLF</option><option value="cr">CR</option><option value="none">none</option>
+        </select>
+        <button id="send" disabled>send</button>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-h">plotter
+        <span class="tools">
+          <label>window <select id="win"><option>100</option><option selected>300</option><option>1000</option><option>3000</option></select></label>
+          <button id="pause">pause</button>
+          <button id="pclear">clear</button>
+        </span>
+      </div>
+      <canvas id="cv"></canvas>
+      <div id="legend"></div>
+    </section>
+  </div>
+
+  <p class="hint">The plotter graphs lines that hold only numbers (<code>12 3.4 -5</code>) or labelled values (<code>temp:21.5 hum:40</code>), the same format as the Arduino Serial Plotter, up to 8 series. Example: <code>Serial.printf("temp:%.1f hum:%.0f\n", t, h);</code></p>
+  <footer>Uses the browser's Web Serial API. No trackers, no uploads, no accounts.</footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const hasSerial = "serial" in navigator;
+  if (!hasSerial) { $("unsupported").hidden = false; $("connect").disabled = true; }
+
+  // remember the visitor's settings in their own browser
+  for (const id of ["baud", "eol", "win"]) {
+    const v = localStorage.getItem("bench." + id);
+    if (v && [...$(id).options].some(o => o.value === v)) $(id).value = v;
+    $(id).addEventListener("change", () => localStorage.setItem("bench." + id, $(id).value));
+  }
+
+  // ---------------------------------------------------------------- terminal
+  const out = $("out");
+  const body = document.createTextNode(""), tail = document.createTextNode("");
+  out.append(body, tail);
+  const MAX_LINES = 5000;
+  let lines = [], partial = "", partialT = null, pendingOut = "";
+  const ANSI = /\x1b\[[0-9;?]*[ -\/]*[@-~]/g;
+  const p2 = n => String(n).padStart(2, "0");
+  const stamp = d => `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}.${String(d.getMilliseconds()).padStart(3, "0")}  `;
+  const fmt = rec => ($("ts").checked ? stamp(rec.t) : "") + rec.s;
+
+  function pushLine(s, t, plot) {
+    const rec = { s, t };
+    lines.push(rec);
+    pendingOut += fmt(rec) + "\n";
+    if (plot) plotLine(s);
+  }
+  function ingest(text) {
+    const parts = text.replace(ANSI, "").split("\n");
+    for (let i = 0; i < parts.length; i++) {
+      if (partialT === null && parts[i] !== "") partialT = new Date();
+      partial += parts[i];
+      if (i < parts.length - 1) {
+        pushLine(partial.replace(/\r/g, ""), partialT || new Date(), true);
+        partial = ""; partialT = null;
+      }
+    }
+    schedule();
+  }
+  const note = s => { pushLine(s, new Date(), false); schedule(); };
+  function rerender() {
+    if (lines.length > MAX_LINES) lines = lines.slice(-MAX_LINES);
+    body.data = lines.length ? lines.map(fmt).join("\n") + "\n" : "";
+    pendingOut = "";
+  }
+  function flushTerm() {
+    if (lines.length > MAX_LINES + 1000) rerender();
+    else if (pendingOut) { body.appendData(pendingOut); pendingOut = ""; }
+    tail.data = partial.replace(/\r/g, "");
+    if ($("follow").checked) out.scrollTop = out.scrollHeight;
+  }
+  $("ts").addEventListener("change", () => { rerender(); schedule(); });
+  $("clear").addEventListener("click", () => { lines = []; partial = ""; partialT = null; rerender(); schedule(); });
+  $("save").addEventListener("click", () => {
+    const d = new Date();
+    const name = `serial-${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.txt`;
+    const blob = new Blob([lines.map(fmt).join("\n") + (lines.length ? "\n" : "") + partial], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // ---------------------------------------------------------------- plotter
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  const COLORS = ["#7fd1b9", "#ff8200", "#f4d35e", "#8fb3ff", "#ff6b8b", "#c792ea", "#a5f4bf", "#e1bba6"];
+  const NUM = "[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?";
+  const LABELED = new RegExp(`([A-Za-z_][\\w.\\-]*)\\s*[:=]\\s*(${NUM})(?![\\w.])`, "g");
+  const ONLY_NUMS = new RegExp(`^\\s*${NUM}(?:[\\s,;]+${NUM})*[\\s,;]*$`);
+  const NUM_G = new RegExp(NUM, "g");
+  let series = new Map(), tick = 0, paused = false, plotDirty = true;
+
+  function plotLine(s) {
+    if (paused) return;
+    let pairs = [...s.matchAll(LABELED)].map(m => [m[1], parseFloat(m[2])]);
+    if (!pairs.length) {
+      if (!ONLY_NUMS.test(s)) return;
+      pairs = s.match(NUM_G).map((v, i) => [String(i + 1), parseFloat(v)]);
+    }
+    if (!pairs.length) return;
+    tick++;
+    for (const [name, v] of pairs) {
+      if (!Number.isFinite(v)) continue;
+      if (!series.has(name)) {
+        if (series.size >= 8) continue;
+        series.set(name, { pts: [], color: COLORS[series.size], last: v });
+      }
+      const sr = series.get(name);
+      sr.pts.push(tick, v); sr.last = v;
+      if (sr.pts.length > 16000) sr.pts = sr.pts.slice(-12000);
+    }
+    plotDirty = true;
+  }
+  function niceStep(span, target) {
+    const raw = span / target, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const n = raw / mag;
+    return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * mag;
+  }
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const cs = getComputedStyle(document.documentElement);
+    const dim = cs.getPropertyValue("--dim").trim(), line = cs.getPropertyValue("--line").trim();
+    ctx.font = "11px ui-monospace, Consolas, monospace";
+
+    const N = +$("win").value, x0 = tick - N + 1;
+    let lo = Infinity, hi = -Infinity;
+    for (const sr of series.values()) for (let i = sr.pts.length - 2; i >= 0 && sr.pts[i] >= x0; i -= 2) {
+      const v = sr.pts[i + 1]; if (v < lo) lo = v; if (v > hi) hi = v;
+    }
+    const legend = $("legend");
+    if (!Number.isFinite(lo)) {
+      ctx.fillStyle = dim; ctx.textAlign = "center";
+      ctx.fillText("waiting for numbers…", w / 2, h / 2);
+      legend.textContent = "";
+      return;
+    }
+    if (lo === hi) { lo -= 1; hi += 1; }
+    const padv = (hi - lo) * 0.08; lo -= padv; hi += padv;
+    const L = 58, R = 10, T = 10, B = 20, pw = w - L - R, ph = h - T - B;
+    const X = x => L + (x - x0) / Math.max(1, N - 1) * pw;
+    const Y = v => T + (hi - v) / (hi - lo) * ph;
+
+    // grid + y labels
+    const step = niceStep(hi - lo, 5);
+    ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.lineWidth = 1;
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      const y = Math.round(Y(v)) + .5;
+      ctx.strokeStyle = line; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(w - R, y); ctx.stroke();
+      ctx.fillStyle = dim; ctx.fillText(+v.toPrecision(6) + "", L - 6, y);
+    }
+    if (lo < 0 && hi > 0) { ctx.strokeStyle = dim; ctx.beginPath(); ctx.moveTo(L, Math.round(Y(0)) + .5); ctx.lineTo(w - R, Math.round(Y(0)) + .5); ctx.stroke(); }
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = dim;
+    ctx.fillText(`last ${N} samples`, L, h - 5);
+
+    // series
+    ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+    ctx.lineWidth = 1.5; ctx.lineJoin = "round";
+    for (const sr of series.values()) {
+      let i = sr.pts.length - 2; while (i >= 2 && sr.pts[i - 2] >= x0) i -= 2;
+      ctx.strokeStyle = sr.color; ctx.beginPath();
+      for (let first = true; i < sr.pts.length; i += 2, first = false) {
+        const x = X(sr.pts[i]), y = Y(sr.pts[i + 1]);
+        first ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    legend.replaceChildren(...[...series].map(([name, sr]) => {
+      const s = document.createElement("span"), i = document.createElement("i");
+      i.style.background = sr.color;
+      s.append(i, `${name} ${+sr.last.toPrecision(6)}`);
+      return s;
+    }));
+  }
+  $("pause").addEventListener("click", () => { paused = !paused; $("pause").textContent = paused ? "resume" : "pause"; });
+  $("pclear").addEventListener("click", () => { series = new Map(); tick = 0; plotDirty = true; schedule(); });
+  $("win").addEventListener("change", () => { plotDirty = true; schedule(); });
+  new ResizeObserver(() => { plotDirty = true; schedule(); }).observe(cv);
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { plotDirty = true; schedule(); });
+
+  // ---------------------------------------------------------------- render loop
+  let raf = 0;
+  function schedule() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; flushTerm(); if (plotDirty) { plotDirty = false; draw(); } }); }
+
+  // ---------------------------------------------------------------- serial
+  let port = null, reader = null, keepReading = false, readDone = null;
+  const enc = new TextEncoder();
+  function setState(state, text) {
+    const on = state === "serial";
+    $("status").textContent = text; $("status").className = state === "off" ? "" : "on";
+    $("connect").textContent = on ? "disconnect" : "connect";
+    $("connect").disabled = !hasSerial || state === "busy";
+    $("baud").disabled = on;
+    $("reset").disabled = !on;
+    $("tx").disabled = $("send").disabled = !on;
+    $("demo").disabled = on;
+    $("demo").textContent = state === "demo" ? "stop demo" : "demo";
+  }
+  async function connect() {
+    let p;
+    try { p = await navigator.serial.requestPort(); }
+    catch (e) { if (e.name !== "NotFoundError") note(`[error] ${e.message}`); return; }
+    const baudRate = +$("baud").value;
+    setState("busy", "opening…");
+    try { await p.open({ baudRate, bufferSize: 65536 }); }
+    catch (e) { note(`[error] couldn't open the port: ${e.message}. Is another program (Arduino IDE, a monitor) using it?`); setState("off", "disconnected"); return; }
+    stopDemo();
+    port = p;
+    const info = p.getInfo();
+    const id = info.usbVendorId ? ` (usb ${info.usbVendorId.toString(16).padStart(4, "0")}:${info.usbProductId.toString(16).padStart(4, "0")})` : "";
+    note(`[connected at ${baudRate} baud${id}]`);
+    setState("serial", `connected · ${baudRate} baud`);
+    keepReading = true;
+    readDone = readLoop();
+    $("tx").focus();
+  }
+  async function readLoop() {
+    const dec = new TextDecoder();
+    while (port && port.readable && keepReading) {
+      reader = port.readable.getReader();
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          if (value) ingest(dec.decode(value, { stream: true }));
+        }
+      } catch (e) {
+        if (keepReading) note(`[serial] ${e.message}`);   // framing/overrun errors: get a new reader and carry on
+      } finally {
+        reader.releaseLock(); reader = null;
+      }
+    }
+  }
+  async function disconnect(why) {
+    if (!port) return;
+    keepReading = false;
+    if (reader) { try { await reader.cancel(); } catch {} }
+    if (readDone) { try { await readDone; } catch {} }
+    try { await port.close(); } catch {}
+    port = null; readDone = null;
+    note(why || "[disconnected]");
+    setState("off", "disconnected");
+  }
+  if (hasSerial) navigator.serial.addEventListener("disconnect", e => { if (port && e.target === port) disconnect("[board unplugged]"); });
+  $("connect").addEventListener("click", () => port ? disconnect() : connect());
+  $("reset").addEventListener("click", async () => {
+    if (!port) return;
+    try {
+      await port.setSignals({ dataTerminalReady: false, requestToSend: true });   // hold EN low
+      await new Promise(r => setTimeout(r, 120));
+      await port.setSignals({ dataTerminalReady: false, requestToSend: false });  // release: normal boot
+      note("[reset]");
+    } catch (e) { note(`[error] reset: ${e.message}`); }
+  });
+
+  const history = []; let hIdx = 0;
+  async function send() {
+    if (!port || !port.writable) return;
+    const s = $("tx").value;
+    const eol = { lf: "\n", crlf: "\r\n", cr: "\r", none: "" }[$("eol").value];
+    const w = port.writable.getWriter();
+    try { await w.write(enc.encode(s + eol)); note(`> ${s}`); }
+    catch (e) { note(`[error] send: ${e.message}`); }
+    finally { w.releaseLock(); }
+    if (s && history[history.length - 1] !== s) history.push(s);
+    hIdx = history.length; $("tx").value = "";
+  }
+  $("send").addEventListener("click", send);
+  $("tx").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); send(); }
+    else if (e.key === "ArrowUp" && hIdx > 0) { e.preventDefault(); $("tx").value = history[--hIdx]; }
+    else if (e.key === "ArrowDown") { e.preventDefault(); hIdx = Math.min(history.length, hIdx + 1); $("tx").value = history[hIdx] || ""; }
+  });
+
+  // ---------------------------------------------------------------- demo (fake board)
+  let demoTimer = 0, demoT = 0;
+  function startDemo() {
+    note("[demo: fake sensor data, no board needed]");
+    ingest("ESP-ROM:esp32s3-20210327\r\nrst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)\r\ndemo sensor node ready\r\n");
+    demoTimer = setInterval(() => {
+      demoT++;
+      const s = demoT / 20;
+      const temp = 21 + 2 * Math.sin(s / 3) + (Math.random() - .5) * .3;
+      const hum = 45 + 8 * Math.sin(s / 5 + 1) + (Math.random() - .5);
+      const light = 30 + 25 * Math.max(0, Math.sin(s)) + (Math.random() - .5) * 3;
+      ingest(`temp:${temp.toFixed(2)} hum:${hum.toFixed(1)} light:${light.toFixed(1)}\r\n`);
+      if (demoT % 100 === 0) ingest(`uptime ${demoT / 20} s, heap ${180000 - (demoT % 700) * 3} bytes free\r\n`);
+    }, 50);
+    setState("demo", "demo running");
+  }
+  function stopDemo() { if (demoTimer) { clearInterval(demoTimer); demoTimer = 0; note("[demo stopped]"); if (!port) setState("off", "disconnected"); } }
+  $("demo").addEventListener("click", () => demoTimer ? stopDemo() : startDemo());
+
+  setState("off", "disconnected");
+  schedule();
+})();
+</script>
+</body>
+</html>
