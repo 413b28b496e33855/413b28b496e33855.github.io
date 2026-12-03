@@ -4,9 +4,9 @@
   const W = 120, H = 44;
   const K = 1.82;                 // cell height / cell width (monospace, line-height 1)
   const TAN = 0.6, SIN = 0.5145, COS = 0.8575;    // hill slope, about 31 degrees
-  const X_SUMMIT = 100, Y0 = 2;
+  const X_SUMMIT = Infinity, Y0 = 8;   // no summit: the slope runs off the top of the screen
   const R = 10.4;                 // boulder radius, in column units (was 16; -35%)
-  const SPEED = 0.35;             // ground drift per frame (world units)
+  const SPEED = 0.35;             // rolling speed per frame (world units)
   const RAMP = "@%#&8*o+=~-:,. ";  // dense ink (dark) -> blank (lit), black-on-orange
 
   const groundY = x => Y0 + TAN * Math.min(x, X_SUMMIT);
@@ -41,7 +41,6 @@
     const put = (r, c, ch) => { r = Math.round(r); if (r >= 0 && r < H && c >= 0 && c < W) g[r][c] = ch; };
 
     // ---- the hill: surface line + body texture drifting down the slope ----
-    const drift = SPEED * t;
     for (let c = 0; c < W; c++) {
       const yg = groundY(c);
       const rs = Math.round(rowOf(yg));
@@ -49,10 +48,7 @@
       put(rs, c, c >= X_SUMMIT ? "_" : (rs !== rPrev ? "/" : "_"));
       for (let r = rs + 1; r < H; r++) {
         const y = (H - 1 - r) * K;
-        // move texture down-left along the slope; the summit plateau stays still
-        const moving = c < X_SUMMIT - 2;
-        const u = moving ? c + drift * COS : c, v = moving ? y + drift * SIN : y;
-        const n = fbm(u / 3.2, v / 3.2, 7.7);
+        const n = fbm(c / 3.2, y / 3.2, 7.7);             // static ground texture
         const depth = (yg - y) / K;                       // rows below the surface
         // cast shadow: light comes from the upper left, so it falls uphill-right of the rock
         const SO = 7 * R / 16;                            // shadow offset/size follow the boulder
@@ -66,20 +62,7 @@
       }
     }
 
-    // summit flag, forever out of reach
-    const fx = 112, fr = Math.round(rowOf(groundY(fx)));
-    put(fr - 1, fx, "|"); put(fr - 2, fx, "|"); put(fr - 3, fx, "|"); put(fr - 3, fx + 1, "\\"); put(fr - 2, fx + 1, "/");
 
-    // ---- dust kicked downhill from the contact point ---------------------
-    const contactX = CONTACT, contactY = groundY(CONTACT);
-    for (let k = 0; k < 7; k++) {
-      const life = 26, age = (t + k * 4) % life;
-      const seed = Math.floor((t + k * 4) / life) * 7 + k;
-      const vx = -(0.6 + hash3(seed, 1, 2) * 0.9), vy = 0.35 + hash3(seed, 3, 4) * 0.5;
-      const x = contactX - 2 + vx * age;
-      const y = contactY + 0.5 + vy * age - 0.035 * age * age;
-      if (y > groundY(x) - 0.5) put(rowOf(y), Math.round(x), age < 8 ? "," : ".");
-    }
 
     // ---- the boulder --------------------------------------------------------
     const ang = SPEED * t / R;            // clockwise roll, uphill to the right
