@@ -1,2 +1,3 @@
-/sisyphus   /sysiphus/   301
-/sisyphus/  /sysiphus/   301
+/sysiphus   /sisyphus/   301
+/sysiphus/  /sisyphus/   301
+/sysiphus/*  /sisyphus/:splat   301
