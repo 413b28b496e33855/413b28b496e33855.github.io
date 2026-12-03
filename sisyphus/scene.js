@@ -5,7 +5,7 @@
   const K = 1.82;                 // cell height / cell width (monospace, line-height 1)
   const TAN = 0.6, SIN = 0.5145, COS = 0.8575;    // hill slope, about 31 degrees
   const X_SUMMIT = 100, Y0 = 2;
-  const R = 16;                   // boulder radius, in column units
+  const R = 10.4;                 // boulder radius, in column units (was 16; -35%)
   const SPEED = 0.35;             // ground drift per frame (world units)
   const RAMP = "@%#&8*o+=~-:,. ";  // dense ink (dark) -> blank (lit), black-on-orange
 
@@ -55,8 +55,9 @@
         const n = fbm(u / 3.2, v / 3.2, 7.7);
         const depth = (yg - y) / K;                       // rows below the surface
         // cast shadow: light comes from the upper left, so it falls uphill-right of the rock
-        const sx = c - (CONTACT + 7), sy = (y - (groundY(CONTACT + 7) - 1)) * 1.6;
-        const shade = Math.max(0, 1 - Math.hypot(sx / 13, sy / 7));
+        const SO = 7 * R / 16;                            // shadow offset/size follow the boulder
+        const sx = c - (CONTACT + SO), sy = (y - (groundY(CONTACT + SO) - 1)) * 1.6;
+        const shade = Math.max(0, 1 - Math.hypot(sx / (13 * R / 16), sy / (7 * R / 16)));
         const tone = n + 0.35 * shade + (depth < 1.5 ? 0.2 : depth < 3.5 ? 0.1 : 0);
         if (tone > 0.86) put(r, c, "%");
         else if (tone > 0.74) put(r, c, ":");
@@ -99,7 +100,8 @@
       const nx = dx / Rp, ny = dy / Rp, nz = z / Rp;
       const diffuse = Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]);
       // surface detail sampled in the body frame
-      const p = [bx / 5.5, by / 5.5, z / 5.5];
+      const TS = 5.5 * R / 16;                                 // texture scale follows boulder size
+      const p = [bx / TS, by / TS, z / TS];
       const base = fbm(p[0] + 11, p[1] + 3, p[2] + 7);
       const crack = Math.abs(noise3(p[0] * 1.7 + 2, p[1] * 1.7 + 8, p[2] * 1.7 + 4) - 0.5);
       let albedo = 0.55 + 0.6 * (base - 0.5);
