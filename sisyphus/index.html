@@ -17,10 +17,11 @@
   .device { background:#111; border-radius:1.6rem; padding:1.1rem; box-shadow: 0 0 0 2px #1d1d1d, 0 20px 60px rgba(255,130,0,.08); }
   .screen { background:var(--orange); color:var(--black); border-radius:.4rem; padding:.6em .9em;
             box-shadow: inset 0 0 0 3px rgba(0,0,0,.85), inset 0 0 24px rgba(0,0,0,.25);
-            font-size: clamp(6px, 2.05vw, 15px); line-height: 1.12; }
+            font-size: clamp(8px, 1.4vw, 14px); line-height: 1.2; }
   .bar { display:flex; justify-content:space-between; font-weight:700; letter-spacing:.08em;
          border-bottom: 2px solid var(--black); padding-bottom:.25em; margin-bottom:.35em; }
-  pre { margin:0; font: inherit; font-weight:700; white-space: pre; font-variant-ligatures:none; }
+  pre { margin:0; font-family: inherit; font-weight:700; font-size: clamp(3.5px, 1.22vw, 10.5px); line-height:1; white-space: pre; font-variant-ligatures:none;
+        will-change: transform; -webkit-font-smoothing: antialiased; } /* grayscale AA: no ClearType colour fringes */
   .foot { display:flex; justify-content:space-between; border-top:2px solid var(--black); padding-top:.25em; margin-top:.35em; font-weight:700; }
   .quote { margin-top:1.6rem; text-align:center; font-size:.95rem; }
   .quote cite { display:block; opacity:.6; font-style:normal; font-size:.8rem; margin-top:.25rem; }
@@ -30,7 +31,7 @@
 </style>
 </head>
 <body>
-  <div class="device" role="img" aria-label="An ASCII animation of Sisyphus pushing a boulder up a hill that never ends.">
+  <div class="device" role="img" aria-label="An ASCII animation of a boulder rolling up a hill that never ends.">
     <div class="screen">
       <div class="bar"><span>SISYPHUS</span><span>[|||||]</span></div>
       <pre id="scene"></pre>
@@ -47,16 +48,15 @@
   const pushesEl = document.getElementById("pushes");
   const EPOCH = Date.UTC(2026, 11, 3);              // the first push
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const STEP = reduce ? 1000 : 125;                 // ms per frame
-  const PER_PUSH = 10;                              // frames per boulder turn
+  const STEP = reduce ? 1000 : 50;                  // ms per frame (20 fps)
   const fmt = new Intl.NumberFormat("en-US");
   let last = -1;
   function draw(now) {
     const t = Math.floor(Date.now() / STEP);
     if (t !== last) {
       last = t;
-      el.textContent = Sisyphus.frame(t % 100000).join("\n");
-      const pushes = Math.floor((Date.now() - EPOCH) / (125 * PER_PUSH));
+      el.textContent = Sisyphus.frame(t % (Sisyphus.framesPerPush * 400)).join("\n");
+      const pushes = Math.floor((Date.now() - EPOCH) / (50 * Sisyphus.framesPerPush));
       pushesEl.textContent = "pushes: " + fmt.format(Math.max(0, pushes));
     }
     requestAnimationFrame(draw);
