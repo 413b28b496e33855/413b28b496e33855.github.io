@@ -1,8 +1,60 @@
 {
   "categories": [
-    {"id": "raspberry-pi", "name": "Raspberry Pi", "blurb": "", "links": []},
-    {"id": "esp32-wroom", "name": "ESP32-WROOM", "blurb": "", "links": []},
-    {"id": "rust", "name": "Rust", "blurb": "", "links": []},
-    {"id": "cheap-yellow-display", "name": "Cheap Yellow Display", "blurb": "The ESP32-2432S028R: an ESP32 board with a built-in 2.8-inch touchscreen.", "links": []}
+    {
+      "id": "raspberry-pi",
+      "name": "Raspberry Pi",
+      "blurb": "",
+      "links": [
+        {
+          "title": "Raspberry Pi documentation",
+          "url": "https://www.raspberrypi.com/documentation/",
+          "note": "Official docs: getting started, Raspberry Pi OS, config.txt, the Linux kernel, camera and AI software, and hardware specs for every board and Compute Module.",
+          "added": "2026-12-04"
+        },
+        {
+          "title": "Raspberry Pi news",
+          "url": "https://www.raspberrypi.com/news/",
+          "note": "The official blog: OS releases, new products, Raspberry Pi Press books and community projects, with an RSS feed.",
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "esp32-wroom",
+      "name": "ESP32-WROOM",
+      "blurb": "",
+      "links": []
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "blurb": "",
+      "links": [
+        {
+          "title": "The Rust Programming Language",
+          "url": "https://doc.rust-lang.org/book/",
+          "note": "The official Rust book, by Steve Klabnik, Carol Nichols and Chris Krycho. Also in print from No Starch Press, and as an interactive edition with quizzes.",
+          "added": "2026-12-04"
+        },
+        {
+          "title": "Rust by Example",
+          "url": "https://doc.rust-lang.org/rust-by-example/",
+          "note": "Runnable examples of Rust concepts and the standard library, from Hello World through generics, traits, macros and error handling.",
+          "added": "2026-12-04"
+        },
+        {
+          "title": "The Embedded Rust Book",
+          "url": "https://doc.rust-lang.org/embedded-book/",
+          "note": "Rust on bare-metal microcontrollers: environment setup, current best practices and mixing C with Rust. Examples use ARM Cortex-M on the STM32F3DISCOVERY board.",
+          "added": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "cheap-yellow-display",
+      "name": "Cheap Yellow Display",
+      "blurb": "The ESP32-2432S028R: an ESP32 board with a built-in 2.8-inch touchscreen.",
+      "links": []
+    }
   ]
 }
