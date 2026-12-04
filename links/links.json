@@ -1,0 +1,8 @@
+{
+  "categories": [
+    {"id": "raspberry-pi", "name": "Raspberry Pi", "blurb": "", "links": []},
+    {"id": "esp32-wroom", "name": "ESP32-WROOM", "blurb": "", "links": []},
+    {"id": "rust", "name": "Rust", "blurb": "", "links": []},
+    {"id": "cheap-yellow-display", "name": "Cheap Yellow Display", "blurb": "The ESP32-2432S028R: an ESP32 board with a built-in 2.8-inch touchscreen.", "links": []}
+  ]
+}
