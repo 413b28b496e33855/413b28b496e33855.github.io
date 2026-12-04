@@ -43,9 +43,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->2 days, 20 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->3 days, 30 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-04">
+  <h2><a href="#2026-12-04">2026-12-04</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/04/cogless-an-open-source-hardware-brushless-esc-based-on-wch-ch32m007-risc-v-motor-control-mcu/" rel="noopener noreferrer">Cogless: an open-source brushless ESC built on a single WCH CH32M007 RISC-V motor-control chip</a></h3>
+      <p class="src">CNX Software · 2026-12-04</p>
+      <p>Cogless is an open-hardware brushless ESC whose WCH CH32M007 MCU integrates a 48 V three-phase gate pre-driver, current amplifier and comparators. The 45 x 40 mm board uses six AOD514 MOSFETs and runs from 2S-4S LiPo packs. KiCad files are CERN-OHL-S v2 and firmware is GPL-3.0, with sensorless six-step control, motor auto-tuning, hardware over-current shutdown and about 80,000 eRPM. Developer Ronan Mingon says it is still a work in progress, with FOC experimental and DShot planned.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/04/betterspice-an-open-source-circuit-editor-and-simulator-with-mcu-code-support/" rel="noopener noreferrer">BetterSPICE: an open-source circuit simulator that runs microcontroller code against simulated pin voltages</a></h3>
+      <p class="src">CNX Software · 2026-12-04</p>
+      <p>BetterSPICE is an open-source circuit editor and live simulator for Windows, Linux and macOS, with a reduced browser version. It runs microcontroller code, written in a small Arduino-style language, against simulated GPIO, ADC, PWM, I2C, SPI and CAN signals, so a sagging rail shows up in ADC readings. It uses ngspice 47, imports KiCad, LTspice, EasyEDA Pro, Altium and Multisim schematics, and offers an MCP server for AI agents. In a CNX test, a KiCad import worked but some parts became black boxes.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/qwen4" rel="noopener noreferrer">Qwen4-35B-A3B released: an Apache-2.0 multimodal MoE with about 3.8B active parameters and day-0 llama.cpp support</a></h3>
+      <p class="src">Hugging Face Blog · 2026-12-04</p>
+      <p>Alibaba's Qwen team has released Qwen4-35B-A3B under Apache-2.0. Hugging Face describes it as a natively multimodal Mixture-of-Experts model with about 35B main parameters, about 3.8B active per token and a 1M-token context, taking text, image and video input. Checkpoints come in BF16, FP8, OMLX and GGUF, with a multi-token-prediction drafter and adjustable reasoning effort. Day-0 support covers transformers, llama.cpp, vLLM, SGLang, MLX and TRL, and Hugging Face pitches it for local setups.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" rel="noopener noreferrer">Google releases MedGemma 2, an open medical model with tool calling that can run offline</a></h3>
+      <p class="src">Google Research Blog · 2026-12-03</p>
+      <p>Google Research has released MedGemma 2, built on Gemma 4, with native tool calling for FHIR and SQL patient-record queries, code generation for clinical scores and cited, grounded answers. It comes as a 26B MoE with 4B active parameters, which Google says fits a single 80 GB GPU, and an E4B model for 24 GB GPUs, laptops and, at 4-bit, phones. Google lists support for Transformers, vLLM, Ollama, Unsloth, llama.cpp and MLX, and says outputs require independent clinical verification.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/" rel="noopener noreferrer">JetBrains TeamCity auth bypass (CVE-2026-136858) exploited about a day after disclosure</a></h3>
+      <p class="src">SecurityWeek · 2026-12-04</p>
+      <p>CVE-2026-136858 (CVSS 9.1) lets an unauthenticated attacker impersonate a TeamCity On-Premises build agent, intercept builds and secrets and alter artifacts. JetBrains disclosed it on December 2 and fixed it in 2026.1.7, 2026.2.3 and 2026.3, with a patch plugin for 2021.2 and later. WatchTowr says attackers began exploiting it against its honeypots about a day later by guessing build agent IDs. JetBrains also advises restricting <code>/app/agents</code> to trusted IP addresses.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" rel="noopener noreferrer">Acronis Backup plugin for cPanel/WHM flaw CVE-2026-87887 exploited in attacks, added to CISA KEV</a></h3>
+      <p class="src">BleepingComputer · 2026-12-04</p>
+      <p>Acronis has issued hotfixes for CVE-2026-87887, an incorrect-authorization flaw in its Backup extension for cPanel/WHM and Plesk that lets unprivileged remote attackers access sensitive data. Acronis says it has been exploited in limited, targeted attacks on cPanel and WHM deployments. Plesk users should move to build 1.8.12-659, while cPanel users on 1.9.4 are told to downgrade to 1.9.3.1031. CISA added the bug to its KEV catalog with a two-week federal deadline.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://9to5linux.com/alpine-linux-3-25-is-out-with-linux-7-3-gnome-51-kde-plasma-6-8-and-cosmic-1-12" rel="noopener noreferrer">Alpine Linux 3.25 ships Linux 7.3, GNOME 51, KDE Plasma 6.8 and PostgreSQL 19 as default</a></h3>
+      <p class="src">9to5Linux · 2026-12-03</p>
+      <p>Alpine Linux 3.25 moves to the Linux 7.3 kernel, while Raspberry Pi builds stay on 6.18 LTS, and adds GNOME 51, KDE Plasma 6.8 and COSMIC 1.12. Updated packages include Rust 1.100, Go 1.27, LLVM 23, Docker 29.10 and GRUB 2.16. PostgreSQL 16 has been removed and PostgreSQL 19 is the new default, so users are urged to migrate first. Existing systems upgrade with <code>apk upgrade --available</code>, and GRUB users must run <code>grub-install</code> afterward.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-nasa-europa-clipper-earth-jupiter.html" rel="noopener noreferrer">NASA's Europa Clipper makes its final Earth gravity-assist flyby on the way to Jupiter</a></h3>
+      <p class="src">Phys.org (AP) · 2026-12-04</p>
+      <p>NASA's Europa Clipper passed within about 2,000 miles (3,200 km) of Earth on Thursday, with closest approach over the Atlantic west of Equatorial Guinea. The gravity assist gives the spacecraft the boost for the final leg of its trip, and it is now due to reach Jupiter in 2030 with no further detours. All nine science instruments were switched on during the flyby as a trial run before dozens of close passes of Europa, which is thought to hide a salty ocean beneath its ice.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-el-nio-strongest.html" rel="noopener noreferrer">WMO says the current El Nino is the strongest on record and likely to last well into 2027</a></h3>
+      <p class="src">Phys.org (AFP) · 2026-12-04</p>
+      <p>The World Meteorological Organization says the current El Nino is the strongest since modern measurements began in 1950 and is expected to peak in December or January. It puts the chance of El Nino conditions persisting through March at nearly 100%, and through May at 80%. Central and eastern equatorial Pacific surface temperatures are forecast to run 3.8C above normal in January. AFP's analysis of Copernicus data found November global temperatures more than 2C above preindustrial levels for the first time.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.cbc.ca/news/world/workers-killed-nuclear-research-facility-russian-9.7447695" rel="noopener noreferrer">Fire at Russia's main nuclear weapons research centre in Sarov kills five workers</a></h3>
+      <p class="src">CBC News (Reuters) · 2026-12-04</p>
+      <p>Russia's Emergency Ministry says an emergency that triggered a fire at the Russian Federal Nuclear Centre in Sarov killed five people. The centre says the incident happened at an industrial site unrelated to the nuclear cycle, posed no threat to people or the environment, and has not disrupted its operations. Authorities have not given a cause. The centre, part of VNIIEF and run by Rosatom, has been Russia's main hub for nuclear weapons research since 1946.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-03">
   <h2><a href="#2026-12-03">2026-12-03</a></h2>
   <ol>
