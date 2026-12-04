@@ -1,0 +1,2346 @@
+{
+ "checked": "2026-12-04",
+ "categories": [
+  {
+   "id": "frameworks",
+   "name": "Frameworks & automation",
+   "blurb": "One run, dozens of sources.",
+   "tools": [
+    {
+     "name": "BBOT",
+     "url": "https://github.com/blacklanternsecurity/bbot",
+     "note": "Recursive, modular internet scanner inspired by SpiderFoot: subdomain discovery, web spidering and attack-surface mapping.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "domain",
+      "ip",
+      "url",
+      "company"
+     ],
+     "out": [
+      "domain",
+      "ip",
+      "url",
+      "email",
+      "social"
+     ],
+     "caution": "Some modules connect to the target directly. Only scan what you're authorized to."
+    },
+    {
+     "name": "Maltego",
+     "url": "https://www.maltego.com/",
+     "note": "Link-analysis platform that graphs entities and pulls in social, identity, breach and infrastructure data.",
+     "price": "freemium",
+     "form": "desktop",
+     "inp": [
+      "username",
+      "email",
+      "phone",
+      "name",
+      "domain",
+      "ip",
+      "url",
+      "company",
+      "crypto"
+     ],
+     "out": [
+      "username",
+      "email",
+      "phone",
+      "name",
+      "domain",
+      "ip",
+      "url",
+      "company",
+      "social",
+      "breach",
+      "location",
+      "crypto"
+     ],
+     "caution": "Paid tiers include identity and breach data, which may be regulated (e.g. GDPR)."
+    },
+    {
+     "name": "SpiderFoot",
+     "url": "https://github.com/smicallef/spiderfoot",
+     "note": "Automation with 200+ modules that scans an IP, domain, email, phone, username, name or crypto address and correlates results in a web UI.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "domain",
+      "ip",
+      "email",
+      "phone",
+      "username",
+      "name",
+      "crypto"
+     ],
+     "out": [
+      "domain",
+      "ip",
+      "email",
+      "username",
+      "phone",
+      "social",
+      "breach",
+      "location",
+      "crypto",
+      "name"
+     ],
+     "caution": "Maintenance looks stale: no commits since Nov 2023, so some modules may break."
+    },
+    {
+     "name": "theHarvester",
+     "url": "https://github.com/laramies/theHarvester",
+     "note": "Gathers hostnames, emails, IPs, URLs, people and breach names for a domain from search engines, CT logs, DNS and threat intel.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "domain",
+      "company"
+     ],
+     "out": [
+      "email",
+      "domain",
+      "ip",
+      "url",
+      "name",
+      "breach"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "OWASP Amass",
+     "url": "https://github.com/owasp-amass/amass",
+     "note": "OWASP's attack-surface mapping and external asset discovery, using open sources and active recon.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "domain",
+      "company",
+      "ip"
+     ],
+     "out": [
+      "domain",
+      "ip"
+     ],
+     "caution": "Active recon touches target infrastructure. Use only in authorized scope."
+    },
+    {
+     "name": "Recon-ng",
+     "url": "https://github.com/lanmaster53/recon-ng",
+     "note": "Metasploit-style framework for web-based reconnaissance, with a marketplace of data-source modules.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "domain",
+      "company",
+      "name",
+      "email",
+      "ip"
+     ],
+     "out": [
+      "domain",
+      "ip",
+      "email",
+      "name",
+      "social",
+      "location"
+     ],
+     "caution": "Many modules need third-party API keys."
+    },
+    {
+     "name": "IntelOwl",
+     "url": "https://github.com/intelowlproject/IntelOwl",
+     "note": "Self-hosted threat-intel platform that enriches IPs, domains, URLs and files from many analyzers through one API or GUI.",
+     "price": "open-source",
+     "form": "web",
+     "inp": [
+      "ip",
+      "domain",
+      "url",
+      "document"
+     ],
+     "out": [
+      "ip",
+      "domain",
+      "url",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "OSINT Framework",
+     "url": "https://osintframework.com/",
+     "note": "Interactive tree of mostly free OSINT resources, organized by data type.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "username",
+      "email",
+      "phone",
+      "name",
+      "domain",
+      "ip",
+      "image",
+      "company",
+      "crypto",
+      "location"
+     ],
+     "out": [
+      "username",
+      "email",
+      "phone",
+      "name",
+      "domain",
+      "ip",
+      "social",
+      "breach",
+      "location",
+      "company",
+      "image"
+     ],
+     "caution": "It's a directory, so individual links can be dead or changed."
+    }
+   ]
+  },
+  {
+   "id": "usernames",
+   "name": "Usernames & accounts",
+   "blurb": "One handle, hundreds of sites.",
+   "tools": [
+    {
+     "name": "Maigret",
+     "url": "https://github.com/soxoj/maigret",
+     "note": "Builds a dossier from a username alone, checking thousands of sites and extracting profile details. No API keys needed.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "username"
+     ],
+     "out": [
+      "social",
+      "name",
+      "image",
+      "location",
+      "url"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Sherlock",
+     "url": "https://github.com/sherlock-project/sherlock",
+     "note": "Hunts down accounts by username across 400+ social networks.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "username"
+     ],
+     "out": [
+      "social",
+      "url"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "WhatsMyName",
+     "url": "https://whatsmyname.app/",
+     "note": "Browser-based username search across hundreds of sites, with category filters.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "username"
+     ],
+     "out": [
+      "social",
+      "url"
+     ],
+     "caution": "The underlying dataset was archived in Nov 2026, so detections will slowly drift."
+    },
+    {
+     "name": "Blackbird",
+     "url": "https://github.com/antoniaci/blackbird",
+     "note": "Searches 600+ platforms by username or email, with PDF and CSV export.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "username",
+      "email"
+     ],
+     "out": [
+      "social",
+      "url"
+     ],
+     "caution": "Optional AI profiling sends results to the developer's API."
+    },
+    {
+     "name": "Social Analyzer",
+     "url": "https://github.com/qeeqbox/social-analyzer",
+     "note": "API, CLI and web app that finds and rates profiles across 1000+ sites.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "username",
+      "name"
+     ],
+     "out": [
+      "social",
+      "url"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Namechk",
+     "url": "https://namechk.com/",
+     "note": "Checks whether a username is taken on 100+ platforms and as a domain name.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "username"
+     ],
+     "out": [
+      "social",
+      "domain"
+     ],
+     "caution": "'Taken' is a lead, not proof the account belongs to the person."
+    }
+   ]
+  },
+  {
+   "id": "email-phone",
+   "name": "Email & phone",
+   "blurb": "Who's behind the address or the number?",
+   "tools": [
+    {
+     "name": "Epieos",
+     "url": "https://epieos.com/",
+     "note": "Email and phone reverse lookup that surfaces linked accounts without notifying the target.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "email",
+      "phone"
+     ],
+     "out": [
+      "social",
+      "name",
+      "image"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "OSINT Industries",
+     "url": "https://www.osint.industries/",
+     "note": "Real-time lookups across 1500+ sources for accounts and profile data linked to an email, phone or username.",
+     "price": "paid",
+     "form": "web",
+     "inp": [
+      "email",
+      "phone",
+      "username"
+     ],
+     "out": [
+      "social",
+      "name",
+      "image",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "holehe",
+     "url": "https://github.com/megadose/holehe",
+     "note": "Checks which of 120+ sites an email is registered on, using password-recovery flows, without alerting the target.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "email"
+     ],
+     "out": [
+      "social",
+      "phone",
+      "email"
+     ],
+     "caution": "No commits since Sept 2024, so some modules may break."
+    },
+    {
+     "name": "GHunt",
+     "url": "https://github.com/mxrch/GHunt",
+     "note": "Pulls Google account data (profile, services, Maps reviews) from an email address.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "email"
+     ],
+     "out": [
+      "name",
+      "image",
+      "location",
+      "social"
+     ],
+     "caution": "Needs a Google account's session cookies."
+    },
+    {
+     "name": "Hunter",
+     "url": "https://hunter.io/",
+     "note": "Finds and verifies professional email addresses from a name and company domain.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "name",
+      "domain",
+      "company"
+     ],
+     "out": [
+      "email",
+      "name",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "PhoneInfoga",
+     "url": "https://github.com/sundowndev/phoneinfoga",
+     "note": "Scans phone numbers for country, carrier and line type, then footprints them through search engines.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "phone"
+     ],
+     "out": [
+      "location",
+      "company",
+      "social",
+      "url"
+     ],
+     "caution": "Its README says it's stable but unmaintained."
+    },
+    {
+     "name": "Google Messageheader",
+     "url": "https://toolbox.googleapps.com/apps/messageheader/",
+     "note": "Parses a pasted email header into hops, delays and SPF/DKIM/DMARC results.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "email",
+      "document"
+     ],
+     "out": [
+      "ip",
+      "domain"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "MxToolbox header analyzer",
+     "url": "https://mxtoolbox.com/EmailHeaders.aspx",
+     "note": "Email header parser showing relay hops, sending IPs and authentication results.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "email",
+      "document"
+     ],
+     "out": [
+      "ip",
+      "domain"
+     ],
+     "caution": ""
+    }
+   ]
+  },
+  {
+   "id": "breaches",
+   "name": "Breaches & leaks",
+   "blurb": "Was it leaked, and where?",
+   "tools": [
+    {
+     "name": "Have I Been Pwned",
+     "url": "https://haveibeenpwned.com/",
+     "note": "Checks an email against 1,000+ loaded breaches, with free alerts for new ones.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "email",
+      "domain"
+     ],
+     "out": [
+      "breach"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Mozilla Monitor",
+     "url": "https://monitor.mozilla.org/",
+     "note": "Free breach scan for an email address, with step-by-step guidance on what to do next.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "email"
+     ],
+     "out": [
+      "breach"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Hudson Rock (free tools)",
+     "url": "https://www.hudsonrock.com/free-tools",
+     "note": "Free lookups against 33M+ infostealer-infected machines, by email, username or company domain.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "email",
+      "username",
+      "domain"
+     ],
+     "out": [
+      "breach",
+      "domain",
+      "url"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Intelligence X",
+     "url": "https://intelx.io/",
+     "note": "Search engine and archive of leaks, stealer logs, pastes and darknet data for emails, domains, IPs and more.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "email",
+      "domain",
+      "ip",
+      "url",
+      "phone",
+      "crypto"
+     ],
+     "out": [
+      "breach",
+      "document",
+      "email",
+      "url"
+     ],
+     "caution": "Hosts leaked data. Check local law before downloading records."
+    },
+    {
+     "name": "DeHashed",
+     "url": "https://dehashed.com/",
+     "note": "Searchable index of breached data by email, username, IP, name or phone.",
+     "price": "paid",
+     "form": "web",
+     "inp": [
+      "email",
+      "username",
+      "ip",
+      "name",
+      "phone",
+      "domain"
+     ],
+     "out": [
+      "breach",
+      "name",
+      "phone",
+      "location",
+      "ip"
+     ],
+     "caution": "Shows leaked credentials, which some jurisdictions restrict."
+    },
+    {
+     "name": "LeakCheck",
+     "url": "https://leakcheck.io/",
+     "note": "Breach search and monitoring, including info-stealer records.",
+     "price": "paid",
+     "form": "web",
+     "inp": [
+      "email",
+      "username",
+      "phone",
+      "domain"
+     ],
+     "out": [
+      "breach",
+      "name",
+      "phone",
+      "location",
+      "url"
+     ],
+     "caution": "Paid plans show leaked passwords."
+    }
+   ]
+  },
+  {
+   "id": "images",
+   "name": "Images & faces",
+   "blurb": "Where else does this picture, or this face, appear?",
+   "tools": [
+    {
+     "name": "Google Lens",
+     "url": "https://lens.google/",
+     "note": "Search by image to identify objects, landmarks and text, and to find matching pages.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "image"
+     ],
+     "out": [
+      "url",
+      "image",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Yandex Images",
+     "url": "https://yandex.com/images/",
+     "note": "Search-by-photo that's often strongest for similar images and faces.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "image",
+      "url"
+     ],
+     "out": [
+      "url",
+      "image",
+      "social"
+     ],
+     "caution": "Russian-operated: uploads fall under Russian jurisdiction."
+    },
+    {
+     "name": "TinEye",
+     "url": "https://tineye.com/",
+     "note": "Reverse image search over 85B+ images: where an image appears, its first appearance and edited copies.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "image",
+      "url"
+     ],
+     "out": [
+      "url",
+      "image"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "PimEyes",
+     "url": "https://pimeyes.com/en",
+     "note": "Face search engine that finds images containing a given face across the open web.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "face",
+      "image"
+     ],
+     "out": [
+      "url",
+      "image"
+     ],
+     "caution": "Can enable stalking and misidentification. Anyone can request removal: pimeyes.com/en/opt-out."
+    },
+    {
+     "name": "FaceCheck.ID",
+     "url": "https://facecheck.id/",
+     "note": "Face search that matches a photo to social profiles, news, videos and mugshot sites.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "face",
+      "image"
+     ],
+     "out": [
+      "url",
+      "social",
+      "name"
+     ],
+     "caution": "Returns lookalikes. False matches can harm innocent people."
+    },
+    {
+     "name": "Bing Visual Search",
+     "url": "https://www.bing.com/visualsearch",
+     "note": "Microsoft's search by image: similar images and the pages containing them.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "image",
+      "url"
+     ],
+     "out": [
+      "url",
+      "image"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Lenso.ai",
+     "url": "https://lenso.ai/en",
+     "note": "AI reverse image search with place, people and duplicate categories.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "image",
+      "face"
+     ],
+     "out": [
+      "url",
+      "image",
+      "location"
+     ],
+     "caution": "Includes face search, with the same misuse risks."
+    },
+    {
+     "name": "ExifTool",
+     "url": "https://exiftool.org/",
+     "note": "The reference tool for reading and writing metadata (EXIF, GPS, XMP) in images and documents.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "image",
+      "document"
+     ],
+     "out": [
+      "location",
+      "document"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Forensically",
+     "url": "https://29a.ch/photo-forensics/",
+     "note": "In-browser image forensics: clone detection, error level analysis, noise and metadata. Runs client-side.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "image"
+     ],
+     "out": [
+      "image",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "FotoForensics",
+     "url": "https://fotoforensics.com/",
+     "note": "Error level analysis and metadata review for uploaded pictures.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "image",
+      "url"
+     ],
+     "out": [
+      "image",
+      "location"
+     ],
+     "caution": "Uploads are kept by the service, so don't send sensitive images."
+    }
+   ]
+  },
+  {
+   "id": "geolocation",
+   "name": "Geolocation & maps",
+   "blurb": "Where was this taken?",
+   "tools": [
+    {
+     "name": "Google Earth",
+     "url": "https://earth.google.com/web/",
+     "note": "Satellite imagery, 3D terrain and buildings, Street View and historical imagery.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "location"
+     ],
+     "out": [
+      "location",
+      "image"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Overpass Turbo",
+     "url": "https://overpass-turbo.eu/",
+     "note": "Runs OpenStreetMap queries, e.g. 'a church within 200 m of a river and a bridge', and maps the results.",
+     "price": "open-source",
+     "form": "web",
+     "inp": [
+      "location"
+     ],
+     "out": [
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Bellingcat OSM Search",
+     "url": "https://osm-search.bellingcat.com/",
+     "note": "Simpler Overpass: find places where several map features sit near each other.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "location"
+     ],
+     "out": [
+      "location"
+     ],
+     "caution": "Use is audited under Bellingcat's acceptable-use policy."
+    },
+    {
+     "name": "Mapillary",
+     "url": "https://www.mapillary.com/",
+     "note": "3B+ crowdsourced street-level photos, a useful supplement where Street View doesn't reach.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "location"
+     ],
+     "out": [
+      "image",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "SunCalc",
+     "url": "https://www.suncalc.org/",
+     "note": "Sun position, shadow length and direction for any place and time, used for chronolocation.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "location"
+     ],
+     "out": [
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Copernicus Browser",
+     "url": "https://browser.dataspace.copernicus.eu/",
+     "note": "Free Sentinel satellite imagery by area and date. Successor to the EO Browser.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "location"
+     ],
+     "out": [
+      "image",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "PeakVisor",
+     "url": "https://peakvisor.com/",
+     "note": "Identifies mountain ridgelines and peaks and renders them in 3D, for matching skylines in photos.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "image",
+      "location"
+     ],
+     "out": [
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Picarta",
+     "url": "https://picarta.ai/",
+     "note": "AI that predicts where a photo was taken, even without EXIF.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "image"
+     ],
+     "out": [
+      "location"
+     ],
+     "caution": "Predictions are leads, not proof."
+    },
+    {
+     "name": "ShadowFinder",
+     "url": "https://github.com/bellingcat/ShadowFinder",
+     "note": "Bellingcat tool: works out where on Earth a shadow of a given length could fall at a given time.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "image"
+     ],
+     "out": [
+      "location"
+     ],
+     "caution": ""
+    }
+   ]
+  },
+  {
+   "id": "infrastructure",
+   "name": "Domains & infrastructure",
+   "blurb": "Who runs this, and what else do they run?",
+   "tools": [
+    {
+     "name": "Shodan",
+     "url": "https://www.shodan.io/",
+     "note": "Search engine for internet-connected devices and exposed services.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "ip",
+      "domain",
+      "company"
+     ],
+     "out": [
+      "ip",
+      "domain",
+      "location",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Censys",
+     "url": "https://censys.com/",
+     "note": "Internet-wide scan data on hosts, services and certificates.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "ip",
+      "domain",
+      "company"
+     ],
+     "out": [
+      "ip",
+      "domain",
+      "location",
+      "company"
+     ],
+     "caution": "Free access is limited."
+    },
+    {
+     "name": "crt.sh",
+     "url": "https://crt.sh/",
+     "note": "Certificate Transparency search: every certificate issued for a domain reveals its subdomains.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "domain",
+      "company"
+     ],
+     "out": [
+      "domain",
+      "company"
+     ],
+     "caution": "Often slow under load."
+    },
+    {
+     "name": "urlscan.io",
+     "url": "https://urlscan.io/",
+     "note": "Scans a URL in a sandbox and records requests, IPs and a screenshot. Past scans are searchable.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "url",
+      "domain",
+      "ip"
+     ],
+     "out": [
+      "url",
+      "domain",
+      "ip",
+      "image"
+     ],
+     "caution": "Public scans are visible to everyone."
+    },
+    {
+     "name": "SecurityTrails",
+     "url": "https://securitytrails.com/",
+     "note": "Current and historical DNS and WHOIS data.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "domain",
+      "ip"
+     ],
+     "out": [
+      "domain",
+      "ip",
+      "email",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "DNSDumpster",
+     "url": "https://dnsdumpster.com/",
+     "note": "Free DNS recon that maps the hosts behind a domain.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "domain"
+     ],
+     "out": [
+      "domain",
+      "ip",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "VirusTotal",
+     "url": "https://www.virustotal.com/",
+     "note": "Checks files, URLs, domains and IPs against 70+ scanners, with relationship graphs.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "url",
+      "domain",
+      "ip",
+      "document"
+     ],
+     "out": [
+      "domain",
+      "ip",
+      "url"
+     ],
+     "caution": "Uploads are shared with security vendors. Never upload confidential files."
+    },
+    {
+     "name": "Netlas",
+     "url": "https://netlas.io/",
+     "note": "Scan, DNS, WHOIS and certificate data for discovering online assets.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "ip",
+      "domain",
+      "url"
+     ],
+     "out": [
+      "ip",
+      "domain",
+      "location",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "ViewDNS.info",
+     "url": "https://viewdns.info/",
+     "note": "Dozens of lookups: WHOIS, reverse IP, reverse MX, ASN, propagation.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "domain",
+      "ip",
+      "email",
+      "name"
+     ],
+     "out": [
+      "domain",
+      "ip",
+      "location",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "BuiltWith",
+     "url": "https://builtwith.com/",
+     "note": "Shows which technologies a site runs (analytics, CMS, CDN, ad tags).",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "domain"
+     ],
+     "out": [
+      "domain",
+      "company"
+     ],
+     "caution": ""
+    }
+   ]
+  },
+  {
+   "id": "archives",
+   "name": "Archives & page history",
+   "blurb": "What did it say before?",
+   "tools": [
+    {
+     "name": "Wayback Machine",
+     "url": "https://web.archive.org/",
+     "note": "The Internet Archive's history of the web, searchable by URL, with Save Page Now for preserving evidence.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "url",
+      "domain"
+     ],
+     "out": [
+      "url",
+      "document",
+      "image"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "archive.today",
+     "url": "https://archive.ph/",
+     "note": "On-demand snapshots with short permanent links; it often catches pages other archives miss.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "url",
+      "domain"
+     ],
+     "out": [
+      "url",
+      "image"
+     ],
+     "caution": "Run by an anonymous operator, and availability varies. Keep a second copy."
+    },
+    {
+     "name": "Common Crawl Index",
+     "url": "https://index.commoncrawl.org/",
+     "note": "URL index for Common Crawl's open web-crawl archives.",
+     "price": "free",
+     "form": "api",
+     "inp": [
+      "url",
+      "domain"
+     ],
+     "out": [
+      "url",
+      "document"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "gau",
+     "url": "https://github.com/lc/gau",
+     "note": "Fetches every known URL for a domain from the Wayback Machine, Common Crawl, OTX and urlscan.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "domain"
+     ],
+     "out": [
+      "url"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "changedetection.io",
+     "url": "https://github.com/dgtlmoon/changedetection.io",
+     "note": "Self-hosted page-change monitor with alerts to Discord, email and webhooks.",
+     "price": "open-source",
+     "form": "web",
+     "inp": [
+      "url"
+     ],
+     "out": [
+      "url",
+      "document"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Visualping",
+     "url": "https://visualping.io/",
+     "note": "Hosted page-change monitoring with alerts.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "url"
+     ],
+     "out": [
+      "url",
+      "image"
+     ],
+     "caution": ""
+    }
+   ]
+  },
+  {
+   "id": "video-social",
+   "name": "Video & social verification",
+   "blurb": "Is this footage what it claims to be?",
+   "tools": [
+    {
+     "name": "InVID-WeVerify plugin",
+     "url": "https://github.com/AFP-Medialab/verification-plugin",
+     "note": "AFP's verification extension: keyframes, reverse image search, magnifier and forensic filters for video.",
+     "price": "free",
+     "form": "extension",
+     "inp": [
+      "url",
+      "image"
+     ],
+     "out": [
+      "image",
+      "url",
+      "social",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "yt-dlp",
+     "url": "https://github.com/yt-dlp/yt-dlp",
+     "note": "Downloads video from thousands of sites and extracts metadata such as uploader and upload date.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "url"
+     ],
+     "out": [
+      "username",
+      "image"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "TGStat",
+     "url": "https://tgstat.com/",
+     "note": "Telegram channel catalog with full-text search across ~67B posts.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "username",
+      "name",
+      "url"
+     ],
+     "out": [
+      "social",
+      "username"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Telemetrio",
+     "url": "https://telemetr.io/en",
+     "note": "Telegram analytics: keyword post search, channel stats and bot-subscriber detection.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "username",
+      "name"
+     ],
+     "out": [
+      "social",
+      "username"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Instaloader",
+     "url": "https://github.com/instaloader/instaloader",
+     "note": "Downloads Instagram posts with captions, comments, geotags and metadata.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "username",
+      "social"
+     ],
+     "out": [
+      "image",
+      "location",
+      "social",
+      "username"
+     ],
+     "caution": "Scraping may breach Instagram's terms."
+    },
+    {
+     "name": "Social Searcher",
+     "url": "https://www.social-searcher.com/",
+     "note": "Searches public posts and mentions across social networks by keyword or name.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "name",
+      "username"
+     ],
+     "out": [
+      "social",
+      "username",
+      "url"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "4CAT",
+     "url": "https://github.com/digitalmethodsinitiative/4cat",
+     "note": "Self-hosted research toolkit for capturing and analysing social media datasets.",
+     "price": "open-source",
+     "form": "web",
+     "inp": [
+      "social",
+      "url"
+     ],
+     "out": [
+      "social",
+      "username"
+     ],
+     "caution": "Check each platform's terms before collecting."
+    },
+    {
+     "name": "Telegram Phone Number Checker",
+     "url": "https://github.com/bellingcat/telegram-phone-number-checker",
+     "note": "Bellingcat tool: checks whether phone numbers are linked to Telegram accounts.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "phone"
+     ],
+     "out": [
+      "username",
+      "name",
+      "social"
+     ],
+     "caution": "Needs Telegram API credentials. Use only within authorized scope."
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "name": "Companies & public records",
+   "blurb": "Follow the paperwork.",
+   "tools": [
+    {
+     "name": "OpenCorporates",
+     "url": "https://opencorporates.com",
+     "note": "Open database of companies built from official registries: officers, filings and addresses.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "company",
+      "name"
+     ],
+     "out": [
+      "company",
+      "name",
+      "location",
+      "document"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "OpenSanctions",
+     "url": "https://www.opensanctions.org",
+     "note": "Sanctions lists, watchlists and politically exposed persons from 499 sources, every value sourced.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "name",
+      "company",
+      "crypto"
+     ],
+     "out": [
+      "name",
+      "company",
+      "location",
+      "crypto",
+      "document"
+     ],
+     "caution": "Free for non-commercial use only."
+    },
+    {
+     "name": "ICIJ Offshore Leaks",
+     "url": "https://offshoreleaks.icij.org",
+     "note": "810,000+ offshore entities from the Panama, Paradise and Pandora Papers.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "name",
+      "company",
+      "location"
+     ],
+     "out": [
+      "company",
+      "name",
+      "location",
+      "document"
+     ],
+     "caution": "Being listed doesn't mean wrongdoing."
+    },
+    {
+     "name": "SEC EDGAR full-text search",
+     "url": "https://www.sec.gov/edgar/search/",
+     "note": "Full-text search of SEC filings since 2001.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "company",
+      "name"
+     ],
+     "out": [
+      "document",
+      "company",
+      "name",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "CourtListener",
+     "url": "https://www.courtlistener.com",
+     "note": "Millions of US court opinions and dockets, from the non-profit Free Law Project.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "name",
+      "company"
+     ],
+     "out": [
+      "document",
+      "name",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "UK Companies House",
+     "url": "https://find-and-update.company-information.service.gov.uk",
+     "note": "UK companies, officers and people with significant control, with filing histories.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "company",
+      "name"
+     ],
+     "out": [
+      "company",
+      "name",
+      "location",
+      "document"
+     ],
+     "caution": "Filings aren't verified by the registry."
+    },
+    {
+     "name": "ProPublica Nonprofit Explorer",
+     "url": "https://projects.propublica.org/nonprofits/",
+     "note": "US nonprofit tax returns: executive pay, revenue and expenses.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "company",
+      "name"
+     ],
+     "out": [
+      "document",
+      "company",
+      "name"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "LittleSis",
+     "url": "https://littlesis.org",
+     "note": "Who-knows-who database of relationships across business and government.",
+     "price": "open-source",
+     "form": "web",
+     "inp": [
+      "name",
+      "company"
+     ],
+     "out": [
+      "name",
+      "company",
+      "document"
+     ],
+     "caution": "Run by an advocacy group, so verify claims against primary sources."
+    },
+    {
+     "name": "OCCRP Aleph Pro",
+     "url": "https://aleph.occrp.org",
+     "note": "OCCRP's archive of government records, leaks and documents for following the money.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "name",
+      "company",
+      "document"
+     ],
+     "out": [
+      "company",
+      "name",
+      "document",
+      "location"
+     ],
+     "caution": "Access needs an approved application (journalists and researchers)."
+    },
+    {
+     "name": "TruePeopleSearch",
+     "url": "https://www.truepeoplesearch.com",
+     "note": "US people-search: addresses, phones, relatives from a name, phone or address.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "name",
+      "phone",
+      "location",
+      "email"
+     ],
+     "out": [
+      "name",
+      "phone",
+      "email",
+      "location"
+     ],
+     "caution": "A data broker. Records are often outdated, and it carries real doxxing risk. Search yourself, then opt out."
+    }
+   ]
+  },
+  {
+   "id": "vehicles",
+   "name": "Aircraft, ships & vehicles",
+   "blurb": "Things that move broadcast where they are.",
+   "tools": [
+    {
+     "name": "ADS-B Exchange",
+     "url": "https://globe.adsbexchange.com",
+     "note": "Unfiltered global aircraft tracking from 25K+ receivers, live and historical.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "aircraft",
+      "location"
+     ],
+     "out": [
+      "aircraft",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Airplanes.live",
+     "url": "https://airplanes.live",
+     "note": "Community-run, unfiltered ADS-B/MLAT map, including military traffic.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "aircraft",
+      "location"
+     ],
+     "out": [
+      "aircraft",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Flightradar24",
+     "url": "https://www.flightradar24.com",
+     "note": "The best-known flight tracker, with history, alerts and APIs.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "aircraft",
+      "location"
+     ],
+     "out": [
+      "aircraft",
+      "location"
+     ],
+     "caution": "Filters some aircraft at the owner's request."
+    },
+    {
+     "name": "OpenSky Network",
+     "url": "https://opensky-network.org",
+     "note": "Non-profit with open ADS-B and Mode S data, a historical database and an API.",
+     "price": "free",
+     "form": "api",
+     "inp": [
+      "aircraft",
+      "location"
+     ],
+     "out": [
+      "aircraft",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "FAA Registry",
+     "url": "https://registry.faa.gov/aircraftinquiry",
+     "note": "US aircraft lookup by N-number, owner, make or location.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "aircraft",
+      "name",
+      "location"
+     ],
+     "out": [
+      "name",
+      "location",
+      "aircraft",
+      "document"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "MarineTraffic",
+     "url": "https://www.marinetraffic.com",
+     "note": "AIS ship tracking: live positions, port calls and vessel details.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "ship",
+      "location"
+     ],
+     "out": [
+      "ship",
+      "location",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "VesselFinder",
+     "url": "https://www.vesselfinder.com",
+     "note": "AIS ship and container tracking with a live map.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "ship",
+      "location"
+     ],
+     "out": [
+      "ship",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Global Fishing Watch",
+     "url": "https://globalfishingwatch.org/map",
+     "note": "Open map of vessel activity combining AIS, VMS and satellite detections, showing encounters and loitering.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "ship",
+      "location"
+     ],
+     "out": [
+      "ship",
+      "location"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Equasis",
+     "url": "https://www.equasis.org",
+     "note": "Ship safety records plus the companies that own, manage and class each vessel.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "ship",
+      "company"
+     ],
+     "out": [
+      "ship",
+      "company",
+      "document"
+     ],
+     "caution": "Free registration required."
+    },
+    {
+     "name": "NHTSA VIN decoder",
+     "url": "https://vpic.nhtsa.dot.gov/decoder/",
+     "note": "Decodes a VIN into make, model, year and plant.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "vehicle"
+     ],
+     "out": [
+      "vehicle",
+      "location"
+     ],
+     "caution": "Specs only, no owner data."
+    }
+   ]
+  },
+  {
+   "id": "crypto",
+   "name": "Crypto & blockchain",
+   "blurb": "Follow the money on-chain.",
+   "tools": [
+    {
+     "name": "Arkham",
+     "url": "https://arkm.com/explorer",
+     "note": "Multi-chain explorer that labels wallets with real-world entities and visualizes fund flows.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "crypto",
+      "company",
+      "name"
+     ],
+     "out": [
+      "crypto",
+      "company",
+      "name"
+     ],
+     "caution": "Labels can be wrong, so verify before attributing."
+    },
+    {
+     "name": "Etherscan",
+     "url": "https://etherscan.io",
+     "note": "The Ethereum explorer: addresses, transactions, tokens, labels and ENS names.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "crypto"
+     ],
+     "out": [
+      "crypto",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "mempool.space",
+     "url": "https://mempool.space",
+     "note": "Open-source, self-hostable Bitcoin explorer.",
+     "price": "open-source",
+     "form": "web",
+     "inp": [
+      "crypto"
+     ],
+     "out": [
+      "crypto"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Breadcrumbs",
+     "url": "https://www.breadcrumbs.app",
+     "note": "Visual fund-tracing graphs with risk scores and entity labels.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "crypto"
+     ],
+     "out": [
+      "crypto",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "MetaSleuth",
+     "url": "https://metasleuth.io",
+     "note": "BlockSec's fund-flow tracer with 600M+ address labels.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "crypto"
+     ],
+     "out": [
+      "crypto",
+      "company"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Blockchair",
+     "url": "https://blockchair.com",
+     "note": "Explorer and analytics across 48 blockchains.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "crypto"
+     ],
+     "out": [
+      "crypto"
+     ],
+     "caution": ""
+    },
+    {
+     "name": "Chainabuse",
+     "url": "https://www.chainabuse.com",
+     "note": "Community reports of crypto scams, searchable by address or domain.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "crypto",
+      "domain",
+      "url"
+     ],
+     "out": [
+      "crypto",
+      "domain",
+      "url"
+     ],
+     "caution": "Reports are user-submitted and unverified."
+    },
+    {
+     "name": "Tronscan",
+     "url": "https://tronscan.org",
+     "note": "TRON explorer, important for tracing USDT-TRC20 transfers.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "crypto"
+     ],
+     "out": [
+      "crypto"
+     ],
+     "caution": ""
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "name": "Learn the method",
+   "blurb": "Method beats tools.",
+   "tools": [
+    {
+     "name": "Bellingcat Online Investigations Toolkit",
+     "url": "https://bellingcat.gitbook.io/toolkit",
+     "note": "Regularly updated, hands-on reviews of tools for maps, geolocation, verification, archiving and people search.",
+     "price": "free",
+     "form": "guide",
+     "inp": [],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "The Bellingcat Challenge",
+     "url": "https://challenge.bellingcat.com/",
+     "note": "118 challenges from beginner to expert: geolocation, chronolocation and verification. Currently running a December Daily series.",
+     "price": "free",
+     "form": "ctf",
+     "inp": [],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "Berkeley Protocol",
+     "url": "https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source",
+     "note": "UN and UC Berkeley standard for collecting and preserving digital open-source evidence legally and ethically.",
+     "price": "free",
+     "form": "guide",
+     "inp": [],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "Trace Labs Search Party",
+     "url": "https://www.tracelabs.org/initiatives/search-party/",
+     "note": "Crowdsourced OSINT CTF where the flags help find real missing persons.",
+     "price": "free",
+     "form": "ctf",
+     "inp": [],
+     "out": [],
+     "caution": "Uses real cases, so follow the code of conduct."
+    },
+    {
+     "name": "Gralhix OSINT exercises",
+     "url": "https://gralhix.com/list-of-osint-exercises/",
+     "note": "Free exercises from novice to expert, each with a full walkthrough.",
+     "price": "free",
+     "form": "ctf",
+     "inp": [],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "Awesome OSINT",
+     "url": "https://github.com/jivoi/awesome-osint",
+     "note": "The big curated list: dozens of categories, actively maintained.",
+     "price": "open-source",
+     "form": "list",
+     "inp": [],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "The OSINT Newsletter",
+     "url": "https://osintnewsletter.com/",
+     "note": "Weekly news, tools and techniques, plus a podcast.",
+     "price": "freemium",
+     "form": "newsletter",
+     "inp": [],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "IntelTechniques blog",
+     "url": "https://inteltechniques.com/blog/",
+     "note": "Michael Bazzell's free guides and tool updates (author of OSINT Techniques and Extreme Privacy).",
+     "price": "freemium",
+     "form": "guide",
+     "inp": [],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "OSINT Dojo",
+     "url": "https://www.osintdojo.com/",
+     "note": "Beginner path through free resources and progressive challenges.",
+     "price": "free",
+     "form": "course",
+     "inp": [],
+     "out": [],
+     "caution": "Content looks largely unchanged since ~2022."
+    }
+   ]
+  },
+  {
+   "id": "protect",
+   "name": "Protect yourself",
+   "blurb": "Run these against yourself first.",
+   "tools": [
+    {
+     "name": "Big Ass Data Broker Opt-Out List",
+     "url": "https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List",
+     "note": "Priority-ordered opt-out links for people-search sites and data brokers, flagged where ID or payment is required.",
+     "price": "free",
+     "form": "list",
+     "inp": [
+      "name",
+      "phone",
+      "email",
+      "location"
+     ],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "Google Results about you",
+     "url": "https://myactivity.google.com/results-about-you",
+     "note": "Finds Google results showing personal contact info, alerts on new ones and requests removal.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "name",
+      "phone",
+      "email",
+      "location"
+     ],
+     "out": [],
+     "caution": "Removal from Search doesn't delete the source page."
+    },
+    {
+     "name": "IntelTechniques Data Removal Workbook",
+     "url": "https://inteltechniques.com/workbook.html",
+     "note": "Free step-by-step data-broker removal guide with direct links.",
+     "price": "free",
+     "form": "guide",
+     "inp": [
+      "name",
+      "phone",
+      "email",
+      "location",
+      "breach"
+     ],
+     "out": [],
+     "caution": "The broker list was last updated in Oct 2024."
+    },
+    {
+     "name": "Have I Been Pwned (Notify Me)",
+     "url": "https://haveibeenpwned.com/NotifyMe",
+     "note": "Free alerts when an email shows up in a new breach.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "email",
+      "breach"
+     ],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "EFF Surveillance Self-Defense",
+     "url": "https://ssd.eff.org/",
+     "note": "EFF's guides and threat-model playlists for staying private online.",
+     "price": "free",
+     "form": "guide",
+     "inp": [
+      "email",
+      "phone",
+      "location",
+      "social",
+      "ip"
+     ],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "Privacy Guides",
+     "url": "https://www.privacyguides.org/en/",
+     "note": "Independent, no-affiliate privacy tool recommendations and guides.",
+     "price": "free",
+     "form": "guide",
+     "inp": [
+      "email",
+      "ip",
+      "social",
+      "location"
+     ],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "JustDeleteMe",
+     "url": "https://justdeleteme.xyz/",
+     "note": "Direct account-deletion links for web services, rated by difficulty.",
+     "price": "open-source",
+     "form": "list",
+     "inp": [
+      "username",
+      "email",
+      "social"
+     ],
+     "out": [],
+     "caution": ""
+    },
+    {
+     "name": "PimEyes opt-out",
+     "url": "https://pimeyes.com/en/opt-out",
+     "note": "Asks PimEyes to remove a face from its index and from future results.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "face",
+      "image"
+     ],
+     "out": [],
+     "caution": "Requires uploading a face photo. Source pages stay online."
+    },
+    {
+     "name": "California DROP",
+     "url": "https://privacy.ca.gov/drop/",
+     "note": "One request that tells hundreds of registered data brokers to delete a Californian's data.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "name",
+      "email",
+      "phone",
+      "location"
+     ],
+     "out": [],
+     "caution": "California residents only."
+    },
+    {
+     "name": "Permission Slip",
+     "url": "https://joindeleteme.com/permission-slip/",
+     "note": "App for sending opt-out and deletion requests and tracking them.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "name",
+      "email",
+      "phone",
+      "location"
+     ],
+     "out": [],
+     "caution": "Formerly Consumer Reports, now run by DeleteMe. Plus is paid."
+    }
+   ]
+  },
+  {
+   "id": "ryan",
+   "name": "Ryan Montgomery picks",
+   "blurb": "Tools Ryan Montgomery (0day) names or demos on camera. Each links to the moment he says it.",
+   "tools": [
+    {
+     "name": "holehe",
+     "url": "https://github.com/megadose/holehe",
+     "note": "Shows which sites an email is registered on.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "email"
+     ],
+     "out": [
+      "social"
+     ],
+     "caution": "",
+     "group": "osint",
+     "src": "https://www.youtube.com/watch?v=5wZUwZWxMLQ&t=5132",
+     "quote": "“a good one for people to try on their own… it's not going to notify the person”",
+     "strength": "strong"
+    },
+    {
+     "name": "WhatsMyName",
+     "url": "https://whatsmyname.app/",
+     "note": "Username search across hundreds of sites.",
+     "price": "free",
+     "form": "web",
+     "inp": [
+      "username"
+     ],
+     "out": [
+      "social",
+      "url"
+     ],
+     "caution": "",
+     "group": "osint",
+     "src": "https://www.youtube.com/watch?v=5wZUwZWxMLQ&t=5049",
+     "quote": "“the username search, whatsmyname.app, that's a good one”",
+     "strength": "strong"
+    },
+    {
+     "name": "Sherlock",
+     "url": "https://github.com/sherlock-project/sherlock",
+     "note": "Terminal tool that finds accounts tied to a username.",
+     "price": "open-source",
+     "form": "cli",
+     "inp": [
+      "username"
+     ],
+     "out": [
+      "social",
+      "url"
+     ],
+     "caution": "",
+     "group": "osint",
+     "src": "https://www.youtube.com/watch?v=5wZUwZWxMLQ&t=5188",
+     "quote": "“another good one in the terminal to identify accounts connected to a username”",
+     "strength": "strong"
+    },
+    {
+     "name": "TinEye",
+     "url": "https://tineye.com/",
+     "note": "Reverse image search for exact copies.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "image"
+     ],
+     "out": [
+      "url",
+      "image"
+     ],
+     "caution": "",
+     "group": "osint",
+     "src": "https://www.youtube.com/watch?v=5wZUwZWxMLQ&t=5067",
+     "quote": "“you can use TinEye… to do reverse image searching”",
+     "strength": "strong"
+    },
+    {
+     "name": "PimEyes",
+     "url": "https://pimeyes.com/en",
+     "note": "Reverse face search, which he demos live but only half-endorses.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "face",
+      "image"
+     ],
+     "out": [
+      "url",
+      "image"
+     ],
+     "caution": "",
+     "group": "osint",
+     "src": "https://www.youtube.com/watch?v=5wZUwZWxMLQ&t=5054",
+     "quote": "“It works. It's not the greatest. It used to be better.”",
+     "strength": "lukewarm"
+    },
+    {
+     "name": "Whitepages",
+     "url": "https://www.whitepages.com/",
+     "note": "People-search data broker, used to pivot from a name.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "name",
+      "phone",
+      "location"
+     ],
+     "out": [
+      "phone",
+      "location",
+      "name"
+     ],
+     "caution": "A data broker. Search yourself, then opt out (see Protect yourself).",
+     "group": "osint",
+     "src": "https://www.youtube.com/watch?v=5wZUwZWxMLQ&t=5209",
+     "quote": "“using the name at a data broker like white pages or instant checkmate”",
+     "strength": "example"
+    },
+    {
+     "name": "TryHackMe",
+     "url": "https://tryhackme.com/",
+     "note": "Guided hacking and OSINT rooms; his top learning pick.",
+     "price": "freemium",
+     "form": "course",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "learn",
+     "src": "https://www.youtube.com/watch?v=5wZUwZWxMLQ&t=4980",
+     "quote": "“Go on a site like TryHackMe or Google search OSINT challenge and start doing the challenges.”",
+     "strength": "strong"
+    },
+    {
+     "name": "Hack The Box",
+     "url": "https://www.hackthebox.com/",
+     "note": "CTF and lab platform he names as an alternative.",
+     "price": "freemium",
+     "form": "course",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "learn",
+     "src": "https://podcasts.apple.com/us/podcast/255-ryan-montgomery-roblox-minecraft-hacker-exposes/id1492492083?i=1000737576739",
+     "quote": "“there's TryHackMe, there's Hack The Box, there's Port Swigger Academy”",
+     "strength": "listed"
+    },
+    {
+     "name": "PortSwigger Web Security Academy",
+     "url": "https://portswigger.net/web-security",
+     "note": "Free web-security labs.",
+     "price": "free",
+     "form": "course",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "learn",
+     "src": "https://podcasts.apple.com/us/podcast/255-ryan-montgomery-roblox-minecraft-hacker-exposes/id1492492083?i=1000737576739",
+     "quote": "named in the same list",
+     "strength": "listed"
+    },
+    {
+     "name": "YubiKey",
+     "url": "https://www.yubico.com/",
+     "note": "Hardware security key; he uses one on every account that supports it.",
+     "price": "paid",
+     "form": "hardware",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "protect",
+     "src": "https://www.youtube.com/watch?v=Uj81Qo15wBc&t=4510",
+     "quote": "“I have a YubiKey for anything that allows me to use one.”",
+     "strength": "strong"
+    },
+    {
+     "name": "Bark",
+     "url": "https://www.bark.us/",
+     "note": "Parental monitoring that flags predatory messages, bullying and self-harm.",
+     "price": "paid",
+     "form": "app",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "protect",
+     "src": "https://www.youtube.com/watch?v=5wZUwZWxMLQ&t=6176",
+     "quote": "“I'm not sponsored by any of them, but I like Bark… Bark is my favorite.”",
+     "strength": "strong"
+    },
+    {
+     "name": "Pentester NPD check",
+     "url": "https://pentester.com/",
+     "note": "Free check for whether your data is in the National Public Data breach.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "email",
+      "name",
+      "phone"
+     ],
+     "out": [
+      "breach"
+     ],
+     "caution": "His own company, so this is a self-interested pick.",
+     "group": "protect",
+     "src": "https://www.youtube.com/watch?v=Uj81Qo15wBc&t=1304",
+     "quote": "“it's completely free, go to npd.pentester.com”",
+     "strength": "self"
+    },
+    {
+     "name": "Meshtastic",
+     "url": "https://meshtastic.org/",
+     "note": "Open-source, encrypted, off-grid LoRa mesh messaging.",
+     "price": "open-source",
+     "form": "firmware",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "protect",
+     "src": "https://www.youtube.com/watch?v=Uj81Qo15wBc&t=3642",
+     "quote": "“If the grid was to go down… you could use a Meshtastic. Open source, it's free.”",
+     "strength": "strong"
+    },
+    {
+     "name": "Rayhunter (EFF)",
+     "url": "https://github.com/EFForg/rayhunter",
+     "note": "EFF firmware that turns a cheap hotspot into an IMSI-catcher (stingray) detector.",
+     "price": "open-source",
+     "form": "firmware",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "protect",
+     "src": "https://podcasts.apple.com/us/podcast/255-ryan-montgomery-roblox-minecraft-hacker-exposes/id1492492083?i=1000737576739",
+     "quote": "“I modified this hotspot with a custom firmware called RayHunter”",
+     "strength": "demo"
+    },
+    {
+     "name": "Flipper Zero",
+     "url": "https://flipper.net",
+     "note": "Pocket multi-tool for sub-GHz, NFC, RFID and IR, which he always carries.",
+     "price": "paid",
+     "form": "hardware",
+     "inp": [],
+     "out": [],
+     "caution": "Shown to warn people, not as a shopping list.",
+     "group": "gear",
+     "src": "https://www.youtube.com/watch?v=S2KWJQo6W_Q",
+     "quote": "demos a modded Flipper running fake Wi-Fi networks that harvest passwords",
+     "strength": "threat demo"
+    },
+    {
+     "name": "HackRF One",
+     "url": "https://greatscottgadgets.com/hackrf/one/",
+     "note": "1 MHz to 6 GHz software-defined radio.",
+     "price": "paid",
+     "form": "hardware",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "gear",
+     "src": "https://www.youtube.com/watch?v=f2m3YaBw4oQ&t=350",
+     "quote": "demos it with a PortaPack, replaying key-fob signals",
+     "strength": "threat demo"
+    },
+    {
+     "name": "Pwnagotchi",
+     "url": "https://pwnagotchi.ai",
+     "note": "A Pi Zero that 'eats' Wi-Fi handshakes for password cracking.",
+     "price": "open-source",
+     "form": "hardware",
+     "inp": [],
+     "out": [],
+     "caution": "",
+     "group": "gear",
+     "src": "https://www.youtube.com/watch?v=f2m3YaBw4oQ&t=605",
+     "quote": "“it lives off of eating Wi-Fi networks”",
+     "strength": "threat demo"
+    },
+    {
+     "name": "O.MG Cable",
+     "url": "https://o.mg.lol",
+     "note": "A charging cable with a hidden wireless implant.",
+     "price": "paid",
+     "form": "hardware",
+     "inp": [],
+     "out": [],
+     "caution": "The defense he recommends: a USB data blocker.",
+     "group": "gear",
+     "src": "https://x.com/0dayCTF/status/1849541508241801395",
+     "quote": "“This charger can wirelessly give anyone full access to your device… get a USB data blocker.”",
+     "strength": "threat demo"
+    }
+   ]
+  }
+ ]
+}

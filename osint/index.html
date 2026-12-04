@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>osint tools — 0c0</title>
+<meta name="description" content="OSINT tools you can pivot through: start from a username, email, photo or domain and see what each tool reveals.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<style>
+  :root { --bg:#0e1013; --fg:#d8dee4; --dim:#7d8590; --accent:#7fd1b9; --line:#22272e; --hover:#151a1f; --chip:#161b21; --warn:#e3b341; --hit:#0f2a24; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fafaf7; --fg:#1d2125; --dim:#626a73; --accent:#1f7a63; --line:#e3e3dc; --hover:#f0f0ea; --chip:#efefe9; --warn:#8a5a00; --hit:#dcefe8; } }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font: 15px/1.55 ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; padding:3rem 1.5rem; }
+  .wrap { max-width: 72rem; margin: 0 auto; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  nav.site { display:flex; flex-wrap:wrap; gap:.25rem 1.5ch; align-items:baseline; margin-bottom: 2rem; padding-bottom:.75rem; border-bottom:1px solid var(--line); }
+  nav.site a { color: var(--dim); }
+  nav.site a:hover { color: var(--accent); }
+  nav.site a.home { color: var(--fg); font-weight:600; margin-right:1ch; letter-spacing:.06em; }
+  nav.site a.home span, nav.site a[aria-current] { color: var(--accent); }
+  nav.site a[aria-current] { border-bottom-color: var(--accent); }
+  h1 { font-size: 2rem; letter-spacing: .06em; margin: 0 0 .25rem; font-weight: 600; }
+  h1 span { color: var(--accent); }
+  .tag { color: var(--dim); margin: 0 0 .35rem; }
+  .stats { color: var(--dim); font-size: .85rem; margin: 0 0 1.5rem; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  /* ---- console ---- */
+  .console { display:none; border:1px solid var(--line); background:var(--hover); padding: .9rem 1rem 1rem; margin: 0 0 1.5rem; }
+  .js .console { display:block; }
+  .how { color: var(--dim); font-size: .85rem; margin: 0 0 .7rem; }
+  .how b { color: var(--fg); font-weight: 600; }
+  .row { display:flex; flex-wrap:wrap; gap:.4rem .45rem; align-items:center; }
+  .lbl { color: var(--dim); font-size: .8rem; margin-right: .3rem; }
+  .ty { font-size: .82rem; padding: .08rem .5rem; border:1px solid var(--line); background: var(--chip); border-radius: 3px; color: var(--fg); }
+  .ty sup { color: var(--dim); font-size: .7rem; margin-left: .25rem; }
+  .ty:hover, .ty:focus-visible { border-color: var(--accent); color: var(--accent); outline:none; }
+  .ty.on { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .ty.on sup { color: var(--bg); }
+  .ty.hit { border-color: var(--accent); color: var(--accent); background: var(--hit); }
+  #reach { margin-top:.7rem; min-height:1.6rem; }
+  .filters { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; align-items:center; margin-top:.8rem; padding-top:.8rem; border-top:1px dashed var(--line); }
+  #q { font: inherit; color: var(--fg); background: var(--bg); border:1px solid var(--line); padding: .25rem .5rem; width: 16rem; max-width: 100%; border-radius: 3px; }
+  #q:focus { outline: none; border-color: var(--accent); }
+  .seg button { color: var(--dim); padding: 0 .35rem; border-bottom: 1px solid transparent; }
+  .seg button[aria-pressed=true] { color: var(--accent); border-bottom-color: var(--accent); }
+  .filters label { color: var(--dim); cursor: pointer; }
+  /* sticky trail */
+  .trailbar { display:none; position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 0; margin: 0 0 1rem; }
+  .js .trailbar { display:flex; gap: .5rem 1rem; flex-wrap: wrap; align-items: baseline; }
+  .ps { color: var(--accent); }
+  #trail button { color: var(--fg); }
+  #trail button:hover { color: var(--accent); }
+  #trail .sep { color: var(--dim); margin: 0 .4ch; }
+  #trail .cur { color: var(--accent); font-weight: 600; }
+  #count { color: var(--dim); font-size: .85rem; }
+  #clear { color: var(--dim); font-size: .85rem; }
+  #clear:hover { color: var(--accent); }
+  /* ---- layout ---- */
+  .layout { display:grid; grid-template-columns: 14rem 1fr; gap: 2.5rem; align-items:start; }
+  .rail { position: sticky; top: 3.2rem; font-size: .88rem; }
+  .rail a { display:flex; justify-content:space-between; color: var(--dim); padding: .18rem 0; border: 0; }
+  .rail a:hover { color: var(--accent); }
+  .rail a.zero { opacity: .35; }
+  .rail .c { color: var(--dim); }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; gap: 1rem; }
+    .rail { position: static; display:flex; gap: .2rem 1.2rem; flex-wrap: wrap; }
+  }
+  section.cat { margin: 0 0 2.75rem; scroll-margin-top: 3.5rem; }
+  section.cat[hidden] { display:none; }
+  h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .15rem; letter-spacing: .03em; }
+  h2 a { color: var(--fg); }
+  h2 a::before { content: "# "; color: var(--accent); }
+  .blurb { color: var(--dim); margin: 0 0 .7rem; font-size: .9rem; }
+  ul.tools { list-style:none; padding:0; margin:0; border-top:1px solid var(--line); }
+  li.tool { border-bottom:1px solid var(--line); padding: .75rem .5rem .8rem; }
+  li.tool[hidden] { display:none; }
+  li.tool:hover { background: var(--hover); }
+  .hd { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.2rem 1rem; align-items:baseline; }
+  .nm { font-weight: 600; }
+  .meta { display:flex; gap:.5rem; font-size:.75rem; color: var(--dim); }
+  .p-free, .p-open-source { color: var(--accent); }
+  .p-paid { color: var(--warn); }
+  .od { color: var(--bg); background: var(--accent); padding: 0 .35rem; border-radius: 2px; border:0; font-size:.72rem; }
+  .od:hover { border:0; opacity:.85; }
+  .nt { margin: .2rem 0 .45rem; }
+  .io { display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; }
+  .io .ty { font-size:.74rem; padding: 0 .4rem; }
+  .io .arr { color: var(--dim); margin: 0 .25rem; }
+  .warn { color: var(--warn); font-size: .8rem; margin: .45rem 0 0; }
+  .warn::before { content: "! "; font-weight: 700; }
+  h3 { font-size: .85rem; color: var(--dim); font-weight: 400; margin: 1.2rem 0 .4rem; text-transform: uppercase; letter-spacing: .08em; }
+  blockquote { margin: .3rem 0 .4rem; padding-left: .8rem; border-left: 2px solid var(--accent); color: var(--fg); font-style: italic; }
+  .src { font-size: .8rem; }
+  .str { font-size: .72rem; color: var(--dim); margin-left: .6rem; }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top:1px solid var(--line); color: var(--dim); font-size: .85rem; }
+  footer p { margin: 0 0 .6rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/">news</a> <a href="/links/">links</a> <a href="/osint/" aria-current="page">osint</a> <a href="/bench/">bench</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
+  <h1>os<span>i</span>nt</h1>
+  <p class="tag">// start from what you know. pivot from there.</p>
+  <p class="stats">118 tools · 14 categories · 18 <a href="#ryan">0day picks</a> · every link checked 2026-12-04</p>
+  <section class="console" aria-label="pivot finder">
+    <p class="how"><b>1.</b> pick what you have. <b>2.</b> every tool shows <b>in → out</b>. <b>3.</b> click any output to pivot.</p>
+    <div class="row" id="have" role="toolbar" aria-label="what you have"><span class="lbl">I have</span><button class="ty" data-t="username" aria-pressed="false">username</button><button class="ty" data-t="email" aria-pressed="false">email</button><button class="ty" data-t="phone" aria-pressed="false">phone</button><button class="ty" data-t="name" aria-pressed="false">name</button><button class="ty" data-t="image" aria-pressed="false">image</button><button class="ty" data-t="face" aria-pressed="false">face</button><button class="ty" data-t="location" aria-pressed="false">location</button><button class="ty" data-t="domain" aria-pressed="false">domain</button><button class="ty" data-t="ip" aria-pressed="false">ip</button><button class="ty" data-t="url" aria-pressed="false">url</button><button class="ty" data-t="company" aria-pressed="false">company</button><button class="ty" data-t="social" aria-pressed="false">social</button><button class="ty" data-t="breach" aria-pressed="false">breach</button><button class="ty" data-t="document" aria-pressed="false">document</button><button class="ty" data-t="crypto" aria-pressed="false">crypto</button><button class="ty" data-t="aircraft" aria-pressed="false">aircraft</button><button class="ty" data-t="ship" aria-pressed="false">ship</button><button class="ty" data-t="vehicle" aria-pressed="false">vehicle</button></div>
+    <div class="row" id="reach"></div>
+    <div class="filters"><input id="q" type="search" placeholder="filter… (press /)" aria-label="filter tools" autocomplete="off" spellcheck="false"><span class="seg" aria-label="form"><button data-f="all" aria-pressed="true">all</button><button data-f="web" aria-pressed="false">web</button><button data-f="cli" aria-pressed="false">cli</button><button data-f="other" aria-pressed="false">other</button></span><label><input type="checkbox" id="free"> free &amp; open-source only</label></div>
+  </section>
+  <div class="trailbar"><span class="ps">$ have</span><span id="trail"></span><span id="count"></span><button id="clear">reset ×</button></div>
+  <div class="layout">
+  <nav class="rail" aria-label="categories"><a href="#frameworks"><span>Frameworks &amp; automation</span><span class="c">8</span></a><a href="#usernames"><span>Usernames &amp; accounts</span><span class="c">6</span></a><a href="#email-phone"><span>Email &amp; phone</span><span class="c">8</span></a><a href="#breaches"><span>Breaches &amp; leaks</span><span class="c">6</span></a><a href="#images"><span>Images &amp; faces</span><span class="c">10</span></a><a href="#geolocation"><span>Geolocation &amp; maps</span><span class="c">9</span></a><a href="#infrastructure"><span>Domains &amp; infrastructure</span><span class="c">10</span></a><a href="#archives"><span>Archives &amp; page history</span><span class="c">6</span></a><a href="#video-social"><span>Video &amp; social verification</span><span class="c">8</span></a><a href="#records"><span>Companies &amp; public records</span><span class="c">10</span></a><a href="#vehicles"><span>Aircraft, ships &amp; vehicles</span><span class="c">10</span></a><a href="#crypto"><span>Crypto &amp; blockchain</span><span class="c">8</span></a><a href="#learn"><span>Learn the method</span><span class="c">9</span></a><a href="#protect"><span>Protect yourself</span><span class="c">10</span></a><a href="#ryan"><span>Ryan Montgomery picks</span><span class="c">18</span></a></nav>
+  <main>
+  <section class="cat" id="frameworks">
+  <h2><a href="#frameworks">Frameworks &amp; automation</a></h2>
+  <p class="blurb">One run, dozens of sources.</p>
+  <ul class="tools">
+    <li class="tool" data-in="domain ip url company" data-out="domain ip url email social" data-price="open-source" data-form="cli" data-text="bbot recursive, modular internet scanner inspired by spiderfoot: subdomain discovery, web spidering and attack-surface mapping. some modules connect to the target directly. only scan what you&#x27;re authorized to. cli open-source domain ip url company domain ip url email social">
+      <div class="hd"><a class="nm" href="https://github.com/blacklanternsecurity/bbot" rel="noopener noreferrer">BBOT</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Recursive, modular internet scanner inspired by SpiderFoot: subdomain discovery, web spidering and attack-surface mapping.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="social" title="pivot to social">social</button></div>
+      <p class="warn">Some modules connect to the target directly. Only scan what you&#x27;re authorized to.</p>
+    </li>
+    <li class="tool" data-in="username email phone name domain ip url company crypto" data-out="username email phone name domain ip url company social breach location crypto" data-price="freemium" data-form="desktop" data-text="maltego link-analysis platform that graphs entities and pulls in social, identity, breach and infrastructure data. paid tiers include identity and breach data, which may be regulated (e.g. gdpr). desktop freemium username email phone name domain ip url company crypto username email phone name domain ip url company social breach location crypto">
+      <div class="hd"><a class="nm" href="https://www.maltego.com/" rel="noopener noreferrer">Maltego</a><span class="meta"><span>desktop</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Link-analysis platform that graphs entities and pulls in social, identity, breach and infrastructure data.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="breach" title="pivot to breach">breach</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button></div>
+      <p class="warn">Paid tiers include identity and breach data, which may be regulated (e.g. GDPR).</p>
+    </li>
+    <li class="tool" data-in="domain ip email phone username name crypto" data-out="domain ip email username phone social breach location crypto name" data-price="open-source" data-form="cli" data-text="spiderfoot automation with 200+ modules that scans an ip, domain, email, phone, username, name or crypto address and correlates results in a web ui. maintenance looks stale: no commits since nov 2023, so some modules may break. cli open-source domain ip email phone username name crypto domain ip email username phone social breach location crypto name">
+      <div class="hd"><a class="nm" href="https://github.com/smicallef/spiderfoot" rel="noopener noreferrer">SpiderFoot</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Automation with 200+ modules that scans an IP, domain, email, phone, username, name or crypto address and correlates results in a web UI.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="breach" title="pivot to breach">breach</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="name" title="pivot to name">name</button></div>
+      <p class="warn">Maintenance looks stale: no commits since Nov 2023, so some modules may break.</p>
+    </li>
+    <li class="tool" data-in="domain company" data-out="email domain ip url name breach" data-price="open-source" data-form="cli" data-text="theharvester gathers hostnames, emails, ips, urls, people and breach names for a domain from search engines, ct logs, dns and threat intel.  cli open-source domain company email domain ip url name breach">
+      <div class="hd"><a class="nm" href="https://github.com/laramies/theHarvester" rel="noopener noreferrer">theHarvester</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Gathers hostnames, emails, IPs, URLs, people and breach names for a domain from search engines, CT logs, DNS and threat intel.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="breach" title="pivot to breach">breach</button></div>
+    </li>
+    <li class="tool" data-in="domain company ip" data-out="domain ip" data-price="open-source" data-form="cli" data-text="owasp amass owasp&#x27;s attack-surface mapping and external asset discovery, using open sources and active recon. active recon touches target infrastructure. use only in authorized scope. cli open-source domain company ip domain ip">
+      <div class="hd"><a class="nm" href="https://github.com/owasp-amass/amass" rel="noopener noreferrer">OWASP Amass</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">OWASP&#x27;s attack-surface mapping and external asset discovery, using open sources and active recon.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button></div>
+      <p class="warn">Active recon touches target infrastructure. Use only in authorized scope.</p>
+    </li>
+    <li class="tool" data-in="domain company name email ip" data-out="domain ip email name social location" data-price="open-source" data-form="cli" data-text="recon-ng metasploit-style framework for web-based reconnaissance, with a marketplace of data-source modules. many modules need third-party api keys. cli open-source domain company name email ip domain ip email name social location">
+      <div class="hd"><a class="nm" href="https://github.com/lanmaster53/recon-ng" rel="noopener noreferrer">Recon-ng</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Metasploit-style framework for web-based reconnaissance, with a marketplace of data-source modules.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Many modules need third-party API keys.</p>
+    </li>
+    <li class="tool" data-in="ip domain url document" data-out="ip domain url location" data-price="open-source" data-form="web" data-text="intelowl self-hosted threat-intel platform that enriches ips, domains, urls and files from many analyzers through one api or gui.  web open-source ip domain url document ip domain url location">
+      <div class="hd"><a class="nm" href="https://github.com/intelowlproject/IntelOwl" rel="noopener noreferrer">IntelOwl</a><span class="meta"><span>web</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Self-hosted threat-intel platform that enriches IPs, domains, URLs and files from many analyzers through one API or GUI.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="document" title="pivot to document">document</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="username email phone name domain ip image company crypto location" data-out="username email phone name domain ip social breach location company image" data-price="free" data-form="web" data-text="osint framework interactive tree of mostly free osint resources, organized by data type. it&#x27;s a directory, so individual links can be dead or changed. web free username email phone name domain ip image company crypto location username email phone name domain ip social breach location company image">
+      <div class="hd"><a class="nm" href="https://osintframework.com/" rel="noopener noreferrer">OSINT Framework</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Interactive tree of mostly free OSINT resources, organized by data type.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="breach" title="pivot to breach">breach</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+      <p class="warn">It&#x27;s a directory, so individual links can be dead or changed.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="usernames">
+  <h2><a href="#usernames">Usernames &amp; accounts</a></h2>
+  <p class="blurb">One handle, hundreds of sites.</p>
+  <ul class="tools">
+    <li class="tool" data-in="username" data-out="social name image location url" data-price="open-source" data-form="cli" data-text="maigret builds a dossier from a username alone, checking thousands of sites and extracting profile details. no api keys needed.  cli open-source username social name image location url">
+      <div class="hd"><a class="nm" href="https://github.com/soxoj/maigret" rel="noopener noreferrer">Maigret</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Builds a dossier from a username alone, checking thousands of sites and extracting profile details. No API keys needed.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+    </li>
+    <li class="tool" data-in="username" data-out="social url" data-price="open-source" data-form="cli" data-text="sherlock hunts down accounts by username across 400+ social networks.  cli open-source username social url">
+      <div class="hd"><a class="nm" href="https://github.com/sherlock-project/sherlock" rel="noopener noreferrer">Sherlock</a><span class="meta"><a class="od" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5188" rel="noopener noreferrer" title="Ryan Montgomery recommends this: watch where he says it">0day ▶</a><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Hunts down accounts by username across 400+ social networks.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+    </li>
+    <li class="tool" data-in="username" data-out="social url" data-price="free" data-form="web" data-text="whatsmyname browser-based username search across hundreds of sites, with category filters. the underlying dataset was archived in nov 2026, so detections will slowly drift. web free username social url">
+      <div class="hd"><a class="nm" href="https://whatsmyname.app/" rel="noopener noreferrer">WhatsMyName</a><span class="meta"><a class="od" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5049" rel="noopener noreferrer" title="Ryan Montgomery recommends this: watch where he says it">0day ▶</a><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Browser-based username search across hundreds of sites, with category filters.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+      <p class="warn">The underlying dataset was archived in Nov 2026, so detections will slowly drift.</p>
+    </li>
+    <li class="tool" data-in="username email" data-out="social url" data-price="open-source" data-form="cli" data-text="blackbird searches 600+ platforms by username or email, with pdf and csv export. optional ai profiling sends results to the developer&#x27;s api. cli open-source username email social url">
+      <div class="hd"><a class="nm" href="https://github.com/antoniaci/blackbird" rel="noopener noreferrer">Blackbird</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Searches 600+ platforms by username or email, with PDF and CSV export.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="email" title="pivot to email">email</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+      <p class="warn">Optional AI profiling sends results to the developer&#x27;s API.</p>
+    </li>
+    <li class="tool" data-in="username name" data-out="social url" data-price="open-source" data-form="cli" data-text="social analyzer api, cli and web app that finds and rates profiles across 1000+ sites.  cli open-source username name social url">
+      <div class="hd"><a class="nm" href="https://github.com/qeeqbox/social-analyzer" rel="noopener noreferrer">Social Analyzer</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">API, CLI and web app that finds and rates profiles across 1000+ sites.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="name" title="pivot to name">name</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+    </li>
+    <li class="tool" data-in="username" data-out="social domain" data-price="free" data-form="web" data-text="namechk checks whether a username is taken on 100+ platforms and as a domain name. &#x27;taken&#x27; is a lead, not proof the account belongs to the person. web free username social domain">
+      <div class="hd"><a class="nm" href="https://namechk.com/" rel="noopener noreferrer">Namechk</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Checks whether a username is taken on 100+ platforms and as a domain name.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="domain" title="pivot to domain">domain</button></div>
+      <p class="warn">&#x27;Taken&#x27; is a lead, not proof the account belongs to the person.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="email-phone">
+  <h2><a href="#email-phone">Email &amp; phone</a></h2>
+  <p class="blurb">Who&#x27;s behind the address or the number?</p>
+  <ul class="tools">
+    <li class="tool" data-in="email phone" data-out="social name image" data-price="freemium" data-form="web" data-text="epieos email and phone reverse lookup that surfaces linked accounts without notifying the target.  web freemium email phone social name image">
+      <div class="hd"><a class="nm" href="https://epieos.com/" rel="noopener noreferrer">Epieos</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Email and phone reverse lookup that surfaces linked accounts without notifying the target.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+    <li class="tool" data-in="email phone username" data-out="social name image location" data-price="paid" data-form="web" data-text="osint industries real-time lookups across 1500+ sources for accounts and profile data linked to an email, phone or username.  web paid email phone username social name image location">
+      <div class="hd"><a class="nm" href="https://www.osint.industries/" rel="noopener noreferrer">OSINT Industries</a><span class="meta"><span>web</span><span class="p-paid">paid</span></span></div>
+      <p class="nt">Real-time lookups across 1500+ sources for accounts and profile data linked to an email, phone or username.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="username" title="pivot to username">username</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="email" data-out="social phone email" data-price="open-source" data-form="cli" data-text="holehe checks which of 120+ sites an email is registered on, using password-recovery flows, without alerting the target. no commits since sept 2024, so some modules may break. cli open-source email social phone email">
+      <div class="hd"><a class="nm" href="https://github.com/megadose/holehe" rel="noopener noreferrer">holehe</a><span class="meta"><a class="od" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5132" rel="noopener noreferrer" title="Ryan Montgomery recommends this: watch where he says it">0day ▶</a><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Checks which of 120+ sites an email is registered on, using password-recovery flows, without alerting the target.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="email" title="pivot to email">email</button></div>
+      <p class="warn">No commits since Sept 2024, so some modules may break.</p>
+    </li>
+    <li class="tool" data-in="email" data-out="name image location social" data-price="open-source" data-form="cli" data-text="ghunt pulls google account data (profile, services, maps reviews) from an email address. needs a google account&#x27;s session cookies. cli open-source email name image location social">
+      <div class="hd"><a class="nm" href="https://github.com/mxrch/GHunt" rel="noopener noreferrer">GHunt</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Pulls Google account data (profile, services, Maps reviews) from an email address.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="social" title="pivot to social">social</button></div>
+      <p class="warn">Needs a Google account&#x27;s session cookies.</p>
+    </li>
+    <li class="tool" data-in="name domain company" data-out="email name company" data-price="freemium" data-form="web" data-text="hunter finds and verifies professional email addresses from a name and company domain.  web freemium name domain company email name company">
+      <div class="hd"><a class="nm" href="https://hunter.io/" rel="noopener noreferrer">Hunter</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Finds and verifies professional email addresses from a name and company domain.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="phone" data-out="location company social url" data-price="open-source" data-form="cli" data-text="phoneinfoga scans phone numbers for country, carrier and line type, then footprints them through search engines. its readme says it&#x27;s stable but unmaintained. cli open-source phone location company social url">
+      <div class="hd"><a class="nm" href="https://github.com/sundowndev/phoneinfoga" rel="noopener noreferrer">PhoneInfoga</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Scans phone numbers for country, carrier and line type, then footprints them through search engines.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="phone" title="pivot to phone">phone</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+      <p class="warn">Its README says it&#x27;s stable but unmaintained.</p>
+    </li>
+    <li class="tool" data-in="email document" data-out="ip domain" data-price="free" data-form="web" data-text="google messageheader parses a pasted email header into hops, delays and spf/dkim/dmarc results.  web free email document ip domain">
+      <div class="hd"><a class="nm" href="https://toolbox.googleapps.com/apps/messageheader/" rel="noopener noreferrer">Google Messageheader</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Parses a pasted email header into hops, delays and SPF/DKIM/DMARC results.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="document" title="pivot to document">document</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button></div>
+    </li>
+    <li class="tool" data-in="email document" data-out="ip domain" data-price="free" data-form="web" data-text="mxtoolbox header analyzer email header parser showing relay hops, sending ips and authentication results.  web free email document ip domain">
+      <div class="hd"><a class="nm" href="https://mxtoolbox.com/EmailHeaders.aspx" rel="noopener noreferrer">MxToolbox header analyzer</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Email header parser showing relay hops, sending IPs and authentication results.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="document" title="pivot to document">document</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button></div>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="breaches">
+  <h2><a href="#breaches">Breaches &amp; leaks</a></h2>
+  <p class="blurb">Was it leaked, and where?</p>
+  <ul class="tools">
+    <li class="tool" data-in="email domain" data-out="breach" data-price="freemium" data-form="web" data-text="have i been pwned checks an email against 1,000+ loaded breaches, with free alerts for new ones.  web freemium email domain breach">
+      <div class="hd"><a class="nm" href="https://haveibeenpwned.com/" rel="noopener noreferrer">Have I Been Pwned</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Checks an email against 1,000+ loaded breaches, with free alerts for new ones.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="breach" title="pivot to breach">breach</button></div>
+    </li>
+    <li class="tool" data-in="email" data-out="breach" data-price="freemium" data-form="web" data-text="mozilla monitor free breach scan for an email address, with step-by-step guidance on what to do next.  web freemium email breach">
+      <div class="hd"><a class="nm" href="https://monitor.mozilla.org/" rel="noopener noreferrer">Mozilla Monitor</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Free breach scan for an email address, with step-by-step guidance on what to do next.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="breach" title="pivot to breach">breach</button></div>
+    </li>
+    <li class="tool" data-in="email username domain" data-out="breach domain url" data-price="free" data-form="web" data-text="hudson rock (free tools) free lookups against 33m+ infostealer-infected machines, by email, username or company domain.  web free email username domain breach domain url">
+      <div class="hd"><a class="nm" href="https://www.hudsonrock.com/free-tools" rel="noopener noreferrer">Hudson Rock (free tools)</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Free lookups against 33M+ infostealer-infected machines, by email, username or company domain.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="breach" title="pivot to breach">breach</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+    </li>
+    <li class="tool" data-in="email domain ip url phone crypto" data-out="breach document email url" data-price="freemium" data-form="web" data-text="intelligence x search engine and archive of leaks, stealer logs, pastes and darknet data for emails, domains, ips and more. hosts leaked data. check local law before downloading records. web freemium email domain ip url phone crypto breach document email url">
+      <div class="hd"><a class="nm" href="https://intelx.io/" rel="noopener noreferrer">Intelligence X</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Search engine and archive of leaks, stealer logs, pastes and darknet data for emails, domains, IPs and more.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="breach" title="pivot to breach">breach</button><button class="ty" data-t="document" title="pivot to document">document</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+      <p class="warn">Hosts leaked data. Check local law before downloading records.</p>
+    </li>
+    <li class="tool" data-in="email username ip name phone domain" data-out="breach name phone location ip" data-price="paid" data-form="web" data-text="dehashed searchable index of breached data by email, username, ip, name or phone. shows leaked credentials, which some jurisdictions restrict. web paid email username ip name phone domain breach name phone location ip">
+      <div class="hd"><a class="nm" href="https://dehashed.com/" rel="noopener noreferrer">DeHashed</a><span class="meta"><span>web</span><span class="p-paid">paid</span></span></div>
+      <p class="nt">Searchable index of breached data by email, username, IP, name or phone.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="breach" title="pivot to breach">breach</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="ip" title="pivot to ip">ip</button></div>
+      <p class="warn">Shows leaked credentials, which some jurisdictions restrict.</p>
+    </li>
+    <li class="tool" data-in="email username phone domain" data-out="breach name phone location url" data-price="paid" data-form="web" data-text="leakcheck breach search and monitoring, including info-stealer records. paid plans show leaked passwords. web paid email username phone domain breach name phone location url">
+      <div class="hd"><a class="nm" href="https://leakcheck.io/" rel="noopener noreferrer">LeakCheck</a><span class="meta"><span>web</span><span class="p-paid">paid</span></span></div>
+      <p class="nt">Breach search and monitoring, including info-stealer records.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="breach" title="pivot to breach">breach</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+      <p class="warn">Paid plans show leaked passwords.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="images">
+  <h2><a href="#images">Images &amp; faces</a></h2>
+  <p class="blurb">Where else does this picture, or this face, appear?</p>
+  <ul class="tools">
+    <li class="tool" data-in="image" data-out="url image location" data-price="free" data-form="web" data-text="google lens search by image to identify objects, landmarks and text, and to find matching pages.  web free image url image location">
+      <div class="hd"><a class="nm" href="https://lens.google/" rel="noopener noreferrer">Google Lens</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Search by image to identify objects, landmarks and text, and to find matching pages.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="image url" data-out="url image social" data-price="free" data-form="web" data-text="yandex images search-by-photo that&#x27;s often strongest for similar images and faces. russian-operated: uploads fall under russian jurisdiction. web free image url url image social">
+      <div class="hd"><a class="nm" href="https://yandex.com/images/" rel="noopener noreferrer">Yandex Images</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Search-by-photo that&#x27;s often strongest for similar images and faces.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="social" title="pivot to social">social</button></div>
+      <p class="warn">Russian-operated: uploads fall under Russian jurisdiction.</p>
+    </li>
+    <li class="tool" data-in="image url" data-out="url image" data-price="freemium" data-form="web" data-text="tineye reverse image search over 85b+ images: where an image appears, its first appearance and edited copies.  web freemium image url url image">
+      <div class="hd"><a class="nm" href="https://tineye.com/" rel="noopener noreferrer">TinEye</a><span class="meta"><a class="od" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5067" rel="noopener noreferrer" title="Ryan Montgomery recommends this: watch where he says it">0day ▶</a><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Reverse image search over 85B+ images: where an image appears, its first appearance and edited copies.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+    <li class="tool" data-in="face image" data-out="url image" data-price="freemium" data-form="web" data-text="pimeyes face search engine that finds images containing a given face across the open web. can enable stalking and misidentification. anyone can request removal: pimeyes.com/en/opt-out. web freemium face image url image">
+      <div class="hd"><a class="nm" href="https://pimeyes.com/en" rel="noopener noreferrer">PimEyes</a><span class="meta"><a class="od" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5054" rel="noopener noreferrer" title="Ryan Montgomery recommends this: watch where he says it">0day ▶</a><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Face search engine that finds images containing a given face across the open web.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="face" title="pivot to face">face</button><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+      <p class="warn">Can enable stalking and misidentification. Anyone can request removal: pimeyes.com/en/opt-out.</p>
+    </li>
+    <li class="tool" data-in="face image" data-out="url social name" data-price="freemium" data-form="web" data-text="facecheck.id face search that matches a photo to social profiles, news, videos and mugshot sites. returns lookalikes. false matches can harm innocent people. web freemium face image url social name">
+      <div class="hd"><a class="nm" href="https://facecheck.id/" rel="noopener noreferrer">FaceCheck.ID</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Face search that matches a photo to social profiles, news, videos and mugshot sites.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="face" title="pivot to face">face</button><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="name" title="pivot to name">name</button></div>
+      <p class="warn">Returns lookalikes. False matches can harm innocent people.</p>
+    </li>
+    <li class="tool" data-in="image url" data-out="url image" data-price="free" data-form="web" data-text="bing visual search microsoft&#x27;s search by image: similar images and the pages containing them.  web free image url url image">
+      <div class="hd"><a class="nm" href="https://www.bing.com/visualsearch" rel="noopener noreferrer">Bing Visual Search</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Microsoft&#x27;s search by image: similar images and the pages containing them.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+    <li class="tool" data-in="image face" data-out="url image location" data-price="freemium" data-form="web" data-text="lenso.ai ai reverse image search with place, people and duplicate categories. includes face search, with the same misuse risks. web freemium image face url image location">
+      <div class="hd"><a class="nm" href="https://lenso.ai/en" rel="noopener noreferrer">Lenso.ai</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">AI reverse image search with place, people and duplicate categories.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="face" title="pivot to face">face</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Includes face search, with the same misuse risks.</p>
+    </li>
+    <li class="tool" data-in="image document" data-out="location document" data-price="open-source" data-form="cli" data-text="exiftool the reference tool for reading and writing metadata (exif, gps, xmp) in images and documents.  cli open-source image document location document">
+      <div class="hd"><a class="nm" href="https://exiftool.org/" rel="noopener noreferrer">ExifTool</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">The reference tool for reading and writing metadata (EXIF, GPS, XMP) in images and documents.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="document" title="pivot to document">document</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+    </li>
+    <li class="tool" data-in="image" data-out="image location" data-price="free" data-form="web" data-text="forensically in-browser image forensics: clone detection, error level analysis, noise and metadata. runs client-side.  web free image image location">
+      <div class="hd"><a class="nm" href="https://29a.ch/photo-forensics/" rel="noopener noreferrer">Forensically</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">In-browser image forensics: clone detection, error level analysis, noise and metadata. Runs client-side.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="image url" data-out="image location" data-price="free" data-form="web" data-text="fotoforensics error level analysis and metadata review for uploaded pictures. uploads are kept by the service, so don&#x27;t send sensitive images. web free image url image location">
+      <div class="hd"><a class="nm" href="https://fotoforensics.com/" rel="noopener noreferrer">FotoForensics</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Error level analysis and metadata review for uploaded pictures.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Uploads are kept by the service, so don&#x27;t send sensitive images.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="geolocation">
+  <h2><a href="#geolocation">Geolocation &amp; maps</a></h2>
+  <p class="blurb">Where was this taken?</p>
+  <ul class="tools">
+    <li class="tool" data-in="location" data-out="location image" data-price="free" data-form="web" data-text="google earth satellite imagery, 3d terrain and buildings, street view and historical imagery.  web free location location image">
+      <div class="hd"><a class="nm" href="https://earth.google.com/web/" rel="noopener noreferrer">Google Earth</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Satellite imagery, 3D terrain and buildings, Street View and historical imagery.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+    <li class="tool" data-in="location" data-out="location" data-price="open-source" data-form="web" data-text="overpass turbo runs openstreetmap queries, e.g. &#x27;a church within 200 m of a river and a bridge&#x27;, and maps the results.  web open-source location location">
+      <div class="hd"><a class="nm" href="https://overpass-turbo.eu/" rel="noopener noreferrer">Overpass Turbo</a><span class="meta"><span>web</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Runs OpenStreetMap queries, e.g. &#x27;a church within 200 m of a river and a bridge&#x27;, and maps the results.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="location" data-out="location" data-price="free" data-form="web" data-text="bellingcat osm search simpler overpass: find places where several map features sit near each other. use is audited under bellingcat&#x27;s acceptable-use policy. web free location location">
+      <div class="hd"><a class="nm" href="https://osm-search.bellingcat.com/" rel="noopener noreferrer">Bellingcat OSM Search</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Simpler Overpass: find places where several map features sit near each other.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Use is audited under Bellingcat&#x27;s acceptable-use policy.</p>
+    </li>
+    <li class="tool" data-in="location" data-out="image location" data-price="free" data-form="web" data-text="mapillary 3b+ crowdsourced street-level photos, a useful supplement where street view doesn&#x27;t reach.  web free location image location">
+      <div class="hd"><a class="nm" href="https://www.mapillary.com/" rel="noopener noreferrer">Mapillary</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">3B+ crowdsourced street-level photos, a useful supplement where Street View doesn&#x27;t reach.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="location" data-out="location" data-price="free" data-form="web" data-text="suncalc sun position, shadow length and direction for any place and time, used for chronolocation.  web free location location">
+      <div class="hd"><a class="nm" href="https://www.suncalc.org/" rel="noopener noreferrer">SunCalc</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Sun position, shadow length and direction for any place and time, used for chronolocation.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="location" data-out="image location" data-price="free" data-form="web" data-text="copernicus browser free sentinel satellite imagery by area and date. successor to the eo browser.  web free location image location">
+      <div class="hd"><a class="nm" href="https://browser.dataspace.copernicus.eu/" rel="noopener noreferrer">Copernicus Browser</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Free Sentinel satellite imagery by area and date. Successor to the EO Browser.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="image location" data-out="location" data-price="freemium" data-form="web" data-text="peakvisor identifies mountain ridgelines and peaks and renders them in 3d, for matching skylines in photos.  web freemium image location location">
+      <div class="hd"><a class="nm" href="https://peakvisor.com/" rel="noopener noreferrer">PeakVisor</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Identifies mountain ridgelines and peaks and renders them in 3D, for matching skylines in photos.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="image" data-out="location" data-price="freemium" data-form="web" data-text="picarta ai that predicts where a photo was taken, even without exif. predictions are leads, not proof. web freemium image location">
+      <div class="hd"><a class="nm" href="https://picarta.ai/" rel="noopener noreferrer">Picarta</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">AI that predicts where a photo was taken, even without EXIF.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Predictions are leads, not proof.</p>
+    </li>
+    <li class="tool" data-in="image" data-out="location" data-price="open-source" data-form="cli" data-text="shadowfinder bellingcat tool: works out where on earth a shadow of a given length could fall at a given time.  cli open-source image location">
+      <div class="hd"><a class="nm" href="https://github.com/bellingcat/ShadowFinder" rel="noopener noreferrer">ShadowFinder</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Bellingcat tool: works out where on Earth a shadow of a given length could fall at a given time.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="infrastructure">
+  <h2><a href="#infrastructure">Domains &amp; infrastructure</a></h2>
+  <p class="blurb">Who runs this, and what else do they run?</p>
+  <ul class="tools">
+    <li class="tool" data-in="ip domain company" data-out="ip domain location company" data-price="freemium" data-form="web" data-text="shodan search engine for internet-connected devices and exposed services.  web freemium ip domain company ip domain location company">
+      <div class="hd"><a class="nm" href="https://www.shodan.io/" rel="noopener noreferrer">Shodan</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Search engine for internet-connected devices and exposed services.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="ip domain company" data-out="ip domain location company" data-price="freemium" data-form="web" data-text="censys internet-wide scan data on hosts, services and certificates. free access is limited. web freemium ip domain company ip domain location company">
+      <div class="hd"><a class="nm" href="https://censys.com/" rel="noopener noreferrer">Censys</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Internet-wide scan data on hosts, services and certificates.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+      <p class="warn">Free access is limited.</p>
+    </li>
+    <li class="tool" data-in="domain company" data-out="domain company" data-price="free" data-form="web" data-text="crt.sh certificate transparency search: every certificate issued for a domain reveals its subdomains. often slow under load. web free domain company domain company">
+      <div class="hd"><a class="nm" href="https://crt.sh/" rel="noopener noreferrer">crt.sh</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Certificate Transparency search: every certificate issued for a domain reveals its subdomains.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+      <p class="warn">Often slow under load.</p>
+    </li>
+    <li class="tool" data-in="url domain ip" data-out="url domain ip image" data-price="freemium" data-form="web" data-text="urlscan.io scans a url in a sandbox and records requests, ips and a screenshot. past scans are searchable. public scans are visible to everyone. web freemium url domain ip url domain ip image">
+      <div class="hd"><a class="nm" href="https://urlscan.io/" rel="noopener noreferrer">urlscan.io</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Scans a URL in a sandbox and records requests, IPs and a screenshot. Past scans are searchable.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+      <p class="warn">Public scans are visible to everyone.</p>
+    </li>
+    <li class="tool" data-in="domain ip" data-out="domain ip email company" data-price="freemium" data-form="web" data-text="securitytrails current and historical dns and whois data.  web freemium domain ip domain ip email company">
+      <div class="hd"><a class="nm" href="https://securitytrails.com/" rel="noopener noreferrer">SecurityTrails</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Current and historical DNS and WHOIS data.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="domain" data-out="domain ip location" data-price="free" data-form="web" data-text="dnsdumpster free dns recon that maps the hosts behind a domain.  web free domain domain ip location">
+      <div class="hd"><a class="nm" href="https://dnsdumpster.com/" rel="noopener noreferrer">DNSDumpster</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Free DNS recon that maps the hosts behind a domain.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="url domain ip document" data-out="domain ip url" data-price="freemium" data-form="web" data-text="virustotal checks files, urls, domains and ips against 70+ scanners, with relationship graphs. uploads are shared with security vendors. never upload confidential files. web freemium url domain ip document domain ip url">
+      <div class="hd"><a class="nm" href="https://www.virustotal.com/" rel="noopener noreferrer">VirusTotal</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Checks files, URLs, domains and IPs against 70+ scanners, with relationship graphs.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="document" title="pivot to document">document</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+      <p class="warn">Uploads are shared with security vendors. Never upload confidential files.</p>
+    </li>
+    <li class="tool" data-in="ip domain url" data-out="ip domain location company" data-price="freemium" data-form="web" data-text="netlas scan, dns, whois and certificate data for discovering online assets.  web freemium ip domain url ip domain location company">
+      <div class="hd"><a class="nm" href="https://netlas.io/" rel="noopener noreferrer">Netlas</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Scan, DNS, WHOIS and certificate data for discovering online assets.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="domain ip email name" data-out="domain ip location company" data-price="freemium" data-form="web" data-text="viewdns.info dozens of lookups: whois, reverse ip, reverse mx, asn, propagation.  web freemium domain ip email name domain ip location company">
+      <div class="hd"><a class="nm" href="https://viewdns.info/" rel="noopener noreferrer">ViewDNS.info</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Dozens of lookups: WHOIS, reverse IP, reverse MX, ASN, propagation.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="name" title="pivot to name">name</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="domain" data-out="domain company" data-price="freemium" data-form="web" data-text="builtwith shows which technologies a site runs (analytics, cms, cdn, ad tags).  web freemium domain domain company">
+      <div class="hd"><a class="nm" href="https://builtwith.com/" rel="noopener noreferrer">BuiltWith</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Shows which technologies a site runs (analytics, CMS, CDN, ad tags).</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="archives">
+  <h2><a href="#archives">Archives &amp; page history</a></h2>
+  <p class="blurb">What did it say before?</p>
+  <ul class="tools">
+    <li class="tool" data-in="url domain" data-out="url document image" data-price="free" data-form="web" data-text="wayback machine the internet archive&#x27;s history of the web, searchable by url, with save page now for preserving evidence.  web free url domain url document image">
+      <div class="hd"><a class="nm" href="https://web.archive.org/" rel="noopener noreferrer">Wayback Machine</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">The Internet Archive&#x27;s history of the web, searchable by URL, with Save Page Now for preserving evidence.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="document" title="pivot to document">document</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+    <li class="tool" data-in="url domain" data-out="url image" data-price="free" data-form="web" data-text="archive.today on-demand snapshots with short permanent links; it often catches pages other archives miss. run by an anonymous operator, and availability varies. keep a second copy. web free url domain url image">
+      <div class="hd"><a class="nm" href="https://archive.ph/" rel="noopener noreferrer">archive.today</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">On-demand snapshots with short permanent links; it often catches pages other archives miss.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+      <p class="warn">Run by an anonymous operator, and availability varies. Keep a second copy.</p>
+    </li>
+    <li class="tool" data-in="url domain" data-out="url document" data-price="free" data-form="api" data-text="common crawl index url index for common crawl&#x27;s open web-crawl archives.  api free url domain url document">
+      <div class="hd"><a class="nm" href="https://index.commoncrawl.org/" rel="noopener noreferrer">Common Crawl Index</a><span class="meta"><span>api</span><span class="p-free">free</span></span></div>
+      <p class="nt">URL index for Common Crawl&#x27;s open web-crawl archives.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+    </li>
+    <li class="tool" data-in="domain" data-out="url" data-price="open-source" data-form="cli" data-text="gau fetches every known url for a domain from the wayback machine, common crawl, otx and urlscan.  cli open-source domain url">
+      <div class="hd"><a class="nm" href="https://github.com/lc/gau" rel="noopener noreferrer">gau</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Fetches every known URL for a domain from the Wayback Machine, Common Crawl, OTX and urlscan.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="domain" title="pivot to domain">domain</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button></div>
+    </li>
+    <li class="tool" data-in="url" data-out="url document" data-price="open-source" data-form="web" data-text="changedetection.io self-hosted page-change monitor with alerts to discord, email and webhooks.  web open-source url url document">
+      <div class="hd"><a class="nm" href="https://github.com/dgtlmoon/changedetection.io" rel="noopener noreferrer">changedetection.io</a><span class="meta"><span>web</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Self-hosted page-change monitor with alerts to Discord, email and webhooks.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+    </li>
+    <li class="tool" data-in="url" data-out="url image" data-price="freemium" data-form="web" data-text="visualping hosted page-change monitoring with alerts.  web freemium url url image">
+      <div class="hd"><a class="nm" href="https://visualping.io/" rel="noopener noreferrer">Visualping</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Hosted page-change monitoring with alerts.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="video-social">
+  <h2><a href="#video-social">Video &amp; social verification</a></h2>
+  <p class="blurb">Is this footage what it claims to be?</p>
+  <ul class="tools">
+    <li class="tool" data-in="url image" data-out="image url social location" data-price="free" data-form="extension" data-text="invid-weverify plugin afp&#x27;s verification extension: keyframes, reverse image search, magnifier and forensic filters for video.  extension free url image image url social location">
+      <div class="hd"><a class="nm" href="https://github.com/AFP-Medialab/verification-plugin" rel="noopener noreferrer">InVID-WeVerify plugin</a><span class="meta"><span>extension</span><span class="p-free">free</span></span></div>
+      <p class="nt">AFP&#x27;s verification extension: keyframes, reverse image search, magnifier and forensic filters for video.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="url" data-out="username image" data-price="open-source" data-form="cli" data-text="yt-dlp downloads video from thousands of sites and extracts metadata such as uploader and upload date.  cli open-source url username image">
+      <div class="hd"><a class="nm" href="https://github.com/yt-dlp/yt-dlp" rel="noopener noreferrer">yt-dlp</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Downloads video from thousands of sites and extracts metadata such as uploader and upload date.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+    <li class="tool" data-in="username name url" data-out="social username" data-price="freemium" data-form="web" data-text="tgstat telegram channel catalog with full-text search across ~67b posts.  web freemium username name url social username">
+      <div class="hd"><a class="nm" href="https://tgstat.com/" rel="noopener noreferrer">TGStat</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Telegram channel catalog with full-text search across ~67B posts.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="username" title="pivot to username">username</button></div>
+    </li>
+    <li class="tool" data-in="username name" data-out="social username" data-price="freemium" data-form="web" data-text="telemetrio telegram analytics: keyword post search, channel stats and bot-subscriber detection.  web freemium username name social username">
+      <div class="hd"><a class="nm" href="https://telemetr.io/en" rel="noopener noreferrer">Telemetrio</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Telegram analytics: keyword post search, channel stats and bot-subscriber detection.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="name" title="pivot to name">name</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="username" title="pivot to username">username</button></div>
+    </li>
+    <li class="tool" data-in="username social" data-out="image location social username" data-price="open-source" data-form="cli" data-text="instaloader downloads instagram posts with captions, comments, geotags and metadata. scraping may breach instagram&#x27;s terms. cli open-source username social image location social username">
+      <div class="hd"><a class="nm" href="https://github.com/instaloader/instaloader" rel="noopener noreferrer">Instaloader</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Downloads Instagram posts with captions, comments, geotags and metadata.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="social" title="pivot to social">social</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="image" title="pivot to image">image</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="username" title="pivot to username">username</button></div>
+      <p class="warn">Scraping may breach Instagram&#x27;s terms.</p>
+    </li>
+    <li class="tool" data-in="name username" data-out="social username url" data-price="freemium" data-form="web" data-text="social searcher searches public posts and mentions across social networks by keyword or name.  web freemium name username social username url">
+      <div class="hd"><a class="nm" href="https://www.social-searcher.com/" rel="noopener noreferrer">Social Searcher</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Searches public posts and mentions across social networks by keyword or name.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="username" title="pivot to username">username</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+    </li>
+    <li class="tool" data-in="social url" data-out="social username" data-price="open-source" data-form="web" data-text="4cat self-hosted research toolkit for capturing and analysing social media datasets. check each platform&#x27;s terms before collecting. web open-source social url social username">
+      <div class="hd"><a class="nm" href="https://github.com/digitalmethodsinitiative/4cat" rel="noopener noreferrer">4CAT</a><span class="meta"><span>web</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Self-hosted research toolkit for capturing and analysing social media datasets.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="username" title="pivot to username">username</button></div>
+      <p class="warn">Check each platform&#x27;s terms before collecting.</p>
+    </li>
+    <li class="tool" data-in="phone" data-out="username name social" data-price="open-source" data-form="cli" data-text="telegram phone number checker bellingcat tool: checks whether phone numbers are linked to telegram accounts. needs telegram api credentials. use only within authorized scope. cli open-source phone username name social">
+      <div class="hd"><a class="nm" href="https://github.com/bellingcat/telegram-phone-number-checker" rel="noopener noreferrer">Telegram Phone Number Checker</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Bellingcat tool: checks whether phone numbers are linked to Telegram accounts.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="phone" title="pivot to phone">phone</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="social" title="pivot to social">social</button></div>
+      <p class="warn">Needs Telegram API credentials. Use only within authorized scope.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="records">
+  <h2><a href="#records">Companies &amp; public records</a></h2>
+  <p class="blurb">Follow the paperwork.</p>
+  <ul class="tools">
+    <li class="tool" data-in="company name" data-out="company name location document" data-price="freemium" data-form="web" data-text="opencorporates open database of companies built from official registries: officers, filings and addresses.  web freemium company name company name location document">
+      <div class="hd"><a class="nm" href="https://opencorporates.com" rel="noopener noreferrer">OpenCorporates</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Open database of companies built from official registries: officers, filings and addresses.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+    </li>
+    <li class="tool" data-in="name company crypto" data-out="name company location crypto document" data-price="freemium" data-form="web" data-text="opensanctions sanctions lists, watchlists and politically exposed persons from 499 sources, every value sourced. free for non-commercial use only. web freemium name company crypto name company location crypto document">
+      <div class="hd"><a class="nm" href="https://www.opensanctions.org" rel="noopener noreferrer">OpenSanctions</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Sanctions lists, watchlists and politically exposed persons from 499 sources, every value sourced.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+      <p class="warn">Free for non-commercial use only.</p>
+    </li>
+    <li class="tool" data-in="name company location" data-out="company name location document" data-price="free" data-form="web" data-text="icij offshore leaks 810,000+ offshore entities from the panama, paradise and pandora papers. being listed doesn&#x27;t mean wrongdoing. web free name company location company name location document">
+      <div class="hd"><a class="nm" href="https://offshoreleaks.icij.org" rel="noopener noreferrer">ICIJ Offshore Leaks</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">810,000+ offshore entities from the Panama, Paradise and Pandora Papers.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+      <p class="warn">Being listed doesn&#x27;t mean wrongdoing.</p>
+    </li>
+    <li class="tool" data-in="company name" data-out="document company name location" data-price="free" data-form="web" data-text="sec edgar full-text search full-text search of sec filings since 2001.  web free company name document company name location">
+      <div class="hd"><a class="nm" href="https://www.sec.gov/edgar/search/" rel="noopener noreferrer">SEC EDGAR full-text search</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Full-text search of SEC filings since 2001.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="document" title="pivot to document">document</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="name company" data-out="document name company" data-price="free" data-form="web" data-text="courtlistener millions of us court opinions and dockets, from the non-profit free law project.  web free name company document name company">
+      <div class="hd"><a class="nm" href="https://www.courtlistener.com" rel="noopener noreferrer">CourtListener</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Millions of US court opinions and dockets, from the non-profit Free Law Project.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="document" title="pivot to document">document</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="company name" data-out="company name location document" data-price="free" data-form="web" data-text="uk companies house uk companies, officers and people with significant control, with filing histories. filings aren&#x27;t verified by the registry. web free company name company name location document">
+      <div class="hd"><a class="nm" href="https://find-and-update.company-information.service.gov.uk" rel="noopener noreferrer">UK Companies House</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">UK companies, officers and people with significant control, with filing histories.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+      <p class="warn">Filings aren&#x27;t verified by the registry.</p>
+    </li>
+    <li class="tool" data-in="company name" data-out="document company name" data-price="free" data-form="web" data-text="propublica nonprofit explorer us nonprofit tax returns: executive pay, revenue and expenses.  web free company name document company name">
+      <div class="hd"><a class="nm" href="https://projects.propublica.org/nonprofits/" rel="noopener noreferrer">ProPublica Nonprofit Explorer</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">US nonprofit tax returns: executive pay, revenue and expenses.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="document" title="pivot to document">document</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button></div>
+    </li>
+    <li class="tool" data-in="name company" data-out="name company document" data-price="open-source" data-form="web" data-text="littlesis who-knows-who database of relationships across business and government. run by an advocacy group, so verify claims against primary sources. web open-source name company name company document">
+      <div class="hd"><a class="nm" href="https://littlesis.org" rel="noopener noreferrer">LittleSis</a><span class="meta"><span>web</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Who-knows-who database of relationships across business and government.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+      <p class="warn">Run by an advocacy group, so verify claims against primary sources.</p>
+    </li>
+    <li class="tool" data-in="name company document" data-out="company name document location" data-price="free" data-form="web" data-text="occrp aleph pro occrp&#x27;s archive of government records, leaks and documents for following the money. access needs an approved application (journalists and researchers). web free name company document company name document location">
+      <div class="hd"><a class="nm" href="https://aleph.occrp.org" rel="noopener noreferrer">OCCRP Aleph Pro</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">OCCRP&#x27;s archive of government records, leaks and documents for following the money.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="document" title="pivot to document">document</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="document" title="pivot to document">document</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Access needs an approved application (journalists and researchers).</p>
+    </li>
+    <li class="tool" data-in="name phone location email" data-out="name phone email location" data-price="free" data-form="web" data-text="truepeoplesearch us people-search: addresses, phones, relatives from a name, phone or address. a data broker. records are often outdated, and it carries real doxxing risk. search yourself, then opt out. web free name phone location email name phone email location">
+      <div class="hd"><a class="nm" href="https://www.truepeoplesearch.com" rel="noopener noreferrer">TruePeopleSearch</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">US people-search: addresses, phones, relatives from a name, phone or address.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="email" title="pivot to email">email</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">A data broker. Records are often outdated, and it carries real doxxing risk. Search yourself, then opt out.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="vehicles">
+  <h2><a href="#vehicles">Aircraft, ships &amp; vehicles</a></h2>
+  <p class="blurb">Things that move broadcast where they are.</p>
+  <ul class="tools">
+    <li class="tool" data-in="aircraft location" data-out="aircraft location" data-price="freemium" data-form="web" data-text="ads-b exchange unfiltered global aircraft tracking from 25k+ receivers, live and historical.  web freemium aircraft location aircraft location">
+      <div class="hd"><a class="nm" href="https://globe.adsbexchange.com" rel="noopener noreferrer">ADS-B Exchange</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Unfiltered global aircraft tracking from 25K+ receivers, live and historical.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="aircraft location" data-out="aircraft location" data-price="free" data-form="web" data-text="airplanes.live community-run, unfiltered ads-b/mlat map, including military traffic.  web free aircraft location aircraft location">
+      <div class="hd"><a class="nm" href="https://airplanes.live" rel="noopener noreferrer">Airplanes.live</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Community-run, unfiltered ADS-B/MLAT map, including military traffic.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="aircraft location" data-out="aircraft location" data-price="freemium" data-form="web" data-text="flightradar24 the best-known flight tracker, with history, alerts and apis. filters some aircraft at the owner&#x27;s request. web freemium aircraft location aircraft location">
+      <div class="hd"><a class="nm" href="https://www.flightradar24.com" rel="noopener noreferrer">Flightradar24</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">The best-known flight tracker, with history, alerts and APIs.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Filters some aircraft at the owner&#x27;s request.</p>
+    </li>
+    <li class="tool" data-in="aircraft location" data-out="aircraft location" data-price="free" data-form="api" data-text="opensky network non-profit with open ads-b and mode s data, a historical database and an api.  api free aircraft location aircraft location">
+      <div class="hd"><a class="nm" href="https://opensky-network.org" rel="noopener noreferrer">OpenSky Network</a><span class="meta"><span>api</span><span class="p-free">free</span></span></div>
+      <p class="nt">Non-profit with open ADS-B and Mode S data, a historical database and an API.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="aircraft name location" data-out="name location aircraft document" data-price="free" data-form="web" data-text="faa registry us aircraft lookup by n-number, owner, make or location.  web free aircraft name location name location aircraft document">
+      <div class="hd"><a class="nm" href="https://registry.faa.gov/aircraftinquiry" rel="noopener noreferrer">FAA Registry</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">US aircraft lookup by N-number, owner, make or location.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="aircraft" title="pivot to aircraft">aircraft</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+    </li>
+    <li class="tool" data-in="ship location" data-out="ship location company" data-price="freemium" data-form="web" data-text="marinetraffic ais ship tracking: live positions, port calls and vessel details.  web freemium ship location ship location company">
+      <div class="hd"><a class="nm" href="https://www.marinetraffic.com" rel="noopener noreferrer">MarineTraffic</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">AIS ship tracking: live positions, port calls and vessel details.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="ship" title="pivot to ship">ship</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ship" title="pivot to ship">ship</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="ship location" data-out="ship location" data-price="freemium" data-form="web" data-text="vesselfinder ais ship and container tracking with a live map.  web freemium ship location ship location">
+      <div class="hd"><a class="nm" href="https://www.vesselfinder.com" rel="noopener noreferrer">VesselFinder</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">AIS ship and container tracking with a live map.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="ship" title="pivot to ship">ship</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ship" title="pivot to ship">ship</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="ship location" data-out="ship location" data-price="free" data-form="web" data-text="global fishing watch open map of vessel activity combining ais, vms and satellite detections, showing encounters and loitering.  web free ship location ship location">
+      <div class="hd"><a class="nm" href="https://globalfishingwatch.org/map" rel="noopener noreferrer">Global Fishing Watch</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Open map of vessel activity combining AIS, VMS and satellite detections, showing encounters and loitering.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="ship" title="pivot to ship">ship</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ship" title="pivot to ship">ship</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="ship company" data-out="ship company document" data-price="free" data-form="web" data-text="equasis ship safety records plus the companies that own, manage and class each vessel. free registration required. web free ship company ship company document">
+      <div class="hd"><a class="nm" href="https://www.equasis.org" rel="noopener noreferrer">Equasis</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Ship safety records plus the companies that own, manage and class each vessel.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="ship" title="pivot to ship">ship</button><button class="ty" data-t="company" title="pivot to company">company</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="ship" title="pivot to ship">ship</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="document" title="pivot to document">document</button></div>
+      <p class="warn">Free registration required.</p>
+    </li>
+    <li class="tool" data-in="vehicle" data-out="vehicle location" data-price="free" data-form="web" data-text="nhtsa vin decoder decodes a vin into make, model, year and plant. specs only, no owner data. web free vehicle vehicle location">
+      <div class="hd"><a class="nm" href="https://vpic.nhtsa.dot.gov/decoder/" rel="noopener noreferrer">NHTSA VIN decoder</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Decodes a VIN into make, model, year and plant.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="vehicle" title="pivot to vehicle">vehicle</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="vehicle" title="pivot to vehicle">vehicle</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Specs only, no owner data.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="crypto">
+  <h2><a href="#crypto">Crypto &amp; blockchain</a></h2>
+  <p class="blurb">Follow the money on-chain.</p>
+  <ul class="tools">
+    <li class="tool" data-in="crypto company name" data-out="crypto company name" data-price="freemium" data-form="web" data-text="arkham multi-chain explorer that labels wallets with real-world entities and visualizes fund flows. labels can be wrong, so verify before attributing. web freemium crypto company name crypto company name">
+      <div class="hd"><a class="nm" href="https://arkm.com/explorer" rel="noopener noreferrer">Arkham</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Multi-chain explorer that labels wallets with real-world entities and visualizes fund flows.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="company" title="pivot to company">company</button><button class="ty" data-t="name" title="pivot to name">name</button></div>
+      <p class="warn">Labels can be wrong, so verify before attributing.</p>
+    </li>
+    <li class="tool" data-in="crypto" data-out="crypto company" data-price="freemium" data-form="web" data-text="etherscan the ethereum explorer: addresses, transactions, tokens, labels and ens names.  web freemium crypto crypto company">
+      <div class="hd"><a class="nm" href="https://etherscan.io" rel="noopener noreferrer">Etherscan</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">The Ethereum explorer: addresses, transactions, tokens, labels and ENS names.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="crypto" data-out="crypto" data-price="open-source" data-form="web" data-text="mempool.space open-source, self-hostable bitcoin explorer.  web open-source crypto crypto">
+      <div class="hd"><a class="nm" href="https://mempool.space" rel="noopener noreferrer">mempool.space</a><span class="meta"><span>web</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Open-source, self-hostable Bitcoin explorer.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button></div>
+    </li>
+    <li class="tool" data-in="crypto" data-out="crypto company" data-price="freemium" data-form="web" data-text="breadcrumbs visual fund-tracing graphs with risk scores and entity labels.  web freemium crypto crypto company">
+      <div class="hd"><a class="nm" href="https://www.breadcrumbs.app" rel="noopener noreferrer">Breadcrumbs</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Visual fund-tracing graphs with risk scores and entity labels.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="crypto" data-out="crypto company" data-price="freemium" data-form="web" data-text="metasleuth blocksec&#x27;s fund-flow tracer with 600m+ address labels.  web freemium crypto crypto company">
+      <div class="hd"><a class="nm" href="https://metasleuth.io" rel="noopener noreferrer">MetaSleuth</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">BlockSec&#x27;s fund-flow tracer with 600M+ address labels.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="company" title="pivot to company">company</button></div>
+    </li>
+    <li class="tool" data-in="crypto" data-out="crypto" data-price="freemium" data-form="web" data-text="blockchair explorer and analytics across 48 blockchains.  web freemium crypto crypto">
+      <div class="hd"><a class="nm" href="https://blockchair.com" rel="noopener noreferrer">Blockchair</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Explorer and analytics across 48 blockchains.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button></div>
+    </li>
+    <li class="tool" data-in="crypto domain url" data-out="crypto domain url" data-price="free" data-form="web" data-text="chainabuse community reports of crypto scams, searchable by address or domain. reports are user-submitted and unverified. web free crypto domain url crypto domain url">
+      <div class="hd"><a class="nm" href="https://www.chainabuse.com" rel="noopener noreferrer">Chainabuse</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Community reports of crypto scams, searchable by address or domain.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="url" title="pivot to url">url</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><button class="ty" data-t="domain" title="pivot to domain">domain</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+      <p class="warn">Reports are user-submitted and unverified.</p>
+    </li>
+    <li class="tool" data-in="crypto" data-out="crypto" data-price="free" data-form="web" data-text="tronscan tron explorer, important for tracing usdt-trc20 transfers.  web free crypto crypto">
+      <div class="hd"><a class="nm" href="https://tronscan.org" rel="noopener noreferrer">Tronscan</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">TRON explorer, important for tracing USDT-TRC20 transfers.</p>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="crypto" title="pivot to crypto">crypto</button></div>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="learn">
+  <h2><a href="#learn">Learn the method</a></h2>
+  <p class="blurb">Method beats tools.</p>
+  <ul class="tools">
+    <li class="tool" data-in="" data-out="" data-price="free" data-form="guide" data-text="bellingcat online investigations toolkit regularly updated, hands-on reviews of tools for maps, geolocation, verification, archiving and people search.  guide free  ">
+      <div class="hd"><a class="nm" href="https://bellingcat.gitbook.io/toolkit" rel="noopener noreferrer">Bellingcat Online Investigations Toolkit</a><span class="meta"><span>guide</span><span class="p-free">free</span></span></div>
+      <p class="nt">Regularly updated, hands-on reviews of tools for maps, geolocation, verification, archiving and people search.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="free" data-form="ctf" data-text="the bellingcat challenge 118 challenges from beginner to expert: geolocation, chronolocation and verification. currently running a december daily series.  ctf free  ">
+      <div class="hd"><a class="nm" href="https://challenge.bellingcat.com/" rel="noopener noreferrer">The Bellingcat Challenge</a><span class="meta"><span>ctf</span><span class="p-free">free</span></span></div>
+      <p class="nt">118 challenges from beginner to expert: geolocation, chronolocation and verification. Currently running a December Daily series.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="free" data-form="guide" data-text="berkeley protocol un and uc berkeley standard for collecting and preserving digital open-source evidence legally and ethically.  guide free  ">
+      <div class="hd"><a class="nm" href="https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source" rel="noopener noreferrer">Berkeley Protocol</a><span class="meta"><span>guide</span><span class="p-free">free</span></span></div>
+      <p class="nt">UN and UC Berkeley standard for collecting and preserving digital open-source evidence legally and ethically.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="free" data-form="ctf" data-text="trace labs search party crowdsourced osint ctf where the flags help find real missing persons. uses real cases, so follow the code of conduct. ctf free  ">
+      <div class="hd"><a class="nm" href="https://www.tracelabs.org/initiatives/search-party/" rel="noopener noreferrer">Trace Labs Search Party</a><span class="meta"><span>ctf</span><span class="p-free">free</span></span></div>
+      <p class="nt">Crowdsourced OSINT CTF where the flags help find real missing persons.</p>
+      <p class="warn">Uses real cases, so follow the code of conduct.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="free" data-form="ctf" data-text="gralhix osint exercises free exercises from novice to expert, each with a full walkthrough.  ctf free  ">
+      <div class="hd"><a class="nm" href="https://gralhix.com/list-of-osint-exercises/" rel="noopener noreferrer">Gralhix OSINT exercises</a><span class="meta"><span>ctf</span><span class="p-free">free</span></span></div>
+      <p class="nt">Free exercises from novice to expert, each with a full walkthrough.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="open-source" data-form="list" data-text="awesome osint the big curated list: dozens of categories, actively maintained.  list open-source  ">
+      <div class="hd"><a class="nm" href="https://github.com/jivoi/awesome-osint" rel="noopener noreferrer">Awesome OSINT</a><span class="meta"><span>list</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">The big curated list: dozens of categories, actively maintained.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="freemium" data-form="newsletter" data-text="the osint newsletter weekly news, tools and techniques, plus a podcast.  newsletter freemium  ">
+      <div class="hd"><a class="nm" href="https://osintnewsletter.com/" rel="noopener noreferrer">The OSINT Newsletter</a><span class="meta"><span>newsletter</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Weekly news, tools and techniques, plus a podcast.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="freemium" data-form="guide" data-text="inteltechniques blog michael bazzell&#x27;s free guides and tool updates (author of osint techniques and extreme privacy).  guide freemium  ">
+      <div class="hd"><a class="nm" href="https://inteltechniques.com/blog/" rel="noopener noreferrer">IntelTechniques blog</a><span class="meta"><span>guide</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Michael Bazzell&#x27;s free guides and tool updates (author of OSINT Techniques and Extreme Privacy).</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="free" data-form="course" data-text="osint dojo beginner path through free resources and progressive challenges. content looks largely unchanged since ~2022. course free  ">
+      <div class="hd"><a class="nm" href="https://www.osintdojo.com/" rel="noopener noreferrer">OSINT Dojo</a><span class="meta"><span>course</span><span class="p-free">free</span></span></div>
+      <p class="nt">Beginner path through free resources and progressive challenges.</p>
+      <p class="warn">Content looks largely unchanged since ~2022.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="protect">
+  <h2><a href="#protect">Protect yourself</a></h2>
+  <p class="blurb">Run these against yourself first.</p>
+  <ul class="tools">
+    <li class="tool" data-in="name phone email location" data-out="" data-price="free" data-form="list" data-text="big ass data broker opt-out list priority-ordered opt-out links for people-search sites and data brokers, flagged where id or payment is required.  list free name phone email location ">
+      <div class="hd"><a class="nm" href="https://github.com/yaelwrites/Big-Ass-Data-Broker-Opt-Out-List" rel="noopener noreferrer">Big Ass Data Broker Opt-Out List</a><span class="meta"><span>list</span><span class="p-free">free</span></span></div>
+      <p class="nt">Priority-ordered opt-out links for people-search sites and data brokers, flagged where ID or payment is required.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="name phone email location" data-out="" data-price="free" data-form="web" data-text="google results about you finds google results showing personal contact info, alerts on new ones and requests removal. removal from search doesn&#x27;t delete the source page. web free name phone email location ">
+      <div class="hd"><a class="nm" href="https://myactivity.google.com/results-about-you" rel="noopener noreferrer">Google Results about you</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Finds Google results showing personal contact info, alerts on new ones and requests removal.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Removal from Search doesn&#x27;t delete the source page.</p>
+    </li>
+    <li class="tool" data-in="name phone email location breach" data-out="" data-price="free" data-form="guide" data-text="inteltechniques data removal workbook free step-by-step data-broker removal guide with direct links. the broker list was last updated in oct 2024. guide free name phone email location breach ">
+      <div class="hd"><a class="nm" href="https://inteltechniques.com/workbook.html" rel="noopener noreferrer">IntelTechniques Data Removal Workbook</a><span class="meta"><span>guide</span><span class="p-free">free</span></span></div>
+      <p class="nt">Free step-by-step data-broker removal guide with direct links.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="breach" title="pivot to breach">breach</button></div>
+      <p class="warn">The broker list was last updated in Oct 2024.</p>
+    </li>
+    <li class="tool" data-in="email breach" data-out="" data-price="free" data-form="web" data-text="have i been pwned (notify me) free alerts when an email shows up in a new breach.  web free email breach ">
+      <div class="hd"><a class="nm" href="https://haveibeenpwned.com/NotifyMe" rel="noopener noreferrer">Have I Been Pwned (Notify Me)</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Free alerts when an email shows up in a new breach.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="breach" title="pivot to breach">breach</button></div>
+    </li>
+    <li class="tool" data-in="email phone location social ip" data-out="" data-price="free" data-form="guide" data-text="eff surveillance self-defense eff&#x27;s guides and threat-model playlists for staying private online.  guide free email phone location social ip ">
+      <div class="hd"><a class="nm" href="https://ssd.eff.org/" rel="noopener noreferrer">EFF Surveillance Self-Defense</a><span class="meta"><span>guide</span><span class="p-free">free</span></span></div>
+      <p class="nt">EFF&#x27;s guides and threat-model playlists for staying private online.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="ip" title="pivot to ip">ip</button></div>
+    </li>
+    <li class="tool" data-in="email ip social location" data-out="" data-price="free" data-form="guide" data-text="privacy guides independent, no-affiliate privacy tool recommendations and guides.  guide free email ip social location ">
+      <div class="hd"><a class="nm" href="https://www.privacyguides.org/en/" rel="noopener noreferrer">Privacy Guides</a><span class="meta"><span>guide</span><span class="p-free">free</span></span></div>
+      <p class="nt">Independent, no-affiliate privacy tool recommendations and guides.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="ip" title="pivot to ip">ip</button><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+    </li>
+    <li class="tool" data-in="username email social" data-out="" data-price="open-source" data-form="list" data-text="justdeleteme direct account-deletion links for web services, rated by difficulty.  list open-source username email social ">
+      <div class="hd"><a class="nm" href="https://justdeleteme.xyz/" rel="noopener noreferrer">JustDeleteMe</a><span class="meta"><span>list</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Direct account-deletion links for web services, rated by difficulty.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="username" title="pivot to username">username</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="social" title="pivot to social">social</button></div>
+    </li>
+    <li class="tool" data-in="face image" data-out="" data-price="free" data-form="web" data-text="pimeyes opt-out asks pimeyes to remove a face from its index and from future results. requires uploading a face photo. source pages stay online. web free face image ">
+      <div class="hd"><a class="nm" href="https://pimeyes.com/en/opt-out" rel="noopener noreferrer">PimEyes opt-out</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Asks PimEyes to remove a face from its index and from future results.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="face" title="pivot to face">face</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+      <p class="warn">Requires uploading a face photo. Source pages stay online.</p>
+    </li>
+    <li class="tool" data-in="name email phone location" data-out="" data-price="free" data-form="web" data-text="california drop one request that tells hundreds of registered data brokers to delete a californian&#x27;s data. california residents only. web free name email phone location ">
+      <div class="hd"><a class="nm" href="https://privacy.ca.gov/drop/" rel="noopener noreferrer">California DROP</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">One request that tells hundreds of registered data brokers to delete a Californian&#x27;s data.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">California residents only.</p>
+    </li>
+    <li class="tool" data-in="name email phone location" data-out="" data-price="freemium" data-form="web" data-text="permission slip app for sending opt-out and deletion requests and tracking them. formerly consumer reports, now run by deleteme. plus is paid. web freemium name email phone location ">
+      <div class="hd"><a class="nm" href="https://joindeleteme.com/permission-slip/" rel="noopener noreferrer">Permission Slip</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">App for sending opt-out and deletion requests and tracking them.</p>
+      <div class="io"><span class="lbl">guards</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="location" title="pivot to location">location</button></div>
+      <p class="warn">Formerly Consumer Reports, now run by DeleteMe. Plus is paid.</p>
+    </li>
+  </ul>
+  </section>
+  <section class="cat" id="ryan">
+  <h2><a href="#ryan">Ryan Montgomery picks</a></h2>
+  <p class="blurb">Tools Ryan Montgomery (0day) names or demos on camera. Each links to the moment he says it.</p>
+  <h3>what he uses for OSINT</h3>
+  <ul class="tools">
+    <li class="tool" data-in="email" data-out="social" data-price="open-source" data-form="cli" data-text="holehe shows which sites an email is registered on.  cli open-source email social">
+      <div class="hd"><a class="nm" href="https://github.com/megadose/holehe" rel="noopener noreferrer">holehe</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Shows which sites an email is registered on.</p>
+      <blockquote>“a good one for people to try on their own… it&#x27;s not going to notify the person”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5132" rel="noopener noreferrer">▶ source</a><span class="str">strong</span>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button></div>
+    </li>
+    <li class="tool" data-in="username" data-out="social url" data-price="free" data-form="web" data-text="whatsmyname username search across hundreds of sites.  web free username social url">
+      <div class="hd"><a class="nm" href="https://whatsmyname.app/" rel="noopener noreferrer">WhatsMyName</a><span class="meta"><span>web</span><span class="p-free">free</span></span></div>
+      <p class="nt">Username search across hundreds of sites.</p>
+      <blockquote>“the username search, whatsmyname.app, that&#x27;s a good one”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5049" rel="noopener noreferrer">▶ source</a><span class="str">strong</span>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+    </li>
+    <li class="tool" data-in="username" data-out="social url" data-price="open-source" data-form="cli" data-text="sherlock terminal tool that finds accounts tied to a username.  cli open-source username social url">
+      <div class="hd"><a class="nm" href="https://github.com/sherlock-project/sherlock" rel="noopener noreferrer">Sherlock</a><span class="meta"><span>cli</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Terminal tool that finds accounts tied to a username.</p>
+      <blockquote>“another good one in the terminal to identify accounts connected to a username”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5188" rel="noopener noreferrer">▶ source</a><span class="str">strong</span>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="username" title="pivot to username">username</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="social" title="pivot to social">social</button><button class="ty" data-t="url" title="pivot to url">url</button></div>
+    </li>
+    <li class="tool" data-in="image" data-out="url image" data-price="freemium" data-form="web" data-text="tineye reverse image search for exact copies.  web freemium image url image">
+      <div class="hd"><a class="nm" href="https://tineye.com/" rel="noopener noreferrer">TinEye</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Reverse image search for exact copies.</p>
+      <blockquote>“you can use TinEye… to do reverse image searching”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5067" rel="noopener noreferrer">▶ source</a><span class="str">strong</span>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+    <li class="tool" data-in="face image" data-out="url image" data-price="freemium" data-form="web" data-text="pimeyes reverse face search, which he demos live but only half-endorses.  web freemium face image url image">
+      <div class="hd"><a class="nm" href="https://pimeyes.com/en" rel="noopener noreferrer">PimEyes</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Reverse face search, which he demos live but only half-endorses.</p>
+      <blockquote>“It works. It&#x27;s not the greatest. It used to be better.”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5054" rel="noopener noreferrer">▶ source</a><span class="str">lukewarm</span>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="face" title="pivot to face">face</button><button class="ty" data-t="image" title="pivot to image">image</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="url" title="pivot to url">url</button><button class="ty" data-t="image" title="pivot to image">image</button></div>
+    </li>
+    <li class="tool" data-in="name phone location" data-out="phone location name" data-price="freemium" data-form="web" data-text="whitepages people-search data broker, used to pivot from a name. a data broker. search yourself, then opt out (see protect yourself). web freemium name phone location phone location name">
+      <div class="hd"><a class="nm" href="https://www.whitepages.com/" rel="noopener noreferrer">Whitepages</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">People-search data broker, used to pivot from a name.</p>
+      <blockquote>“using the name at a data broker like white pages or instant checkmate”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=5209" rel="noopener noreferrer">▶ source</a><span class="str">example</span>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="location" title="pivot to location">location</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="phone" title="pivot to phone">phone</button><button class="ty" data-t="location" title="pivot to location">location</button><button class="ty" data-t="name" title="pivot to name">name</button></div>
+      <p class="warn">A data broker. Search yourself, then opt out (see Protect yourself).</p>
+    </li>
+  </ul>
+  <h3>where he says to learn</h3>
+  <ul class="tools">
+    <li class="tool" data-in="" data-out="" data-price="freemium" data-form="course" data-text="tryhackme guided hacking and osint rooms; his top learning pick.  course freemium  ">
+      <div class="hd"><a class="nm" href="https://tryhackme.com/" rel="noopener noreferrer">TryHackMe</a><span class="meta"><span>course</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Guided hacking and OSINT rooms; his top learning pick.</p>
+      <blockquote>“Go on a site like TryHackMe or Google search OSINT challenge and start doing the challenges.”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=4980" rel="noopener noreferrer">▶ source</a><span class="str">strong</span>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="freemium" data-form="course" data-text="hack the box ctf and lab platform he names as an alternative.  course freemium  ">
+      <div class="hd"><a class="nm" href="https://www.hackthebox.com/" rel="noopener noreferrer">Hack The Box</a><span class="meta"><span>course</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">CTF and lab platform he names as an alternative.</p>
+      <blockquote>“there&#x27;s TryHackMe, there&#x27;s Hack The Box, there&#x27;s Port Swigger Academy”</blockquote>
+      <a class="src" href="https://podcasts.apple.com/us/podcast/255-ryan-montgomery-roblox-minecraft-hacker-exposes/id1492492083?i=1000737576739" rel="noopener noreferrer">▶ source</a><span class="str">listed</span>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="free" data-form="course" data-text="portswigger web security academy free web-security labs.  course free  ">
+      <div class="hd"><a class="nm" href="https://portswigger.net/web-security" rel="noopener noreferrer">PortSwigger Web Security Academy</a><span class="meta"><span>course</span><span class="p-free">free</span></span></div>
+      <p class="nt">Free web-security labs.</p>
+      <blockquote>named in the same list</blockquote>
+      <a class="src" href="https://podcasts.apple.com/us/podcast/255-ryan-montgomery-roblox-minecraft-hacker-exposes/id1492492083?i=1000737576739" rel="noopener noreferrer">▶ source</a><span class="str">listed</span>
+    </li>
+  </ul>
+  <h3>how he protects himself</h3>
+  <ul class="tools">
+    <li class="tool" data-in="" data-out="" data-price="paid" data-form="hardware" data-text="yubikey hardware security key; he uses one on every account that supports it.  hardware paid  ">
+      <div class="hd"><a class="nm" href="https://www.yubico.com/" rel="noopener noreferrer">YubiKey</a><span class="meta"><span>hardware</span><span class="p-paid">paid</span></span></div>
+      <p class="nt">Hardware security key; he uses one on every account that supports it.</p>
+      <blockquote>“I have a YubiKey for anything that allows me to use one.”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=Uj81Qo15wBc&amp;t=4510" rel="noopener noreferrer">▶ source</a><span class="str">strong</span>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="paid" data-form="app" data-text="bark parental monitoring that flags predatory messages, bullying and self-harm.  app paid  ">
+      <div class="hd"><a class="nm" href="https://www.bark.us/" rel="noopener noreferrer">Bark</a><span class="meta"><span>app</span><span class="p-paid">paid</span></span></div>
+      <p class="nt">Parental monitoring that flags predatory messages, bullying and self-harm.</p>
+      <blockquote>“I&#x27;m not sponsored by any of them, but I like Bark… Bark is my favorite.”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=5wZUwZWxMLQ&amp;t=6176" rel="noopener noreferrer">▶ source</a><span class="str">strong</span>
+    </li>
+    <li class="tool" data-in="email name phone" data-out="breach" data-price="freemium" data-form="web" data-text="pentester npd check free check for whether your data is in the national public data breach. his own company, so this is a self-interested pick. web freemium email name phone breach">
+      <div class="hd"><a class="nm" href="https://pentester.com/" rel="noopener noreferrer">Pentester NPD check</a><span class="meta"><span>web</span><span class="p-freemium">freemium</span></span></div>
+      <p class="nt">Free check for whether your data is in the National Public Data breach.</p>
+      <blockquote>“it&#x27;s completely free, go to npd.pentester.com”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=Uj81Qo15wBc&amp;t=1304" rel="noopener noreferrer">▶ source</a><span class="str">self</span>
+      <div class="io"><span class="lbl">in</span><button class="ty" data-t="email" title="pivot to email">email</button><button class="ty" data-t="name" title="pivot to name">name</button><button class="ty" data-t="phone" title="pivot to phone">phone</button><span class="arr">→</span><span class="lbl">out</span><button class="ty" data-t="breach" title="pivot to breach">breach</button></div>
+      <p class="warn">His own company, so this is a self-interested pick.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="open-source" data-form="firmware" data-text="meshtastic open-source, encrypted, off-grid lora mesh messaging.  firmware open-source  ">
+      <div class="hd"><a class="nm" href="https://meshtastic.org/" rel="noopener noreferrer">Meshtastic</a><span class="meta"><span>firmware</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">Open-source, encrypted, off-grid LoRa mesh messaging.</p>
+      <blockquote>“If the grid was to go down… you could use a Meshtastic. Open source, it&#x27;s free.”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=Uj81Qo15wBc&amp;t=3642" rel="noopener noreferrer">▶ source</a><span class="str">strong</span>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="open-source" data-form="firmware" data-text="rayhunter (eff) eff firmware that turns a cheap hotspot into an imsi-catcher (stingray) detector.  firmware open-source  ">
+      <div class="hd"><a class="nm" href="https://github.com/EFForg/rayhunter" rel="noopener noreferrer">Rayhunter (EFF)</a><span class="meta"><span>firmware</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">EFF firmware that turns a cheap hotspot into an IMSI-catcher (stingray) detector.</p>
+      <blockquote>“I modified this hotspot with a custom firmware called RayHunter”</blockquote>
+      <a class="src" href="https://podcasts.apple.com/us/podcast/255-ryan-montgomery-roblox-minecraft-hacker-exposes/id1492492083?i=1000737576739" rel="noopener noreferrer">▶ source</a><span class="str">demo</span>
+    </li>
+  </ul>
+  <h3>gear he demos as warnings</h3>
+  <ul class="tools">
+    <li class="tool" data-in="" data-out="" data-price="paid" data-form="hardware" data-text="flipper zero pocket multi-tool for sub-ghz, nfc, rfid and ir, which he always carries. shown to warn people, not as a shopping list. hardware paid  ">
+      <div class="hd"><a class="nm" href="https://flipper.net" rel="noopener noreferrer">Flipper Zero</a><span class="meta"><span>hardware</span><span class="p-paid">paid</span></span></div>
+      <p class="nt">Pocket multi-tool for sub-GHz, NFC, RFID and IR, which he always carries.</p>
+      <blockquote>demos a modded Flipper running fake Wi-Fi networks that harvest passwords</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=S2KWJQo6W_Q" rel="noopener noreferrer">▶ source</a><span class="str">threat demo</span>
+      <p class="warn">Shown to warn people, not as a shopping list.</p>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="paid" data-form="hardware" data-text="hackrf one 1 mhz to 6 ghz software-defined radio.  hardware paid  ">
+      <div class="hd"><a class="nm" href="https://greatscottgadgets.com/hackrf/one/" rel="noopener noreferrer">HackRF One</a><span class="meta"><span>hardware</span><span class="p-paid">paid</span></span></div>
+      <p class="nt">1 MHz to 6 GHz software-defined radio.</p>
+      <blockquote>demos it with a PortaPack, replaying key-fob signals</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=f2m3YaBw4oQ&amp;t=350" rel="noopener noreferrer">▶ source</a><span class="str">threat demo</span>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="open-source" data-form="hardware" data-text="pwnagotchi a pi zero that &#x27;eats&#x27; wi-fi handshakes for password cracking.  hardware open-source  ">
+      <div class="hd"><a class="nm" href="https://pwnagotchi.ai" rel="noopener noreferrer">Pwnagotchi</a><span class="meta"><span>hardware</span><span class="p-open-source">open-source</span></span></div>
+      <p class="nt">A Pi Zero that &#x27;eats&#x27; Wi-Fi handshakes for password cracking.</p>
+      <blockquote>“it lives off of eating Wi-Fi networks”</blockquote>
+      <a class="src" href="https://www.youtube.com/watch?v=f2m3YaBw4oQ&amp;t=605" rel="noopener noreferrer">▶ source</a><span class="str">threat demo</span>
+    </li>
+    <li class="tool" data-in="" data-out="" data-price="paid" data-form="hardware" data-text="o.mg cable a charging cable with a hidden wireless implant. the defense he recommends: a usb data blocker. hardware paid  ">
+      <div class="hd"><a class="nm" href="https://o.mg.lol" rel="noopener noreferrer">O.MG Cable</a><span class="meta"><span>hardware</span><span class="p-paid">paid</span></span></div>
+      <p class="nt">A charging cable with a hidden wireless implant.</p>
+      <blockquote>“This charger can wirelessly give anyone full access to your device… get a USB data blocker.”</blockquote>
+      <a class="src" href="https://x.com/0dayCTF/status/1849541508241801395" rel="noopener noreferrer">▶ source</a><span class="str">threat demo</span>
+      <p class="warn">The defense he recommends: a USB data blocker.</p>
+    </li>
+  </ul>
+  </section>
+  </main>
+  </div>
+  <footer>
+    <p>For looking into yourself, your own systems, or work you have permission for. People-search and face-search sites misidentify, stalk and dox real people, and the <a href="#protect">protect yourself</a> list is the antidote.</p>
+    <p>Notes are paraphrased from each tool's own page. Ryan Montgomery picks link to the moment he names the tool; "threat demo" means he showed it as a warning. Nothing on this page loads from any other site.</p>
+  </footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  document.documentElement.classList.add("js");
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const tools = $$("li.tool"), cats = $$("section.cat");
+  const st = { trail: [], q: "", free: false, form: "all" };
+  const tokens = el => (s => s ? s.split(" ") : [])(el.dataset.in || "");
+  const outs = el => (s => s ? s.split(" ") : [])(el.dataset.out || "");
+
+  // counts on the "you have" chips (main categories only)
+  const main = tools.filter(t => !t.closest("#ryan"));
+  $$("#have .ty").forEach(b => {
+    const n = main.filter(t => tokens(t).includes(b.dataset.t)).length;
+    b.insertAdjacentHTML("beforeend", `<sup>${n}</sup>`);
+    if (!n) b.remove();
+  });
+
+  function visible(t, cur) {
+    if (cur && (t.closest("#ryan") || !tokens(t).includes(cur))) return false;
+    if (st.free && !["free", "open-source"].includes(t.dataset.price)) return false;
+    if (st.form !== "all") {
+      const f = t.dataset.form;
+      if (st.form === "other" ? ["web", "cli"].includes(f) : f !== st.form) return false;
+    }
+    if (st.q && !t.dataset.text.includes(st.q)) return false;
+    return true;
+  }
+
+  function render() {
+    const cur = st.trail[st.trail.length - 1] || null;
+    let n = 0;
+    const reach = {};
+    tools.forEach(t => {
+      const v = visible(t, cur);
+      t.hidden = !v;
+      if (v) {
+        n++;
+        if (cur) outs(t).forEach(o => { if (o !== cur && !st.trail.includes(o)) reach[o] = (reach[o] || 0) + 1; });
+      }
+      t.querySelectorAll(".io .ty").forEach(c => c.classList.toggle("hit", !!cur && c.dataset.t === cur));
+    });
+    cats.forEach(c => {
+      const k = c.querySelectorAll("li.tool:not([hidden])").length;
+      c.hidden = k === 0;
+      const r = document.querySelector(`.rail a[href="#${c.id}"]`);
+      if (r) { r.querySelector(".c").textContent = k; r.classList.toggle("zero", k === 0); }
+    });
+    $$("#have .ty").forEach(b => { b.classList.toggle("on", b.dataset.t === cur); b.setAttribute("aria-pressed", b.dataset.t === cur); });
+
+    // trail
+    const tr = $("#trail");
+    if (!st.trail.length) tr.innerHTML = '<span class="cur">anything</span>';
+    else tr.innerHTML = st.trail.map((t, i) => i === st.trail.length - 1
+        ? `<span class="cur">${t}</span>` : `<button data-i="${i}">${t}</button><span class="sep">→</span>`).join("");
+    $("#count").textContent = `${n} tool${n === 1 ? "" : "s"}`;
+    $("#clear").hidden = !st.trail.length && !st.q && !st.free && st.form === "all";
+
+    // where you can go next
+    const rc = $("#reach");
+    const top = Object.entries(reach).sort((a, b) => b[1] - a[1]).slice(0, 9);
+    rc.innerHTML = !cur ? '<span class="lbl">pick a starting point above</span>'
+      : top.length ? '<span class="lbl">from ' + cur + ' you can reach →</span>' +
+        top.map(([t, k]) => `<button class="ty" data-t="${t}" data-pivot>${t}<sup>${k}</sup></button>`).join("")
+      : '<span class="lbl">a dead end. That happens; step back with the trail above.</span>';
+
+    const qs = new URLSearchParams();
+    if (st.trail.length) qs.set("have", st.trail.join("."));
+    if (st.q) qs.set("q", st.q);
+    try { history.replaceState(null, "", (qs.toString() ? "?" + qs : location.pathname) + location.hash); } catch (_) {}
+  }
+
+  function pivot(t) {
+    if (st.trail[st.trail.length - 1] === t) return;
+    const i = st.trail.indexOf(t);
+    if (i >= 0) st.trail = st.trail.slice(0, i + 1); else st.trail.push(t);
+    render();
+    const first = tools.find(x => !x.hidden);
+    if (first && first.getBoundingClientRect().top > innerHeight) first.closest("section").scrollIntoView({ behavior: "smooth" });
+  }
+
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button.ty");
+    if (b) {
+      if (b.closest("#have")) {
+        const cur = st.trail[st.trail.length - 1];
+        st.trail = cur === b.dataset.t && st.trail.length === 1 ? [] : [b.dataset.t];
+        render();
+      } else pivot(b.dataset.t);
+      return;
+    }
+    const tb = ev.target.closest("#trail button");
+    if (tb) { st.trail = st.trail.slice(0, +tb.dataset.i + 1); render(); }
+  });
+  $("#clear").addEventListener("click", () => {
+    st.trail = []; st.q = ""; st.free = false; st.form = "all";
+    $("#q").value = ""; $("#free").checked = false;
+    $$(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.f === "all"));
+    render();
+  });
+  $("#q").addEventListener("input", e => { st.q = e.target.value.trim().toLowerCase(); render(); });
+  $("#free").addEventListener("change", e => { st.free = e.target.checked; render(); });
+  $$(".seg button").forEach(b => b.addEventListener("click", () => {
+    st.form = b.dataset.f;
+    $$(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  }));
+  addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== $("#q")) { e.preventDefault(); $("#q").focus(); }
+    else if (e.key === "Escape") {
+      if (document.activeElement === $("#q") && st.q) { $("#q").value = ""; st.q = ""; }
+      else if (st.trail.length) st.trail.pop();
+      render();
+    }
+  });
+
+  // restore ?have=email.social&q=...
+  const p = new URLSearchParams(location.search);
+  const valid = new Set($$("#have .ty").map(b => b.dataset.t).concat(tools.flatMap(outs)));
+  st.trail = (p.get("have") || "").split(".").filter(t => valid.has(t));
+  st.q = (p.get("q") || "").toLowerCase(); $("#q").value = st.q;
+  render();
+})();
+</script>
+</body>
+</html>
