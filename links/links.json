@@ -23,7 +23,20 @@
       "id": "esp32-wroom",
       "name": "ESP32-WROOM",
       "blurb": "",
-      "links": []
+      "links": [
+        {
+          "title": "GitHub topic: esp32-wroom",
+          "url": "https://github.com/topics/esp32-wroom",
+          "note": "A live list of public repositories tagged esp32-wroom: firmware, display projects, sensors and pinout references.",
+          "added": "2026-12-04"
+        },
+        {
+          "title": "ESP32-WROOM-32 datasheet (PDF)",
+          "url": "https://documentation.espressif.com/esp32-wroom-32_datasheet_en.pdf",
+          "note": "Espressif's datasheet: dual-core 240 MHz ESP32-D0WDQ6, 520 KB SRAM, 4 MB flash, Wi-Fi and Bluetooth 4.2, plus pinout, strapping pins and electrical specs. Marked not recommended for new designs.",
+          "added": "2026-12-04"
+        }
+      ]
     },
     {
       "id": "rust",
@@ -54,7 +67,14 @@
       "id": "cheap-yellow-display",
       "name": "Cheap Yellow Display",
       "blurb": "The ESP32-2432S028R: an ESP32 board with a built-in 2.8-inch touchscreen.",
-      "links": []
+      "links": [
+        {
+          "title": "ESP32-Cheap-Yellow-Display",
+          "url": "https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display",
+          "note": "The community hub for the board: setup guide, pinouts, troubleshooting, and example code for TFT_eSPI, other display libraries and ESPHome. MIT licensed.",
+          "added": "2026-12-04"
+        }
+      ]
     }
   ]
 }
