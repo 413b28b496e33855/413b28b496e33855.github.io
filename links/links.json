@@ -1,127 +1,133 @@
 {
-  "categories": [
+ "categories": [
+  {
+   "id": "raspberry-pi",
+   "name": "Raspberry Pi",
+   "blurb": "",
+   "links": [
     {
-      "id": "raspberry-pi",
-      "name": "Raspberry Pi",
-      "blurb": "",
-      "links": [
-        {
-          "title": "Raspberry Pi documentation",
-          "url": "https://www.raspberrypi.com/documentation/",
-          "note": "Official docs: getting started, Raspberry Pi OS, config.txt, the Linux kernel, camera and AI software, and hardware specs for every board and Compute Module.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "Raspberry Pi news",
-          "url": "https://www.raspberrypi.com/news/",
-          "note": "The official blog: OS releases, new products, Raspberry Pi Press books and community projects, with an RSS feed.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "Pinout.xyz",
-          "url": "https://pinout.xyz/",
-          "note": "Interactive GPIO pinout reference for Raspberry Pi, with hundreds of HAT and add-on board pinouts plus Pico 2 and RP2350.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "rp-hal",
-          "url": "https://github.com/rp-rs/rp-hal",
-          "note": "Rust embedded-hal implementation for the RP2040 and RP235x microcontrollers used on Pico boards, with docs on docs.rs and board examples.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "Raspberry Pi Imager",
-          "url": "https://www.raspberrypi.com/software/",
-          "note": "Official tool that writes Raspberry Pi OS and other operating systems to microSD cards, with SSH, Wi-Fi and user settings preconfigured.",
-          "added": "2026-12-04"
-        }
-      ]
+     "title": "Raspberry Pi documentation",
+     "url": "https://www.raspberrypi.com/documentation/",
+     "note": "Official docs: getting started, Raspberry Pi OS, config.txt, the Linux kernel, camera and AI software, and hardware specs for every board and Compute Module.",
+     "added": "2026-12-04"
     },
     {
-      "id": "esp32",
-      "name": "ESP32",
-      "blurb": "",
-      "links": [
-        {
-          "title": "GitHub topic: esp32-wroom",
-          "url": "https://github.com/topics/esp32-wroom",
-          "note": "A live list of public repositories tagged esp32-wroom: firmware, display projects, sensors and pinout references.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "ESP32-WROOM-32 datasheet (PDF)",
-          "url": "https://documentation.espressif.com/esp32-wroom-32_datasheet_en.pdf",
-          "note": "Espressif's datasheet: dual-core 240 MHz ESP32-D0WDQ6, 520 KB SRAM, 4 MB flash, Wi-Fi and Bluetooth 4.2, plus pinout, strapping pins and electrical specs. Marked not recommended for new designs.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "Audio Reactive WLED",
-          "url": "https://kno.wled.ge/advanced/audio-reactive/",
-          "note": "Official WLED docs for sound-reactive LEDs: supported chips, microphone and line-in options, wiring, gain control and syncing audio across controllers.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "The Rust on ESP Book",
-          "url": "https://docs.espressif.com/projects/rust/book/",
-          "note": "Espressif's guide to embedded Rust on its chips: the software stack, project generation, tooling and the esp-hal stability policy.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "Wokwi ESP32 simulator",
-          "url": "https://wokwi.com/esp32",
-          "note": "Online ESP32 simulator with starter templates for the ESP32, S2, S3, C3, C6 and H2, and shareable example projects.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "ESP32-Cheap-Yellow-Display",
-          "url": "https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display",
-          "note": "Community hub for the Cheap Yellow Display (ESP32-2432S028R): setup guide, pinouts, troubleshooting, and example code for TFT_eSPI, other display libraries and ESPHome. MIT licensed.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "The Cheap Yellow Display family (atomic14)",
-          "url": "https://www.atomic14.com/esp32/boards/cheap-yellow-display/",
-          "note": "Decodes Sunton model codes and compares every Cheap Yellow Display variant by size, chip, display driver and touch type, with per-board gotchas.",
-          "added": "2026-12-04"
-        }
-      ]
+     "title": "Raspberry Pi news",
+     "url": "https://www.raspberrypi.com/news/",
+     "note": "The official blog: OS releases, new products, Raspberry Pi Press books and community projects, with an RSS feed.",
+     "added": "2026-12-04"
     },
     {
-      "id": "rust",
-      "name": "Rust",
-      "blurb": "",
-      "links": [
-        {
-          "title": "The Rust Programming Language",
-          "url": "https://doc.rust-lang.org/book/",
-          "note": "The official Rust book, by Steve Klabnik, Carol Nichols and Chris Krycho. Also in print from No Starch Press, and as an interactive edition with quizzes.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "Rust by Example",
-          "url": "https://doc.rust-lang.org/rust-by-example/",
-          "note": "Runnable examples of Rust concepts and the standard library, from Hello World through generics, traits, macros and error handling.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "The Embedded Rust Book",
-          "url": "https://doc.rust-lang.org/embedded-book/",
-          "note": "Rust on bare-metal microcontrollers: environment setup, current best practices and mixing C with Rust. Examples use ARM Cortex-M on the STM32F3DISCOVERY board.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "Rust Playground",
-          "url": "https://play.rust-lang.org/",
-          "note": "Official browser-based editor that compiles and runs Rust, with Clippy, rustfmt and shareable links.",
-          "added": "2026-12-04"
-        },
-        {
-          "title": "This Week in Rust",
-          "url": "https://this-week-in-rust.org/",
-          "note": "Weekly newsletter of Rust community news, project releases, events and learning resources.",
-          "added": "2026-12-04"
-        }
-      ]
+     "title": "Pinout.xyz",
+     "url": "https://pinout.xyz/",
+     "note": "Interactive GPIO pinout reference for Raspberry Pi, with hundreds of HAT and add-on board pinouts plus Pico 2 and RP2350.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "rp-hal",
+     "url": "https://github.com/rp-rs/rp-hal",
+     "note": "Rust embedded-hal implementation for the RP2040 and RP235x microcontrollers used on Pico boards, with docs on docs.rs and board examples.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "Raspberry Pi Imager",
+     "url": "https://www.raspberrypi.com/software/",
+     "note": "Official tool that writes Raspberry Pi OS and other operating systems to microSD cards, with SSH, Wi-Fi and user settings preconfigured.",
+     "added": "2026-12-04"
     }
-  ]
+   ]
+  },
+  {
+   "id": "esp32",
+   "name": "ESP32",
+   "blurb": "",
+   "links": [
+    {
+     "title": "GitHub topic: esp32-wroom",
+     "url": "https://github.com/topics/esp32-wroom",
+     "note": "A live list of public repositories tagged esp32-wroom: firmware, display projects, sensors and pinout references.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "ESP32-WROOM-32 datasheet (PDF)",
+     "url": "https://documentation.espressif.com/esp32-wroom-32_datasheet_en.pdf",
+     "note": "Espressif's datasheet: dual-core 240 MHz ESP32-D0WDQ6, 520 KB SRAM, 4 MB flash, Wi-Fi and Bluetooth 4.2, plus pinout, strapping pins and electrical specs. Marked not recommended for new designs.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "Audio Reactive WLED",
+     "url": "https://kno.wled.ge/advanced/audio-reactive/",
+     "note": "Official WLED docs for sound-reactive LEDs: supported chips, microphone and line-in options, wiring, gain control and syncing audio across controllers.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "The Rust on ESP Book",
+     "url": "https://docs.espressif.com/projects/rust/book/",
+     "note": "Espressif's guide to embedded Rust on its chips: the software stack, project generation, tooling and the esp-hal stability policy.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "Wokwi ESP32 simulator",
+     "url": "https://wokwi.com/esp32",
+     "note": "Online ESP32 simulator with starter templates for the ESP32, S2, S3, C3, C6 and H2, and shareable example projects.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "ESP32-Cheap-Yellow-Display",
+     "url": "https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display",
+     "note": "Community hub for the Cheap Yellow Display (ESP32-2432S028R): setup guide, pinouts, troubleshooting, and example code for TFT_eSPI, other display libraries and ESPHome. MIT licensed.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "The Cheap Yellow Display family (atomic14)",
+     "url": "https://www.atomic14.com/esp32/boards/cheap-yellow-display/",
+     "note": "Decodes Sunton model codes and compares every Cheap Yellow Display variant by size, chip, display driver and touch type, with per-board gotchas.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "Launcher",
+     "url": "https://github.com/bmorcelli/Launcher",
+     "note": "Firmware launcher for M5Stack, LilyGO, CYD, Marauder and other ESP32 boards: install and switch firmware from SD, a web UI or online repos over OTA, without a USB cable.",
+     "added": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "blurb": "",
+   "links": [
+    {
+     "title": "The Rust Programming Language",
+     "url": "https://doc.rust-lang.org/book/",
+     "note": "The official Rust book, by Steve Klabnik, Carol Nichols and Chris Krycho. Also in print from No Starch Press, and as an interactive edition with quizzes.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "Rust by Example",
+     "url": "https://doc.rust-lang.org/rust-by-example/",
+     "note": "Runnable examples of Rust concepts and the standard library, from Hello World through generics, traits, macros and error handling.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "The Embedded Rust Book",
+     "url": "https://doc.rust-lang.org/embedded-book/",
+     "note": "Rust on bare-metal microcontrollers: environment setup, current best practices and mixing C with Rust. Examples use ARM Cortex-M on the STM32F3DISCOVERY board.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "Rust Playground",
+     "url": "https://play.rust-lang.org/",
+     "note": "Official browser-based editor that compiles and runs Rust, with Clippy, rustfmt and shareable links.",
+     "added": "2026-12-04"
+    },
+    {
+     "title": "This Week in Rust",
+     "url": "https://this-week-in-rust.org/",
+     "note": "Weekly newsletter of Rust community news, project releases, events and learning resources.",
+     "added": "2026-12-04"
+    }
+   ]
+  }
+ ]
 }
