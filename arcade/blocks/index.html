@@ -42,7 +42,7 @@
 </head>
 <body>
 <main>
-  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/" aria-current="page">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a></nav>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/" aria-current="page">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a> <a href="/arcade/2048/">2048</a> <a href="/arcade/minesweeper/">minesweeper</a> <a href="/arcade/solitaire/">solitaire</a></nav>
   <h1>bl<span>o</span>cks</h1>
   <p class="tag">// stack the pieces, clear the lines. it gets faster every ten.</p>
 
@@ -213,9 +213,10 @@
   function finishClear() {
     const n = clearing.rows.length;
     for (const y of clearing.rows) { grid.splice(y, 1); grid.unshift(Array(COLS).fill(null)); }
-    score += CLEAR_PTS[n] * level; lines += n;
+    const pts = CLEAR_PTS[n] * level;
+    score += pts; lines += n;
     level = Math.min(20, 1 + Math.floor(lines / 10));
-    toast = { text: CLEAR_NAME[n] + "  +" + CLEAR_PTS[n] * level, t: 0 };
+    toast = { text: CLEAR_NAME[n] + "  +" + pts, t: 0 };
     clearing = null; spawn(); hud();
   }
   const gravityMs = () => Math.pow(0.8 - (level - 1) * 0.007, level - 1) * 1000;

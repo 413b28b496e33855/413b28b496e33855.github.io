@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>solitaire — 0c0 arcade</title>
+<meta name="description" content="Klondike solitaire with the Windows rules: draw one or draw three, standard or Vegas scoring, timed bonus, undo, drag and drop or tap to move. Your game is saved in this browser.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/solitaire/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/solitaire/">
+<meta property="og:title" content="solitaire — 0c0 arcade">
+<meta property="og:description" content="Klondike solitaire with the Windows rules: draw one or draw three, standard or Vegas scoring, timed bonus, undo, drag and drop or tap to move. Your game is saved in this browser.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+  :root { --red:#e58f8f; }
+  @media (prefers-color-scheme: light) { :root { --red:#b4464f; } }
+  .sol { --cw: 80px; --ch: calc(var(--cw) * 1.4); --gap: 12px; width: calc(var(--cw) * 7 + var(--gap) * 6); max-width: 100%; }
+  .opts { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-bottom:.6rem; }
+  .opts .grp { display:flex; gap:.3rem; margin-right:.5rem; }
+  .opts button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .opts label { display:flex; gap:.4ch; align-items:center; cursor:pointer; font-size:.9rem; }
+  .opts input[type=checkbox] { accent-color: var(--accent); }
+  .sol [hidden] { display:none !important; }
+  .stat { display:flex; gap:1.4rem; align-items:baseline; margin-bottom:.6rem; font-variant-numeric: tabular-nums; flex-wrap:wrap; }
+  .stat span b { color: var(--fg); font-weight:600; } .stat span { color: var(--dim); font-size:.9rem; }
+  .stat .act { margin-left:auto; display:flex; gap:.4rem; }
+  .table { position:relative; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action: none; }
+  .slot { position:absolute; width: var(--cw); height: var(--ch); border:1px dashed var(--line); border-radius: calc(var(--cw) * .08); }
+  .slot.f::after { content: attr(data-s); position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color: var(--line);
+                   font-size: calc(var(--cw) * .45); }
+  .slot.stock { cursor:pointer; } .slot.stock::after { content:"↻"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+                   color: var(--dim); font-size: calc(var(--cw) * .4); }
+  .slot.stock.done::after { content:"×"; color: var(--line); }
+  .card { position:absolute; width: var(--cw); height: var(--ch); border-radius: calc(var(--cw) * .08); border:1px solid var(--line);
+          background: color-mix(in srgb, var(--fg) 6%, var(--panel)); color: var(--fg); transition: left 120ms ease, top 120ms ease;
+          box-shadow: 0 1px 2px color-mix(in srgb, var(--bg) 60%, transparent); cursor: default; }
+  .card.red { color: var(--red); }
+  .card .ix { position:absolute; left: 7%; top: 3%; font-weight:700; line-height:1; font-size: max(13px, calc(var(--cw) * .24)); letter-spacing:-.04em; }
+  .card .ix i { font-style:normal; display:block; font-size:.9em; margin-top:.05em; }
+  .card .pip { position:absolute; right: 8%; bottom: 4%; font-size: calc(var(--cw) * .5); line-height:1; opacity:.9; }
+  .card.down { background: var(--accent); border-color: color-mix(in srgb, var(--accent) 60%, var(--bg));
+               background-image: repeating-linear-gradient(45deg, transparent 0 4px, color-mix(in srgb, var(--bg) 25%, transparent) 4px 5px),
+                                 repeating-linear-gradient(-45deg, transparent 0 4px, color-mix(in srgb, var(--bg) 25%, transparent) 4px 5px); }
+  .card.down > * { display:none; }
+  .card.up { cursor: grab; }
+  .card.drag { transition:none; z-index: 1000 !important; cursor: grabbing; box-shadow: 0 6px 14px color-mix(in srgb, var(--bg) 70%, transparent); }
+  .card.hint { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .slot.over, .card.over { outline: 2px solid var(--accent); outline-offset: 1px; }
+  canvas#fx { position:absolute; left:0; top:0; pointer-events:auto; z-index: 2000; cursor:pointer; }
+  .msg { min-height:1.4em; color: var(--accent); margin-top:.5rem; }
+  @media (max-width: 40rem) { nav.site { margin-bottom: 1rem; } h1 { font-size: 1.5rem; } .tag { display:none; } .keys { display:none; } .sol { --gap: 4px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a> <a href="/arcade/2048/">2048</a> <a href="/arcade/minesweeper/">minesweeper</a> <a href="/arcade/solitaire/" aria-current="page">solitaire</a></nav>
+  <h1>soli<span>t</span>aire</h1>
+  <p class="tag">// klondike. build each suit from ace to king.</p>
+
+  <div class="sol" id="sol">
+    <div class="opts">
+      <div class="grp" role="group" aria-label="draw"><button data-draw="1">draw 1</button><button data-draw="3">draw 3</button></div>
+      <div class="grp" role="group" aria-label="scoring"><button data-score="standard">standard</button><button data-score="vegas">vegas</button><button data-score="none">no score</button></div>
+      <label id="cumL" title="vegas: carry your money over from game to game"><input type="checkbox" id="cum"> keep vegas total</label>
+    </div>
+    <div class="stat">
+      <span id="scoreL">score <b id="score">0</b></span>
+      <span id="timeL">time <b id="time">0</b></span>
+      <span class="act"><button id="undo" disabled>undo</button><button id="deal">deal</button></span>
+    </div>
+    <div class="table" id="table"></div>
+    <div class="msg" id="msg" aria-live="polite"></div>
+    <p class="keys" style="margin-top:.8rem">drag cards, or click one to send it where it fits · double-click: to the suit stacks ·
+      right-click: play everything that can go up · <kbd>ctrl</kbd>+<kbd>z</kbd> undo · <kbd>F2</kbd> deal<br>
+      changing draw or scoring deals a new game, like the original. the game in progress is saved in this browser.</p>
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  // Rules: Windows Solitaire (sol.exe) Klondike. Standard scoring per its help file: +10 any card to a suit stack,
+  // +5 deck to row stack, +5 turning over a row-stack card, -15 suit stack back to a row stack, recycling the deck
+  // costs -100 after the first pass (draw one) or -20 after three passes (draw three); timed: -2 every 10 seconds and
+  // a bonus of 700,000 / seconds for a win over 30 s; the score never drops below 0. Vegas: $52 ante, +$5 per card to a
+  // suit stack, one pass (draw one) or three passes (draw three), optional running total. Undo is one move deep.
+  const SUITS = ["♠", "♥", "♣", "♦"], RANKS = [, "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+  const red = s => s === 1 || s === 3;
+  const $ = id => document.getElementById(id);
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+                  set(k, v) { try { localStorage.setItem(k, v); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+  const prefs = Object.assign({ draw: 1, scoring: "standard", cum: false }, JSON.parse(store.get("arcade.solitaire.prefs") || "{}"));
+  let S, undoSnap = null, tick = null, els = new Map(), fx = null;
+
+  // ---- model ----
+  function shuffled() {
+    const d = []; for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) d.push({ id: s * 13 + r, s, r, up: false });
+    for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }
+    return d;
+  }
+  function deal() {
+    const d = shuffled(), tab = [];
+    for (let c = 0; c < 7; c++) { tab.push(d.splice(0, c + 1)); tab[c][c].up = true; }
+    const vegasBank = +store.get("arcade.solitaire.vegas") || 0;
+    S = { stock: d, waste: [], found: [[], [], [], []], tab, draw: prefs.draw, scoring: prefs.scoring, recycles: 0,
+          score: prefs.scoring === "vegas" ? (prefs.cum ? vegasBank : 0) - 52 : 0, time: 0, started: false, won: false, moves: 0 };
+    if (prefs.scoring === "vegas" && prefs.cum) store.set("arcade.solitaire.vegas", S.score);
+    undoSnap = null; stopTimer(); hideFx(); save(); render(true); $("msg").textContent = "";
+  }
+  const snap = () => JSON.stringify(S);
+  function commit(before) { undoSnap = before; S.moves++; if (!S.started) startTimer(); checkWin(); save(); render(); }
+  function addScore(n) {
+    if (S.scoring === "none") return;
+    if (S.scoring === "standard") S.score = Math.max(0, S.score + n);
+    else { S.score += n; if (prefs.cum) store.set("arcade.solitaire.vegas", S.score); }
+  }
+  const std = n => { if (S.scoring === "standard") addScore(n); };
+  const veg = n => { if (S.scoring === "vegas") addScore(n); };
+  const maxRecycles = () => S.scoring === "vegas" ? (S.draw === 1 ? 0 : 2) : Infinity;
+
+  function clickStock() {
+    if (S.won) return;
+    const before = snap();
+    if (S.stock.length) {
+      for (let i = 0; i < S.draw && S.stock.length; i++) { const c = S.stock.pop(); c.up = true; S.waste.push(c); }
+    } else {
+      if (!S.waste.length || S.recycles >= maxRecycles()) return;
+      S.stock = S.waste.reverse().map(c => (c.up = false, c)); S.waste = []; S.recycles++;
+      if (S.draw === 1) std(-100); else if (S.recycles >= 3) std(-20);
+    }
+    commit(before);
+  }
+  const top = a => a[a.length - 1];
+  function canFound(card, f) {
+    const t = top(S.found[f]);
+    return t ? t.s === card.s && t.r === card.r - 1 : card.r === 1;
+  }
+  function canTab(card, c) {
+    const t = top(S.tab[c]);
+    return t ? t.up && red(t.s) !== red(card.s) && t.r === card.r + 1 : card.r === 13;
+  }
+  // src: {pile:'waste'|'tab'|'found', i, k} — k is the index of the first card moved (tab only)
+  function cardsAt(src) {
+    if (src.pile === "waste") return S.waste.length ? [top(S.waste)] : [];
+    if (src.pile === "found") return S.found[src.i].length ? [top(S.found[src.i])] : [];
+    return S.tab[src.i].slice(src.k);
+  }
+  function legal(src, dst) {
+    const cs = cardsAt(src); if (!cs.length || !cs[0].up) return false;
+    if (dst.pile === "found") return cs.length === 1 && canFound(cs[0], dst.i) && !(src.pile === "found" && src.i === dst.i);
+    if (dst.pile === "tab") return !(src.pile === "tab" && src.i === dst.i) && canTab(cs[0], dst.i);
+    return false;
+  }
+  function move(src, dst) {
+    if (S.won || !legal(src, dst)) return false;
+    const before = snap(), n = cardsAt(src).length;
+    const from = src.pile === "waste" ? S.waste : src.pile === "found" ? S.found[src.i] : S.tab[src.i];
+    const cs = from.splice(from.length - n, n);
+    (dst.pile === "found" ? S.found[dst.i] : S.tab[dst.i]).push(...cs);
+    if (dst.pile === "found" && src.pile !== "found") { std(10); veg(5); }   // moving an ace between suit stacks scores nothing
+    if (src.pile === "waste" && dst.pile === "tab") std(5);
+    if (src.pile === "found" && dst.pile === "tab") { std(-15); veg(-5); }
+    if (src.pile === "tab") { const t = top(S.tab[src.i]); if (t && !t.up) { t.up = true; std(5); } }
+    commit(before); return true;
+  }
+  function flip(c) {                                      // XP: click a face-down top card to turn it over
+    const t = top(S.tab[c]); if (!t || t.up || S.won) return;
+    const before = snap(); t.up = true; std(5); commit(before);
+  }
+  function toFoundation(src) {
+    const cs = cardsAt(src); if (cs.length !== 1) return false;
+    for (let f = 0; f < 4; f++) if (legal(src, { pile: "found", i: f })) return move(src, { pile: "found", i: f });
+    return false;
+  }
+  function smart(src) {                                   // tap/click: suit stack first, then a row stack
+    if (toFoundation(src)) return true;
+    const order = [...Array(7).keys()].sort((a, b) => (S.tab[a].length ? 0 : 1) - (S.tab[b].length ? 0 : 1));
+    for (const c of order) if (legal(src, { pile: "tab", i: c })) return move(src, { pile: "tab", i: c });
+    return false;
+  }
+  function autoplay() {                                   // right-click: everything that can go up
+    let moved = true;
+    while (moved && !S.won) {
+      moved = false;
+      if (S.waste.length && toFoundation({ pile: "waste" })) { moved = true; continue; }
+      for (let c = 0; c < 7 && !moved; c++) if (S.tab[c].length && toFoundation({ pile: "tab", i: c, k: S.tab[c].length - 1 })) moved = true;
+    }
+  }
+  function undo() {
+    if (!undoSnap || S.won) return;
+    const t = S.time, scoring = S.scoring; S = JSON.parse(undoSnap); S.time = t; undoSnap = null;
+    if (scoring === "vegas" && prefs.cum) store.set("arcade.solitaire.vegas", S.score);
+    save(); render();
+  }
+  function checkWin() {
+    if (S.won || S.found.some(f => f.length !== 13)) return;
+    S.won = true; stopTimer();
+    if (S.scoring === "standard" && S.time >= 30) S.score += Math.floor(700000 / S.time);
+    const key = "arcade.solitaire.best." + S.scoring;
+    let note = "you win · " + S.time + " s";
+    if (S.scoring !== "none") {
+      note += " · " + (S.scoring === "vegas" ? money(S.score) : S.score.toLocaleString());
+      if (S.scoring === "standard" && S.score > (+store.get(key) || 0)) { store.set(key, S.score); note += " · new best"; }
+    }
+    const wins = (+store.get("arcade.solitaire.wins") || 0) + 1; store.set("arcade.solitaire.wins", wins);
+    $("msg").textContent = note; setTimeout(cascade, 250);
+  }
+  function startTimer() {
+    S.started = true; clearInterval(tick);
+    tick = setInterval(() => {
+      if (document.hidden || S.won) return;            // like minimizing the original, timing stops while hidden
+      S.time++; if (S.time % 10 === 0) std(-2);
+      $("time").textContent = S.time; $("score").textContent = fmt(S.score);
+      if (S.time % 5 === 0) save();
+    }, 1000);
+  }
+  function stopTimer() { clearInterval(tick); tick = null; }
+  function save() { store.set("arcade.solitaire.game", JSON.stringify({ S, undoSnap })); }
+  const money = n => (n < 0 ? "-$" : "$") + Math.abs(n);
+  const fmt = n => S.scoring === "vegas" ? money(n) : n.toLocaleString();
+
+  // ---- layout + view ----
+  const table = $("table"), sol = $("sol");
+  let cw = 80, gap = 12, upOff = 24, downOff = 8, slots = {};
+  function metrics() {
+    const w = Math.min(sol.parentElement.clientWidth, document.documentElement.clientWidth - 24);
+    gap = w < 640 ? 4 : 12;
+    cw = Math.max(40, Math.min(96, Math.floor((w - gap * 6) / 7)));
+    sol.style.setProperty("--cw", cw + "px"); sol.style.setProperty("--gap", gap + "px");
+  }
+  const X = c => c * (cw + gap), CH = () => Math.round(cw * 1.4), rowY = () => CH() + Math.max(10, gap * 1.5);
+  function build() {
+    table.replaceChildren(); els.clear(); slots = {};
+    const mk = (cls, x, y, key, data) => { const d = document.createElement("div"); d.className = "slot " + cls; d.style.left = x + "px"; d.style.top = y + "px";
+      if (data) d.dataset.s = data; d.dataset.key = key; table.append(d); slots[key] = d; return d; };
+    mk("stock", X(0), 0, "stock").addEventListener("click", clickStock);
+    mk("waste", X(1), 0, "waste");
+    for (let f = 0; f < 4; f++) mk("f", X(3 + f), 0, "found" + f, "A");
+    for (let c = 0; c < 7; c++) mk("t", X(c), rowY(), "tab" + c);
+    for (let s = 0; s < 4; s++) for (let r = 1; r <= 13; r++) {
+      const d = document.createElement("div"); d.className = "card" + (red(s) ? " red" : "");
+      d.innerHTML = `<span class="ix">${RANKS[r]}<i>${SUITS[s]}</i></span><span class="pip">${SUITS[s]}</span>`;
+      d.dataset.id = s * 13 + r; table.append(d); els.set(s * 13 + r, d);
+    }
+  }
+  function offsets(col) {                               // squeeze the fan when a column would run off the screen
+    const avail = Math.max(CH() * 2.2, innerHeight - table.getBoundingClientRect().top - rowY() - CH() - 16 + scrollY * 0);
+    let up = Math.round(cw * (cw < 60 ? .36 : .3)), down = Math.round(cw * .1);
+    const nUp = col.filter(c => c.up).length, nDown = col.length - nUp, need = Math.max(0, nUp - 1) * up + nDown * down;
+    if (need > avail && nUp > 1) up = Math.max(Math.round(cw * .18), Math.floor((avail - nDown * down) / (nUp - 1)));
+    return { up, down };
+  }
+  function place(card, x, y, z) {
+    const d = els.get(card.id);
+    d.style.left = x + "px"; d.style.top = y + "px"; d.style.zIndex = z;
+    d.classList.toggle("down", !card.up); d.classList.toggle("up", card.up);
+  }
+  function render(instant) {
+    if (instant) for (const d of els.values()) d.style.transition = "none";
+    S.stock.forEach((c, i) => place(c, X(0) + Math.min(i, 2) * 0, 0, 10 + i));
+    const fan = S.draw === 3 ? Math.round(cw * .22) : 0, wl = S.waste.length;
+    S.waste.forEach((c, i) => { const k = Math.max(0, i - (wl - 3)); place(c, X(1) + (S.draw === 3 ? Math.min(k, 2) * fan : 0), 0, 100 + i); });
+    S.found.forEach((f, j) => f.forEach((c, i) => place(c, X(3 + j), 0, 200 + i)));
+    S.tab.forEach((col, j) => { const o = offsets(col); let y = rowY();
+      col.forEach((c, i) => { place(c, X(j), y, 300 + i); y += c.up ? o.up : o.down; }); });
+    for (let f = 0; f < 4; f++) slots["found" + f].dataset.s = "A";
+    slots.stock.classList.toggle("done", !S.stock.length && (S.recycles >= maxRecycles() || !S.waste.length));
+    let h = rowY() + CH();
+    S.tab.forEach(col => { const o = offsets(col); h = Math.max(h, rowY() + CH() + col.reduce((a, c, i) => i < col.length - 1 ? a + (c.up ? o.up : o.down) : a, 0)); });
+    table.style.height = h + "px"; table.style.width = (cw * 7 + gap * 6) + "px";
+    $("score").textContent = fmt(S.score); $("time").textContent = S.time;
+    $("scoreL").hidden = S.scoring === "none"; $("undo").disabled = !undoSnap || S.won;
+    $("cumL").hidden = prefs.scoring !== "vegas";
+    for (const b of document.querySelectorAll("[data-draw]")) b.setAttribute("aria-pressed", +b.dataset.draw === prefs.draw);
+    for (const b of document.querySelectorAll("[data-score]")) b.setAttribute("aria-pressed", b.dataset.score === prefs.scoring);
+    $("cum").checked = prefs.cum;
+    if (instant) requestAnimationFrame(() => { for (const d of els.values()) d.style.transition = ""; });
+  }
+  function locate(id) {                                   // which pile is this card in?
+    if (S.waste.length && top(S.waste).id === id) return { pile: "waste" };
+    if (S.waste.some(c => c.id === id)) return { pile: "wasteUnder" };
+    if (S.stock.some(c => c.id === id)) return { pile: "stock" };
+    for (let f = 0; f < 4; f++) if (S.found[f].some(c => c.id === id)) return top(S.found[f]).id === id ? { pile: "found", i: f } : { pile: "foundUnder" };
+    for (let c = 0; c < 7; c++) { const k = S.tab[c].findIndex(x => x.id === id); if (k >= 0) return { pile: "tab", i: c, k }; }
+    return null;
+  }
+
+  // ---- input: drag and drop for mouse and touch, click/tap to auto-move ----
+  let drag = null, lastClick = { id: -1, t: 0 };
+  table.addEventListener("contextmenu", e => { e.preventDefault(); if (!S.won) autoplay(); });
+  table.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || fx) return;
+    const d = e.target.closest(".card"); if (!d) return;
+    const id = +d.dataset.id, src = locate(id); if (!src) return;
+    if (src.pile === "stock") { clickStock(); return; }
+    if (src.pile === "tab" && !S.tab[src.i][src.k].up) { if (src.k === S.tab[src.i].length - 1) flip(src.i); return; }
+    if (!["waste", "found", "tab"].includes(src.pile)) return;
+    const group = cardsAt(src).map(c => els.get(c.id));
+    drag = { src, group, id, x0: e.clientX, y0: e.clientY, moved: false, starts: group.map(g => [parseFloat(g.style.left), parseFloat(g.style.top)]), pid: e.pointerId, type: e.pointerType };
+    table.setPointerCapture(e.pointerId);
+  });
+  table.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (!drag.moved) { drag.moved = true; drag.group.forEach((g, i) => { g.classList.add("drag"); g.style.zIndex = 1000 + i; }); }
+    drag.group.forEach((g, i) => { g.style.left = drag.starts[i][0] + dx + "px"; g.style.top = drag.starts[i][1] + dy + "px"; });
+    const t = target(drag.group[0], drag.src); for (const el of table.querySelectorAll(".over")) el.classList.remove("over");
+    if (t && legal(drag.src, t)) dropEl(t).classList.add("over");
+  });
+  const endDrag = e => {
+    if (!drag || e.pointerId !== drag.pid) return;
+    const d = drag; drag = null; for (const el of table.querySelectorAll(".over")) el.classList.remove("over");
+    d.group.forEach(g => g.classList.remove("drag"));
+    if (e.type === "pointercancel") { render(); return; }
+    if (d.moved) { const t = target(d.group[0], d.src); if (!(t && move(d.src, t))) render(); return; }
+    const now = performance.now(), dbl = lastClick.id === d.id && now - lastClick.t < 350;
+    lastClick = { id: d.id, t: now };
+    if (dbl) { toFoundation(d.src); return; }
+    smart(d.src);
+  };
+  table.addEventListener("pointerup", endDrag); table.addEventListener("pointercancel", endDrag);
+  function dropEl(t) {
+    if (t.pile === "found") return S.found[t.i].length ? els.get(top(S.found[t.i]).id) : slots["found" + t.i];
+    return S.tab[t.i].length ? els.get(top(S.tab[t.i]).id) : slots["tab" + t.i];
+  }
+  function target(el, src) {                              // pile whose drop area overlaps the dragged card the most
+    const a = el.getBoundingClientRect(); let best = null, bestA = 0;
+    const cands = [...Array(4).keys()].map(i => ({ pile: "found", i })).concat([...Array(7).keys()].map(i => ({ pile: "tab", i })));
+    for (const t of cands) {
+      if (src && t.pile === src.pile && t.i === src.i) continue;   // its own pile would always win
+      const r = dropEl(t).getBoundingClientRect();
+      const ov = Math.max(0, Math.min(a.right, r.right) - Math.max(a.left, r.left)) * Math.max(0, Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top));
+      if (ov > bestA) { bestA = ov; best = t; }
+    }
+    return best;
+  }
+
+  // ---- the win: cards bounce off the suit stacks, leaving trails ----
+  function cascade() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cv = document.createElement("canvas"), r = table.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+    const W = Math.max(r.width, 300), H = Math.max(r.height, CH() * 4);
+    cv.id = "fx"; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    table.append(cv); fx = { cv, raf: 0 };
+    const g = cv.getContext("2d"); g.scale(dpr, dpr);
+    const cs = getComputedStyle(document.documentElement), col = n => cs.getPropertyValue(n).trim();
+    const face = col("--panel"), line = col("--line"), fg = col("--fg"), rd = getComputedStyle(sol).getPropertyValue("--red").trim() || "#e58f8f";
+    const w = cw, h = CH(), queue = [];
+    for (let rnk = 13; rnk >= 1; rnk--) for (let f = 0; f < 4; f++) queue.push({ f, card: S.found[f][rnk - 1] });
+    let cur = null;
+    const drawCard = (c, x, y) => {
+      g.fillStyle = face; g.strokeStyle = line; g.lineWidth = 1;
+      g.beginPath(); g.roundRect(x + .5, y + .5, w - 1, h - 1, w * .08); g.fill(); g.stroke();
+      g.fillStyle = red(c.s) ? rd : fg; g.font = `700 ${Math.max(13, w * .24)}px ui-monospace, monospace`; g.textBaseline = "top";
+      g.fillText(RANKS[c.r], x + w * .07, y + h * .03); g.fillText(SUITS[c.s], x + w * .07, y + h * .03 + Math.max(13, w * .24));
+      g.font = `${w * .5}px ui-monospace, monospace`; g.textBaseline = "bottom"; g.fillText(SUITS[c.s], x + w * .5, y + h * .96);
+    };
+    const step = () => {
+      if (!cur) {
+        const q = queue.shift(); if (!q) { hideFx(); return; }
+        if (q.card) els.get(q.card.id).style.visibility = "hidden";
+        cur = { c: q.card, x: X(3 + q.f), y: 0, vx: (Math.random() * 5 + 2) * (Math.random() < .25 ? 1 : -1), vy: -Math.random() * 6 };
+      }
+      for (let k = 0; k < 2; k++) {
+        cur.vy += .6; cur.x += cur.vx; cur.y += cur.vy;
+        if (cur.y + h > H) { cur.y = H - h; cur.vy *= -.75; if (Math.abs(cur.vy) < 2) cur.vy = 0; }
+        drawCard(cur.c, cur.x, cur.y);
+        if (cur.x < -w || cur.x > W) { cur = null; break; }
+      }
+      fx.raf = requestAnimationFrame(step);
+    };
+    cv.addEventListener("click", hideFx);
+    fx.raf = requestAnimationFrame(step);
+  }
+  function hideFx() {
+    if (!fx) return; cancelAnimationFrame(fx.raf); fx.cv.remove(); fx = null;
+    for (const d of els.values()) d.style.visibility = "";
+  }
+
+  // ---- options ----
+  const savePrefs = () => store.set("arcade.solitaire.prefs", JSON.stringify(prefs));
+  for (const b of document.querySelectorAll("[data-draw]")) b.addEventListener("click", () => { if (prefs.draw === +b.dataset.draw) return; prefs.draw = +b.dataset.draw; savePrefs(); deal(); });
+  for (const b of document.querySelectorAll("[data-score]")) b.addEventListener("click", () => { if (prefs.scoring === b.dataset.score) return; prefs.scoring = b.dataset.score; savePrefs(); deal(); });
+  $("cum").addEventListener("change", () => { prefs.cum = $("cum").checked; savePrefs(); if (!prefs.cum) store.del("arcade.solitaire.vegas"); deal(); });
+  $("deal").addEventListener("click", deal); $("undo").addEventListener("click", undo);
+  addEventListener("keydown", e => {
+    if (e.key === "F2") { e.preventDefault(); deal(); }
+    if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")) { e.preventDefault(); undo(); }
+  });
+  let lastW = 0;
+  addEventListener("resize", () => { const w = document.documentElement.clientWidth; if (w !== lastW) { lastW = w; metrics(); build(); render(true); } else render(true); });
+
+  metrics(); build(); lastW = document.documentElement.clientWidth;
+  const saved = JSON.parse(store.get("arcade.solitaire.game") || "null");
+  if (saved && saved.S && !saved.S.won && saved.S.draw === prefs.draw && saved.S.scoring === prefs.scoring) {
+    S = saved.S; undoSnap = saved.undoSnap; render(true); if (S.started) startTimer();
+  } else deal();
+
+  window.__sol = { get S() { return S; }, deal, move, clickStock, smart, autoplay, undo, flip, legal, prefs,
+    setPrefs(p) { Object.assign(prefs, p); savePrefs(); deal(); }, load(s) { S = s; undoSnap = null; save(); render(true); }, cascade, hideFx };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>minesweeper — 0c0 arcade</title>
+<meta name="description" content="Minesweeper with the Windows XP rules: beginner, intermediate, expert and custom boards, safe first click, chording, flags and question marks, best times. Mouse or touch.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/minesweeper/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/minesweeper/">
+<meta property="og:title" content="minesweeper — 0c0 arcade">
+<meta property="og:description" content="Minesweeper with the Windows XP rules: beginner, intermediate, expert and custom boards, safe first click, chording, flags and question marks, best times. Mouse or touch.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+  :root { --g1:#e58f8f; --g2:#c7a2e6; --g3:#8cc3ea; --g4:#dcc88c; }
+  @media (prefers-color-scheme: light) { :root { --g1:#b4464f; --g2:#7c55aa; --g3:#2f6f9e; --g4:#8a6d16; } }
+  .ms { display:inline-flex; flex-direction:column; gap:.6rem; max-width:100%; }
+  .opts { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+  .opts button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .opts label { display:flex; gap:.4ch; align-items:center; cursor:pointer; margin-left:.4rem; }
+  .opts input[type=checkbox] { accent-color: var(--accent); }
+  .custom[hidden] { display:none; }
+  .custom { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; font-size:.9rem; }
+  .custom input { font: inherit; width: 4.5ch; color: var(--fg); background: var(--panel); border:1px solid var(--line); border-radius:3px; padding:.15rem .3rem; }
+  .bar { display:flex; align-items:center; justify-content:space-between; border:1px solid var(--line); background: var(--panel); padding:.35rem .5rem; }
+  .led { font-weight:700; font-size:1.25rem; color: var(--warn); font-variant-numeric: tabular-nums; min-width: 3.6ch; letter-spacing:.06em; }
+  .led.r { text-align:right; }
+  .face { font: inherit; font-weight:700; width: 2.6rem; height: 2.2rem; padding:0; font-size:1rem; }
+  .wrap { overflow:auto; max-width: calc(100vw - 1.5rem); }
+  .board { display:grid; gap:1px; background: var(--line); border:1px solid var(--line); width:max-content; touch-action: manipulation;
+           user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  .c { width: var(--cs); height: var(--cs); display:flex; align-items:center; justify-content:center; font-weight:700;
+       font-size: calc(var(--cs) * .6); line-height:1; cursor: default; background: color-mix(in srgb, var(--fg) 16%, var(--panel));
+       box-shadow: inset 2px 2px 0 color-mix(in srgb, var(--fg) 14%, transparent), inset -2px -2px 0 color-mix(in srgb, var(--bg) 70%, transparent); }
+  .c.dn, .c.o { box-shadow:none; background: var(--panel); }
+  .c.f { color: var(--warn); } .c.q { color: var(--dim); }
+  .c.m { color: var(--fg); } .c.f, .c.q { font-size: calc(var(--cs) * .55); } .c.x { background: var(--warn); color: var(--bg); } .c.wf { color: var(--warn); }
+  .n1 { color: var(--g3); } .n2 { color: var(--accent); } .n3 { color: var(--g1); } .n4 { color: var(--g2); }
+  .n5 { color: var(--warn); } .n6 { color: var(--g4); } .n7 { color: var(--fg); } .n8 { color: var(--dim); }
+  .side { min-width: 12rem; }
+  .times { display:grid; grid-template-columns: auto 1fr; gap:.1rem 1.5ch; } .times dd { margin:0; text-align:right; }
+  .times dt { color: var(--dim); }
+  .msg { color: var(--accent); min-height:1.4em; }
+  .msg.lost { color: var(--warn); }
+  @media (max-width: 40rem) { nav.site { margin-bottom: 1rem; } h1 { font-size: 1.5rem; } .tag { font-size:.85rem; margin-bottom:.8rem; } .keys { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a> <a href="/arcade/2048/">2048</a> <a href="/arcade/minesweeper/" aria-current="page">minesweeper</a> <a href="/arcade/solitaire/">solitaire</a></nav>
+  <h1>mines<span>w</span>eeper</h1>
+  <p class="tag">// clear every square that isn't a mine. the numbers count the mines around them.</p>
+
+  <div class="game">
+    <div class="ms">
+      <div class="opts" id="levels" role="group" aria-label="level">
+        <button data-l="beginner">beginner</button><button data-l="intermediate">intermediate</button>
+        <button data-l="expert">expert</button><button data-l="custom">custom</button>
+        <label title="right-click cycles flag → ? → blank"><input type="checkbox" id="marks"> marks (?)</label>
+      </div>
+      <form class="custom" id="custom" novalidate hidden>
+        <label>height <input id="ch" type="number" min="9" max="24"></label>
+        <label>width <input id="cw" type="number" min="9" max="30"></label>
+        <label>mines <input id="cm" type="number" min="10" max="667"></label>
+        <button type="submit">ok</button>
+      </form>
+      <div class="bar">
+        <span class="led" id="count">010</span>
+        <button class="face" id="face" aria-label="new game">:)</button>
+        <span class="led r" id="time">000</span>
+      </div>
+      <div class="wrap" id="wrap"><div class="board" id="board" role="grid" aria-label="minefield"></div></div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+    </div>
+
+    <aside class="side">
+      <div class="box">
+        <h2>best times</h2>
+        <dl class="times"><dt>beginner</dt><dd id="tb">999</dd><dt>intermediate</dt><dd id="ti">999</dd><dt>expert</dt><dd id="te">999</dd></dl>
+      </div>
+      <div class="keys" style="margin-top:1rem">
+        left click: uncover<br>
+        right click: flag<span id="qhint"> → ? → blank</span><br>
+        both buttons, middle click or<br>shift+click on a number: open<br>its neighbours if its flags add up<br>
+        phone: tap to uncover, hold to<br>flag, tap a number to open around it
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  // Windows XP Minesweeper rules (WINMINE.EXE): levels (10,9,9) (40,16,16) (99,16,30); custom height 9-24, width 9-30,
+  // mines 10..min(999,(h-1)(w-1)). Mines are placed before the first click; a first click on a mine moves it to the
+  // first free square scanning from the top-left (the scan stops one short of the last row and column). Timer starts at 1
+  // on the first click and stops at 999. The mine counter can go negative. Marks (?) are on by default.
+  const LEVELS = { beginner: [9, 9, 10], intermediate: [16, 16, 40], expert: [30, 16, 99] };   // [width, height, mines]
+  const $ = id => document.getElementById(id);
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const saved = JSON.parse(store.get("arcade.minesweeper.prefs") || "null") || { level: "beginner", custom: [30, 24, 667], marks: true };
+  let level = saved.level, custom = saved.custom, marks = saved.marks;
+  let W, H, M, mine, open, mark, nOpen, state, first, timer = 0, tick = null, flags = 0;   // mark: 0 none, 1 flag, 2 ?
+  let transposed = false, cells = [];
+
+  const idx = (x, y) => y * W + x;
+  const around = (x, y, f) => { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+    if (!i && !j) continue; const a = x + i, b = y + j; if (a >= 0 && a < W && b >= 0 && b < H) f(a, b); } };
+  const count = (x, y) => { let n = 0; around(x, y, (a, b) => { if (mine[idx(a, b)]) n++; }); return n; };
+
+  function dims() {
+    if (level === "custom") { const [w, h, m] = custom; return [w, h, m]; }
+    return LEVELS[level];
+  }
+  function newGame() {
+    [W, H, M] = dims();
+    mine = new Uint8Array(W * H); open = new Uint8Array(W * H); mark = new Uint8Array(W * H);
+    let placed = 0;
+    while (placed < M) { const i = Math.floor(Math.random() * W * H); if (!mine[i]) { mine[i] = 1; placed++; } }
+    nOpen = 0; flags = 0; state = "play"; first = true; stopTimer(); timer = 0;
+    build(); face(":)"); $("msg").textContent = ""; $("msg").className = "msg"; led();
+  }
+  function startTimer() { timer = 1; led(); tick = setInterval(() => { if (!document.hidden && timer < 999) { timer++; led(); } }, 1000); }
+  function stopTimer() { clearInterval(tick); tick = null; }
+
+  function reveal(x, y) {                                  // breadth-first flood like the original
+    const q = [[x, y]];
+    while (q.length) {
+      const [a, b] = q.shift(), i = idx(a, b);
+      if (open[i] || mark[i] === 1) continue;
+      open[i] = 1; mark[i] = 0; nOpen++;
+      if (!count(a, b)) around(a, b, (c, d) => { const k = idx(c, d); if (!open[k] && mark[k] !== 1) q.push([c, d]); });
+    }
+  }
+  function click(x, y) {
+    if (state !== "play") return;
+    const i = idx(x, y);
+    if (open[i] || mark[i] === 1) return;
+    if (first) {
+      first = false; startTimer();
+      if (mine[i]) {                                       // move the mine to the first free square from the top-left
+        outer: for (let b = 0; b < H - 1; b++) for (let a = 0; a < W - 1; a++) {
+          const k = idx(a, b); if (!mine[k]) { mine[k] = 1; mine[i] = 0; break outer; }
+        }
+      }
+    }
+    if (mine[i]) return lose(i);
+    reveal(x, y); checkWin(); paint();
+  }
+  function chord(x, y) {
+    if (state !== "play") return;
+    const i = idx(x, y); if (!open[i]) return;
+    let f = 0; around(x, y, (a, b) => { if (mark[idx(a, b)] === 1) f++; });
+    if (f !== count(x, y)) return;
+    let boom = -1;
+    around(x, y, (a, b) => { const k = idx(a, b); if (!open[k] && mark[k] !== 1) { if (mine[k]) { if (boom < 0) boom = k; } else reveal(a, b); } });
+    if (boom >= 0) return lose(boom);
+    checkWin(); paint();
+  }
+  function cycleMark(x, y) {
+    if (state !== "play") return;
+    const i = idx(x, y); if (open[i]) return;
+    const next = mark[i] === 0 ? 1 : mark[i] === 1 ? (marks ? 2 : 0) : 0;
+    if (mark[i] === 1) flags--; if (next === 1) flags++;
+    mark[i] = next; led(); paint(); checkWin();
+  }
+  function checkWin() {
+    if (state !== "play" || nOpen !== W * H - M) return;
+    state = "won"; stopTimer();
+    for (let i = 0; i < W * H; i++) if (mine[i]) mark[i] = 1;
+    flags = M; led(); face("B)"); paint();
+    let note = "cleared in " + timer + " s";
+    if (level !== "custom") {
+      const key = "arcade.minesweeper.best." + level, prev = +store.get(key) || 999;
+      if (timer < prev) { store.set(key, timer); note += " · new best for " + level; }
+      times();
+    }
+    $("msg").textContent = note;
+  }
+  function lose(i) {
+    state = "lost"; stopTimer(); face("x(");
+    paint(i);
+    $("msg").textContent = "boom · " + timer + " s"; $("msg").className = "msg lost";
+  }
+
+  // ---- view ----
+  const board = $("board");
+  function build() {
+    const vw = Math.min(document.querySelector("main").clientWidth || innerWidth, document.documentElement.clientWidth - 24);
+    let cs = 24, cols = W, rows = H;
+    transposed = false;
+    if (cols * 25 > vw && rows < cols) { transposed = true; cols = H; rows = W; }   // tall phones: turn wide boards on their side
+    cs = Math.max(18, Math.min(30, Math.floor((vw - cols - 2) / cols)));
+    board.style.setProperty("--cs", cs + "px");
+    board.style.gridTemplateColumns = `repeat(${cols}, ${cs}px)`;
+    board.replaceChildren(); cells = new Array(W * H);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const x = transposed ? r : c, y = transposed ? c : r;
+      const d = document.createElement("div"); d.className = "c"; d.dataset.x = x; d.dataset.y = y; d.setAttribute("role", "gridcell");
+      board.append(d); cells[idx(x, y)] = d;
+    }
+    paint();
+  }
+  function paint(boom = -1) {
+    for (let i = 0; i < W * H; i++) {
+      const d = cells[i], x = i % W, y = (i / W) | 0;
+      let cls = "c", txt = "";
+      if (open[i]) { cls += " o"; const n = count(x, y); if (n) { cls += " n" + n; txt = n; } }
+      else if (state === "lost" && mine[i] && mark[i] !== 1) { cls += " o m" + (i === boom ? " x" : ""); txt = "●"; }
+      else if (state === "lost" && mark[i] === 1 && !mine[i]) { cls += " o wf"; txt = "✕"; }
+      else if (mark[i] === 1) { cls += " f"; txt = "⚑"; }
+      else if (mark[i] === 2) { cls += " q"; txt = "?"; }
+      if (d.className !== cls) d.className = cls;
+      if (d.textContent !== String(txt)) d.textContent = txt;
+    }
+  }
+  const pad3 = n => n < 0 ? "-" + String(Math.min(99, -n)).padStart(2, "0") : String(Math.min(999, n)).padStart(3, "0");
+  function led() { $("count").textContent = pad3(M - flags); $("time").textContent = pad3(timer); }
+  function face(f) { $("face").textContent = f; }
+  function times() { for (const [l, id] of [["beginner", "tb"], ["intermediate", "ti"], ["expert", "te"]]) $(id).textContent = store.get("arcade.minesweeper.best." + l) || "999"; }
+
+  // ---- input: mouse (XP-style press preview, chord with both buttons / middle / shift) and touch ----
+  let pressed = [], btn = { l: false, r: false }, chordMode = false, touchTimer = null, touchCell = null, longPressed = false;
+  const cellAt = e => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.classList.contains("c") ? t : null; };
+  function preview(d) {
+    for (const p of pressed) p.classList.remove("dn"); pressed = [];
+    if (!d || state !== "play") return;
+    const x = +d.dataset.x, y = +d.dataset.y, add = k => { if (!open[k] && mark[k] !== 1) { cells[k].classList.add("dn"); pressed.push(cells[k]); } };
+    add(idx(x, y)); if (chordMode) around(x, y, (a, b) => add(idx(a, b)));
+  }
+  board.addEventListener("contextmenu", e => e.preventDefault());
+  board.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch") return touchDown(e);
+    const d = cellAt(e); if (!d) return;
+    if (e.button === 0) btn.l = true; if (e.button === 2) btn.r = true;
+    if (e.button === 1) { e.preventDefault(); btn.l = true; chordMode = true; }
+    if (e.button === 2 && !btn.l) { cycleMark(+d.dataset.x, +d.dataset.y); return; }
+    if (btn.l) { if (btn.r || e.shiftKey) chordMode = true; if (state === "play") face(":o"); preview(d); board.setPointerCapture(e.pointerId); }
+  });
+  board.addEventListener("pointermove", e => { if (e.pointerType !== "touch" && btn.l) preview(cellAt(e)); });
+  addEventListener("pointerup", e => {
+    if (e.pointerType === "touch") return touchUp(e);
+    const wasL = btn.l, wasChord = chordMode;
+    if (e.button === 0 || e.button === 1) btn.l = false; if (e.button === 2) btn.r = false;
+    if (!wasL) return;
+    const d = cellAt(e); preview(null); chordMode = false; btn.l = false; btn.r = false;
+    if (state === "play") face(":)");
+    if (!d) return;
+    const x = +d.dataset.x, y = +d.dataset.y;
+    if (wasChord) chord(x, y); else click(x, y);
+  });
+  function touchDown(e) {
+    const d = cellAt(e); if (!d) return;
+    touchCell = d; longPressed = false;
+    touchTimer = setTimeout(() => { longPressed = true; cycleMark(+d.dataset.x, +d.dataset.y); if (navigator.vibrate) navigator.vibrate(15); }, 380);
+  }
+  function touchUp(e) {
+    clearTimeout(touchTimer);
+    const d = touchCell; touchCell = null;
+    if (!d || longPressed) return;
+    const x = +d.dataset.x, y = +d.dataset.y;
+    if (open[idx(x, y)]) chord(x, y); else click(x, y);
+  }
+  board.addEventListener("pointercancel", () => { clearTimeout(touchTimer); touchCell = null; });
+  board.addEventListener("pointermove", e => { if (e.pointerType === "touch" && touchCell && cellAt(e) !== touchCell) { clearTimeout(touchTimer); touchCell = null; } });
+
+  // ---- options ----
+  function savePrefs() { store.set("arcade.minesweeper.prefs", JSON.stringify({ level, custom, marks })); }
+  function setLevel(l) {
+    level = l; savePrefs();
+    for (const b of document.querySelectorAll("#levels [data-l]")) b.setAttribute("aria-pressed", b.dataset.l === l);
+    $("custom").hidden = l !== "custom";
+    if (l === "custom") { $("cw").value = custom[0]; $("ch").value = custom[1]; $("cm").value = custom[2]; }
+    newGame();
+  }
+  for (const b of document.querySelectorAll("#levels [data-l]")) b.addEventListener("click", () => setLevel(b.dataset.l));
+  $("custom").addEventListener("submit", e => {
+    e.preventDefault();
+    const h = Math.max(9, Math.min(24, +$("ch").value || 9)), w = Math.max(9, Math.min(30, +$("cw").value || 9));
+    const m = Math.max(10, Math.min(999, (h - 1) * (w - 1), +$("cm").value || 10));
+    custom = [w, h, m]; $("cw").value = w; $("ch").value = h; $("cm").value = m; savePrefs(); newGame();
+  });
+  $("marks").checked = marks;
+  $("marks").addEventListener("change", () => { marks = $("marks").checked; $("qhint").hidden = !marks; savePrefs(); });
+  $("qhint").hidden = !marks;
+  $("face").addEventListener("click", newGame);
+  addEventListener("keydown", e => { if (e.key === "F2") { e.preventDefault(); newGame(); } });
+  let lastW = innerWidth;
+  addEventListener("resize", () => { if (Math.abs(innerWidth - lastW) > 40) { lastW = innerWidth; build(); } });
+
+  times(); setLevel(level);
+  window.__ms = { get state() { return state; }, get W() { return W; }, get H() { return H; }, get M() { return M; }, get mine() { return mine; },
+    get open() { return open; }, get mark() { return mark; }, get timer() { return timer; }, get transposed() { return transposed; },
+    click, chord, cycleMark, newGame, setLevel, count };
+})();
+</script>
+</body>
+</html>
