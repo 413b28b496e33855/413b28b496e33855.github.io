@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>drift — 0c0 arcade</title>
+<meta name="description" content="A multitasking game: keep a dot on a winding road while reacting only to the solid green circle among look-alike signs. Road and signs speed up as you go. Modeled on the NeuroRacer study in Nature (2013).">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/drift/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/drift/">
+<meta property="og:title" content="drift — 0c0 arcade">
+<meta property="og:description" content="A multitasking game: keep a dot on a winding road while reacting only to the solid green circle among look-alike signs. Road and signs speed up as you go. Modeled on the NeuroRacer study in Nature (2013).">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<script src="/face.js" defer></script>
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+  .board canvas { cursor: crosshair; -webkit-tap-highlight-color: transparent; }
+  .legend { display:grid; grid-template-columns: 2ch 1fr; gap:.1rem 1ch; font-size:.85rem; color:var(--dim); }
+  .legend .t { color: var(--accent); } .legend .f { color: var(--fg); }
+  .ovlegend { font-size:.95rem; letter-spacing:.2em; }
+  .ovlegend .a { color: var(--accent); } .ovlegend .f { color: var(--fg); }
+  .cite { color: var(--dim); font-size: .8rem; margin-top: 1.5rem; max-width: 44rem; }
+  .cite a { color: var(--dim); border-bottom: 1px solid var(--line); }
+  .cite a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  @media (max-width: 40rem) {
+    nav.site { margin-bottom: 1rem; }
+    h1 { font-size: 1.5rem; } .tag { display:none; }
+    .game { flex-direction:column; align-items:center; }
+    .side { order:-1; flex-wrap:nowrap; gap:.5rem; }
+    .side > * { flex: 1 1 0; min-width:0; }
+    .side .legendBox, .side .keys { display:none; }
+    .stat { font-size:.85rem; grid-template-columns: auto 1fr auto 1fr; gap:.1rem 1.5ch; }
+    .box { padding:.35rem .45rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a> <a href="/arcade/2048/">2048</a> <a href="/arcade/minesweeper/">minesweeper</a> <a href="/arcade/solitaire/">solitaire</a> <a href="/arcade/flap/">flap</a> <a href="/arcade/glance/">glance</a> <a href="/arcade/drift/" aria-current="page">drift</a> <a href="/arcade/loci/">loci</a></nav>
+  <h1>dr<span>i</span>ft</h1>
+  <p class="tag">// two jobs at once: stay on the road, catch only the right sign.</p>
+
+  <div class="game">
+    <div class="board" id="board">
+      <canvas id="cv" aria-label="game board"></canvas>
+      <div class="overlay" id="ov">
+        <div class="big" id="ovT">drift</div>
+        <div id="ovM">keep the dot on the road.<br>react <b>only</b> to the solid green circle.</div>
+        <div class="ovlegend" id="ovL"><span class="a">●</span> catch &nbsp; <span class="a">○ ■</span> <span class="f">●</span> ignore</div>
+        <div class="small" id="ovS">drag to steer, tap to catch · <kbd>←</kbd><kbd>→</kbd> + <kbd>space</kbd><br>3 strikes and the run ends</div>
+      </div>
+    </div>
+    <aside class="side">
+      <dl class="stat box">
+        <dt>time</dt><dd id="sT">0.0 s</dd>
+        <dt>level</dt><dd id="sL">1</dd>
+        <dt>caught</dt><dd id="sH">0</dd>
+        <dt>strikes</dt><dd id="sX">○○○</dd>
+        <dt>best</dt><dd id="sB">—</dd>
+      </dl>
+      <div class="box legendBox"><h2>signs</h2>
+        <div class="legend"><span class="t">●</span><span>catch it</span><span class="t">○</span><span>ignore</span><span class="t">■</span><span>ignore</span><span class="f">●</span><span>ignore</span></div>
+      </div>
+      <div class="keys">
+        <kbd>←</kbd> <kbd>→</kbd> or <kbd>a</kbd> <kbd>d</kbd> steer<br>
+        <kbd>space</kbd> or <kbd>j</kbd> catch<br>
+        mouse: drag to steer, click to catch<br>
+        <kbd>p</kbd> / <kbd>esc</kbd> pause
+      </div>
+    </aside>
+  </div>
+  <p class="cite">modeled on NeuroRacer: older adults who trained on a steer-and-respond game cut their multitasking cost below that of untrained 20-year-olds, kept it 6 months, and improved untrained attention and working memory (<a href="https://www.nature.com/articles/nature12486" rel="noopener noreferrer" target="_blank">Anguera et al. 2013, Nature</a>). its successor became an FDA-cleared ADHD treatment (<a href="https://pubmed.ncbi.nlm.nih.gov/33334505/" rel="noopener noreferrer" target="_blank">Kollins et al. 2020</a>). this is a game, not that treatment.</p>
+</main>
+
+<script>
+(() => {
+"use strict";
+// Fixed 60 Hz simulation. The road's centre is a sum of two sines in world distance; its steepness
+// times scroll speed never exceeds the steering speed, so every curve is followable.
+const W = 360, H = 540, PY = H * 0.78, TICK = 1000 / 60, KEY = "arcade.drift.best";
+const STEER = 4.5, OFF_LIMIT = 24, INVULN = 60, SIGN_Y = 84;
+const TYPES = ["target", "ring", "square", "plain"];   // only "target" (solid accent circle) is caught
+const $ = id => document.getElementById(id), ov = $("ov"), cv = $("cv"), x = cv.getContext("2d"), board = $("board");
+let C = {}, dpr = 1, scale = 1;
+let st = blank(), paused = false, last = 0, acc = 0, manual = false;   // manual: test hook drives tick()
+const keys = { l: false, r: false };
+
+function blank() { return { phase: "ready", t: 0, dist: 0, px: W / 2, vx: 0, strikes: 0, hits: 0, offT: 0, inv: 0,
+  sign: null, gap: 90, seed: Math.random() * 1000, flash: null, why: "" }; }
+function colors() { const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  C = { bg: v("--bg"), panel: v("--panel"), line: v("--line"), fg: v("--fg"), dim: v("--dim"), acc: v("--accent"), warn: v("--warn") }; }
+
+const level = () => 1 + Math.floor(st.t / 1200);   // +1 every 20 s
+// road shape uses a continuous level so the road never jumps under the player when the level ticks over
+function params(L = 1 + st.t / 1200) {
+  return { speed: Math.min(4, 1.8 + 0.22 * (L - 1)), a1: Math.min(90, 70 + 4 * (L - 1)), a2: Math.min(30, 12 + 3 * (L - 1)),
+           hw: Math.max(28, 58 - 3 * (L - 1)), win: Math.max(36, 66 - 4 * (L - 1)), gapMin: Math.max(45, 80 - 4 * (L - 1)), gapMax: Math.max(90, 150 - 6 * (L - 1)) };
+}
+function centre(wy, p = params()) { return W / 2 + p.a1 * Math.sin(wy * 0.006 + st.seed) + p.a2 * Math.sin(wy * 0.017 + st.seed * 1.7); }
+const playerWorld = () => st.dist + (H - PY);
+
+function newGame() { st = blank(); st.px = centre(playerWorld()); st.inv = 90; st.phase = "play"; paused = false; ov.hidden = true; last = performance.now(); acc = 0; hud(); }
+function strike(why) {
+  st.strikes++; st.why = why; st.flash = { kind: "bad", t: 30 };
+  if (st.strikes >= 3) return over();
+  st.inv = INVULN;
+}
+function over() {
+  st.phase = "over";
+  const s = Math.floor(st.t / 60), b = +localStorage.getItem(KEY) || 0, nb = s > b;
+  if (nb) localStorage.setItem(KEY, s);
+  $("ovT").textContent = (st.t / 60).toFixed(1) + " s";
+  $("ovM").innerHTML = "last strike: " + st.why + "<br>level " + level() + " · caught " + st.hits + (nb ? "<br>new best" : "");
+  $("ovL").hidden = true; $("ovS").textContent = "tap, click or press space to go again";
+  ov.hidden = false; hud();
+}
+
+function respond() {
+  if (st.phase !== "play" || paused) return;
+  const s = st.sign;
+  if (!s || s.done) return;              // nothing on screen: free
+  s.done = true;
+  if (s.type === "target") { st.hits++; st.flash = { kind: "good", t: 18 }; }
+  else strike("caught a wrong sign");
+  hud();
+}
+
+function tick() {
+  if (st.phase !== "play") return;
+  const p = params();
+  st.t++; st.dist += p.speed;
+  // steering
+  const want = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+  st.vx += (want * STEER - st.vx) * 0.35; if (!want && Math.abs(st.vx) < 0.05) st.vx = 0;
+  st.px = Math.max(6, Math.min(W - 6, st.px + st.vx));
+  // road
+  if (st.inv > 0) st.inv--;
+  if (Math.abs(st.px - centre(playerWorld(), p)) > p.hw) {
+    if (st.inv === 0 && ++st.offT > OFF_LIMIT) { st.offT = 0; strike("left the road"); if (st.phase !== "play") return; st.px = centre(playerWorld(), p); st.vx = 0; }
+  } else st.offT = 0;
+  // signs
+  if (st.sign) {
+    const s = st.sign; s.age++;
+    if (s.age > s.win + 10) {
+      if (s.type === "target" && !s.done) { st.sign = null; strike("missed the green circle"); if (st.phase !== "play") return; }
+      else st.sign = null;
+      st.gap = p.gapMin + Math.random() * (p.gapMax - p.gapMin);
+    }
+  } else if (--st.gap <= 0) {
+    st.sign = { type: Math.random() < 0.4 ? "target" : TYPES[1 + (Math.random() * 3 | 0)], age: 0, win: p.win, done: false };
+  }
+  if (st.flash && --st.flash.t <= 0) st.flash = null;
+  if (st.t % 6 === 0) hud();
+}
+
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (st.phase === "play" && !paused && !manual) {
+    acc += Math.min(250, now - last);
+    while (acc >= TICK) { tick(); acc -= TICK; }
+  }
+  last = now;
+  draw();
+}
+
+function hud() {
+  $("sT").textContent = (st.t / 60).toFixed(1) + " s"; $("sL").textContent = level(); $("sH").textContent = st.hits;
+  $("sX").textContent = "●".repeat(st.strikes) + "○".repeat(Math.max(0, 3 - st.strikes));
+  const b = +localStorage.getItem(KEY) || 0; $("sB").textContent = b ? b + " s" : "—";
+}
+
+// ---- drawing
+function draw() {
+  x.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+  x.fillStyle = C.panel; x.fillRect(0, 0, W, H);
+  const p = params(), off = st.offT > 0;
+  // road edges
+  for (const side of [-1, 1]) {
+    x.strokeStyle = C.dim; x.lineWidth = 1.5; x.beginPath();
+    for (let y = 0; y <= H; y += 6) { const cx = centre(st.dist + (H - y), p) + side * p.hw; y ? x.lineTo(cx, y) : x.moveTo(cx, y); }
+    x.stroke();
+  }
+  // faint dashed centre, scrolls with the road
+  x.strokeStyle = C.line; x.lineWidth = 1; x.setLineDash([6, 14]); x.lineDashOffset = st.dist % 20; x.beginPath();
+  for (let y = 0; y <= H; y += 6) { const cx = centre(st.dist + (H - y), p); y ? x.lineTo(cx, y) : x.moveTo(cx, y); }
+  x.stroke(); x.setLineDash([]);
+  // sign
+  const s = st.sign;
+  if (s && s.age <= s.win && !s.done) {
+    x.fillStyle = C.panel; x.strokeStyle = C.line; x.lineWidth = 1; x.beginPath(); x.arc(W / 2, SIGN_Y, 30, 0, 7); x.fill(); x.stroke();
+    x.lineWidth = 3;
+    if (s.type === "target") { x.fillStyle = C.acc; x.beginPath(); x.arc(W / 2, SIGN_Y, 16, 0, 7); x.fill(); }
+    if (s.type === "ring") { x.strokeStyle = C.acc; x.beginPath(); x.arc(W / 2, SIGN_Y, 14.5, 0, 7); x.stroke(); }
+    if (s.type === "square") { x.fillStyle = C.acc; x.fillRect(W / 2 - 14, SIGN_Y - 14, 28, 28); }
+    if (s.type === "plain") { x.fillStyle = C.fg; x.beginPath(); x.arc(W / 2, SIGN_Y, 16, 0, 7); x.fill(); }
+  }
+  if (st.flash) {
+    x.globalAlpha = st.flash.t / 30; x.strokeStyle = st.flash.kind === "good" ? C.acc : C.warn; x.lineWidth = 2;
+    x.beginPath(); x.arc(W / 2, SIGN_Y, 30 + (30 - st.flash.t), 0, 7); x.stroke();
+    if (st.flash.kind === "bad") { x.strokeRect(1, 1, W - 2, H - 2); }
+    x.globalAlpha = 1;
+  }
+  // player
+  const blink = st.inv > 0 && (st.inv >> 3) % 2;
+  if (!blink) { x.fillStyle = off ? C.warn : C.acc; x.beginPath(); x.arc(st.px, PY, 7, 0, 7); x.fill(); }
+  if (off && st.phase === "play") { x.strokeStyle = C.warn; x.lineWidth = 2; x.beginPath(); x.arc(st.px, PY, 13, -Math.PI / 2, -Math.PI / 2 + (st.offT / OFF_LIMIT) * Math.PI * 2); x.stroke(); }
+}
+
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  const narrow = matchMedia("(max-width: 40rem)").matches;
+  const top = board.getBoundingClientRect().top + scrollY;
+  const availW = narrow ? document.documentElement.clientWidth - 26 : Math.min(document.documentElement.clientWidth - 280, 560);
+  const availH = innerHeight - top - 18;
+  scale = Math.max(0.5, Math.min(availW / W, availH / H, 1.6));
+  cv.style.width = Math.round(W * scale) + "px"; cv.style.height = Math.round(H * scale) + "px";
+  cv.width = Math.round(W * scale * dpr); cv.height = Math.round(H * scale * dpr);
+  draw();
+}
+
+// ---- input
+function pause(on) {
+  if (on && st.phase === "play" && !paused) {
+    paused = true; keys.l = keys.r = false;
+    $("ovT").textContent = "paused"; $("ovM").textContent = "tap or press p to resume"; $("ovL").hidden = true; $("ovS").textContent = "";
+    ov.hidden = false;
+  } else if (!on && paused) { paused = false; ov.hidden = true; last = performance.now(); acc = 0; }
+}
+function start() { if (paused) pause(false); else if (st.phase !== "play") newGame(); }
+const K = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r" };
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (K[e.key]) { e.preventDefault(); keys[K[e.key]] = true; return; }
+  if (e.key === "p" || e.key === "P" || e.key === "Escape") { e.preventDefault(); if (st.phase === "play") pause(!paused); return; }
+  if (e.key === " " || e.key === "j" || e.key === "J" || e.key === "Enter") {
+    e.preventDefault(); if (e.repeat) return;
+    if (!ov.hidden) start(); else respond();
+  }
+});
+addEventListener("keyup", e => { if (K[e.key]) keys[K[e.key]] = false; });
+// pointer: drag steers (relative), a short still tap catches, a second finger also catches
+const ptrs = new Map();
+cv.addEventListener("pointerdown", e => {
+  e.preventDefault(); cv.setPointerCapture(e.pointerId);
+  if (ptrs.size >= 1) respond();
+  ptrs.set(e.pointerId, { x: e.clientX, t0: performance.now(), moved: 0 });
+});
+cv.addEventListener("pointermove", e => {
+  const q = ptrs.get(e.pointerId); if (!q || st.phase !== "play" || paused) return;
+  const dx = (e.clientX - q.x) / scale; q.x = e.clientX; q.moved += Math.abs(dx);
+  if (ptrs.size === 1 || q === ptrs.values().next().value) st.px = Math.max(6, Math.min(W - 6, st.px + dx * 1.15));
+});
+function up(e) {
+  const q = ptrs.get(e.pointerId); if (!q) return; ptrs.delete(e.pointerId);
+  if (ptrs.size === 0 && q.moved < 6 && performance.now() - q.t0 < 250) respond();
+}
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", e => ptrs.delete(e.pointerId));
+ov.addEventListener("click", start);
+addEventListener("blur", () => pause(true));
+document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true); });
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { colors(); draw(); });
+addEventListener("resize", resize);
+
+colors(); resize(); hud(); requestAnimationFrame(loop);
+window.__drift = { get st() { return st; }, set manual(v) { manual = v; }, set paused(v) { paused = v; }, get paused() { return paused; },
+  tick, newGame, respond, params, centre, level, playerWorld, keys, over };
+})();
+</script>
+</body>
+</html>
