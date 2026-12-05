@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hangman — 0c0 arcade</title>
+<meta name="description" content="Hangman in the browser: type your own 3 to 8 letter word for someone else to guess, or draw a random one. Keyboard or on-screen letters, six misses allowed.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/hangman/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/hangman/">
+<meta property="og:title" content="hangman — 0c0 arcade">
+<meta property="og:description" content="Hangman in the browser: type your own 3 to 8 letter word for someone else to guess, or draw a random one. Keyboard or on-screen letters, six misses allowed.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+  .hm { display:grid; grid-template-columns: minmax(0, 34rem) 13rem; gap: 1.5rem; align-items:start; }
+  .play { display:flex; flex-direction:column; gap:1rem; }
+  .setup { display:grid; gap:1rem; }
+  .row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+  .chips button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .setup input { font: inherit; font-size:1.1rem; letter-spacing:.2em; text-transform:lowercase; color: var(--fg); background: var(--panel);
+                 border:1px solid var(--line); border-radius:3px; padding:.35rem .6rem; width: 12ch; }
+  .setup input:focus { outline: none; border-color: var(--accent); }
+  .msg { color: var(--warn); min-height: 1.5em; font-size:.85rem; }
+  .hint { color: var(--dim); font-size:.85rem; }
+  .stage { display:flex; flex-direction:column; gap:1rem; align-items:flex-start; }
+  svg.gal { width: 11rem; height: auto; flex: none; }
+  svg.gal line, svg.gal circle { stroke-linecap: round; fill: none; }
+  svg.gal .frame { stroke: var(--dim); stroke-width: 3; }
+  svg.gal .part { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 200; stroke-dashoffset: 200; transition: stroke-dashoffset .35s ease, stroke .2s; }
+  svg.gal .part.on { stroke-dashoffset: 0; }
+  svg.gal.lost .part { stroke: var(--warn); }
+  @media (prefers-reduced-motion: reduce) { svg.gal .part { transition: none; } }
+  .word { display:flex; gap:.45rem; font-size: clamp(1.4rem, 6vw, 2.2rem); font-weight:600; }
+  .word span { width: 1.15em; text-align:center; border-bottom: 2px solid var(--line); line-height:1.4; text-transform:uppercase; }
+  .word span.hit { color: var(--fg); border-bottom-color: var(--accent); }
+  .word span.missed { color: var(--warn); border-bottom-color: var(--warn); }
+  .status { color: var(--dim); min-height: 1.5em; }
+  .status b { color: var(--accent); font-weight:600; }
+  .status.lost b { color: var(--warn); }
+  .kb { display:grid; gap:.35rem; }
+  .kb div { display:flex; gap:.35rem; }
+  .kb div:nth-child(2) { padding-left: 1.3rem; } .kb div:nth-child(3) { padding-left: 2.6rem; }
+  .kb button { width: 2.4rem; height: 2.6rem; padding:0; text-transform:uppercase; font-weight:600; }
+  .kb button.hit { border-color: var(--accent); color: var(--accent); }
+  .kb button.miss { color: var(--dim); text-decoration: line-through; opacity:.55; }
+  .kb button:disabled { cursor: default; }
+  .kb button:disabled:hover { border-color: var(--line); }
+  .kb button.hit:disabled:hover { border-color: var(--accent); }
+  .wrong { color: var(--dim); font-size:.85rem; min-height:1.3em; letter-spacing:.15em; text-transform:uppercase; }
+  [hidden] { display:none !important; }
+  @media (max-width: 44rem) {
+    .hm { grid-template-columns: 1fr; gap: 1rem; }
+    .hm aside { order:-1; display:flex; gap:.5rem; } .hm aside > * { flex:1 1 0; }
+    .keys { display:none; }
+    nav.site { margin-bottom: 1rem; }
+    h1 { font-size: 1.5rem; } .tag { font-size:.85rem; margin-bottom:.8rem; }
+    svg.gal { width: 7.5rem; }
+    .kb button { width: calc((100vw - 1.5rem - 9 * .3rem) / 10); height: 2.9rem; }
+    .kb, .kb div { gap:.3rem; }
+    .kb div { justify-content:center; padding-left:0 !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/" aria-current="page">hangman</a></nav>
+  <h1>hangm<span>a</span>n</h1>
+  <p class="tag">// guess the word one letter at a time. six misses and it's over.</p>
+
+  <div class="hm">
+    <section>
+      <div class="setup" id="setup">
+        <div>
+          <div class="hint">word list</div>
+          <div class="row chips" id="tiers" role="group" aria-label="word list">
+            <button data-tier="kids" aria-pressed="true">kids</button>
+            <button data-tier="adult" aria-pressed="false">adult</button>
+            <span class="hint" id="tierNote"></span>
+          </div>
+        </div>
+        <div>
+          <div class="hint">draw a random word</div>
+          <div class="row chips" id="lens" role="group" aria-label="word length">
+            <button data-len="0" aria-pressed="true">any</button>
+            <button data-len="3">3</button><button data-len="4">4</button><button data-len="5">5</button>
+            <button data-len="6">6</button><button data-len="7">7</button><button data-len="8">8</button>
+            <button id="rand" class="go">random word →</button>
+          </div>
+        </div>
+        <form id="own" autocomplete="off">
+          <div class="hint">or type a word for someone else to guess (3–8 letters)</div>
+          <div class="row">
+            <input id="secret" type="password" maxlength="8" spellcheck="false" autocapitalize="off" aria-label="your word">
+            <button type="button" id="peek" aria-pressed="false" title="show or hide what you typed">show</button>
+            <button type="submit">use it →</button>
+          </div>
+          <div class="msg" id="msg"></div>
+        </form>
+      </div>
+
+      <div class="play" id="play" hidden>
+        <div class="stage">
+          <svg class="gal" id="gal" viewBox="0 0 200 220" aria-hidden="true">
+            <line class="frame" x1="20" y1="210" x2="120" y2="210"/>
+            <line class="frame" x1="50" y1="210" x2="50" y2="20"/>
+            <line class="frame" x1="50" y1="20" x2="140" y2="20"/>
+            <line class="frame" x1="50" y1="52" x2="82" y2="20"/>
+            <line class="frame" x1="140" y1="20" x2="140" y2="44"/>
+            <circle class="part" cx="140" cy="62" r="18"/>
+            <line class="part" x1="140" y1="80" x2="140" y2="140"/>
+            <line class="part" x1="140" y1="96" x2="114" y2="122"/>
+            <line class="part" x1="140" y1="96" x2="166" y2="122"/>
+            <line class="part" x1="140" y1="140" x2="120" y2="182"/>
+            <line class="part" x1="140" y1="140" x2="160" y2="182"/>
+          </svg>
+          <div>
+            <div class="word" id="word" aria-live="polite"></div>
+            <div class="wrong" id="wrong"></div>
+          </div>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="kb" id="kb"></div>
+        <div class="row"><button id="again">new word</button> <span class="hint" id="by"></span></div>
+      </div>
+    </section>
+
+    <aside>
+      <dl class="stat box">
+        <dt>won</dt><dd id="won">0</dd>
+        <dt>lost</dt><dd id="lost">0</dd>
+        <dt>streak</dt><dd id="streak">0</dd>
+      </dl>
+      <div class="keys" style="margin-top:1rem">
+        type letters to guess<br>
+        <kbd>enter</kbd> new word when done<br>
+        <kbd>esc</kbd> back to word choice<br>
+        your own word is never saved
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const ADULT = "auk awl bog fez gnu hex ilk irk jab jib keg lux lye nix ply pyx rye sax sly spy vex vow wok wry yew zag zap buzz cozy cyst faux fizz fuzz gawk gnat gnaw gyro hazy hymn jamb jazz jinx jive jolt jowl kerf kiln lynx myth onyx oryx pixy quay quip quiz whiz wisp wyrm yolk yowl zany zest zinc abyss affix askew azure banjo bayou blitz boxer crypt dwarf ennui epoxy fjord fuzzy gizmo glyph haiku ivory jazzy joust jumbo jumpy kayak kazoo khaki kiosk knave lymph nymph pixie proxy quell sylph thumb topaz tryst unzip vixen vouch waltz whisk xenon yacht boxcar cobweb duplex exodus galaxy gazebo hyphen icebox injury jackal jigsaw jockey jovial kitsch larynx luxury matrix oxygen pajama phlegm psyche quartz quorum rhythm scythe snazzy sphere sphinx spritz squawk subway swivel uptown vortex wraith wyvern zenith zephyr zigzag zodiac zombie awkward bagpipe bramble buffoon croquet cryptic dwarves equinox gazette gymnast haywire jackpot jigsaws jukebox keyhole lockjaw mystify oxidize paradox pharaoh quizzes rhubarb scratch sixfold skyjack squeeze stymied twelfth unknown walkway whippet zealous buzzword embezzle espresso fishhook flapjack foxglove frazzled glowworm jaundice jawbreak jiujitsu kilobyte knapsack mnemonic mystique nowadays peekaboo quagmire quixotic rhapsody rickshaw sapphire strength subpoena syllable symphony syndrome unworthy vaporize whizzing zeppelin zirconia".split(" ");
+  const WORDS = "ant axe bag bat bed bee bow box bus cab car cat cod cow cub cup den dog dot egg elf elk fan fig fin fog fox gem gum hat hen hip hut ice ink jam jar jet jog key kid kit lab lid lip log map mat mix mop mug nap net nut oak oar ore owl pad paw pea pen pie pig pod pot ram rat red rib rod rug saw sea sip sky sub sun tab tag tap tea tin toy tub van vet wax web wig yak yam zip zoo atom beam bird boat bolt book byte cake chip code coin cord corn crab deer desk disk door drum duck fish flag frog fuse gear gift goat gold grid harp hawk hill hook horn iron kite knob lake lamp leaf lens link lion loop mask mesh milk moon nail nest node note oven park pear pine pond port pump rain ring road rock rope rose rust sail salt sand seed ship shoe sign snow sock star tank tent tile tree tuna vase volt wave wind wire wolf yarn yoke zero apple beach bread brick cabin cable candy chair chalk clock cloud comet coral crane dance eagle fence flame ghost globe grape heart honey horse house jelly juice laser lemon light maple melon modem money mouse music ocean otter paint panda paper piano pilot pixel pizza plant queen radio raven relay river robot route salad scarf shark sheep shell skate snake solar space spark spoon stack storm sugar table tiger toast token tower train trunk valve whale wheat zebra anchor badger banana basket beetle binary bottle bridge bucket buffer butter button cactus camera candle canyon carpet castle cheese cherry circle cobalt cookie copper cotton cursor dragon falcon forest garden ginger guitar hammer helmet island jacket jungle kernel kettle ladder lizard magnet marble meteor mirror monkey muffin needle orange oyster parrot pencil pepper pickle planet pocket puzzle rabbit rocket router saddle sensor silver socket spider spring squash stream sunset switch thread ticket tomato turtle valley violin walnut walrus widget window winter wizard yogurt android antenna balloon battery bicycle blanket brownie buffalo cabbage capsule caramel cartoon chicken circuit compass compile console cupcake diamond dolphin eclipse feather giraffe glacier gondola harvest lantern library lobster mammoth monitor mustard network octopus orchard panther parsnip peacock pelican penguin pointer printer pumpkin pyramid rainbow sandbox seagull sparrow spinach station storage sunrise sweater thunder tornado trumpet unicorn volcano voltage weather whistle aardvark airplane asteroid backpack baseball blizzard calendar campfire cardinal compiler cucumber database debugger dinosaur dumpling elephant envelope firework firmware flamingo football function gemstone goldfish hardware hedgehog hospital iterator kangaroo keyboard lemonade magnolia marathon meatball midnight mosquito mushroom necklace notebook ornament pancakes password platypus protocol question raincoat register reindeer sandwich scorpion seashell shamrock skeleton snowball software squirrel starfish sunlight terminal tortoise treasure umbrella vacation variable zucchini".split(" ");
+  const MAX_MISSES = 6;
+  const $ = id => document.getElementById(id);
+  const store = { get(k) { try { return +localStorage.getItem(k) || 0; } catch { return 0; } },
+                  set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  const S = { won: store.get("arcade.hangman.won"), lost: store.get("arcade.hangman.lost"), streak: store.get("arcade.hangman.streak") };
+  const LISTS = { kids: WORDS, adult: ADULT };
+  const NOTES = { kids: "everyday words", adult: "rare letters, few vowels: rhythm, sphinx, jazz" };
+  let tier = "kids"; try { if (localStorage.getItem("arcade.hangman.tier") === "adult") tier = "adult"; } catch {}
+  let len = 0, word = "", guessed = new Set(), misses = 0, state = "setup", source = "", recent = [];
+
+  // ---- keyboard ----
+  const kb = $("kb"), keys = {};
+  for (const row of ["qwertyuiop", "asdfghjkl", "zxcvbnm"]) {
+    const d = document.createElement("div");
+    for (const ch of row) {
+      const b = document.createElement("button"); b.textContent = ch; b.dataset.k = ch; b.setAttribute("aria-label", ch);
+      b.addEventListener("click", () => guess(ch)); keys[ch] = b; d.append(b);
+    }
+    kb.append(d);
+  }
+
+  // ---- setup ----
+  for (const b of document.querySelectorAll("#lens [data-len]")) b.addEventListener("click", () => {
+    len = +b.dataset.len;
+    for (const o of document.querySelectorAll("#lens [data-len]")) o.setAttribute("aria-pressed", o === b);
+  });
+  function setTier(t) {
+    tier = t; try { localStorage.setItem("arcade.hangman.tier", t); } catch {}
+    for (const o of document.querySelectorAll("#tiers [data-tier]")) o.setAttribute("aria-pressed", o.dataset.tier === t);
+    $("tierNote").textContent = NOTES[t];
+  }
+  for (const b of document.querySelectorAll("#tiers [data-tier]")) b.addEventListener("click", () => setTier(b.dataset.tier));
+  setTier(tier);
+  $("rand").addEventListener("click", () => {
+    const pool = LISTS[tier].filter(w => (!len || w.length === len) && !recent.includes(w));
+    const w = pool[Math.floor(Math.random() * pool.length)];
+    recent = [w, ...recent].slice(0, 40);
+    start(w, tier + " list, random" + (len ? ", " + len + " letters" : ""));
+  });
+  const secret = $("secret"), msg = $("msg");
+  secret.addEventListener("input", () => { secret.value = secret.value.toLowerCase().replace(/[^a-z]/g, ""); msg.textContent = ""; });
+  $("peek").addEventListener("click", e => {
+    const show = secret.type === "password"; secret.type = show ? "text" : "password";
+    e.currentTarget.textContent = show ? "hide" : "show"; e.currentTarget.setAttribute("aria-pressed", show); secret.focus();
+  });
+  $("own").addEventListener("submit", e => {
+    e.preventDefault();
+    const w = secret.value.toLowerCase();
+    if (!/^[a-z]{3,8}$/.test(w)) { msg.textContent = "use 3 to 8 letters, a–z only"; secret.focus(); return; }
+    secret.value = ""; secret.type = "password"; $("peek").textContent = "show"; $("peek").setAttribute("aria-pressed", "false");
+    start(w, "word typed in by a player");
+  });
+
+  // ---- game ----
+  function start(w, by) {
+    word = w; source = by; guessed = new Set(); misses = 0; state = "play";
+    $("setup").hidden = true; $("play").hidden = false; $("by").textContent = by;
+    $("gal").classList.remove("lost");
+    for (const b of Object.values(keys)) { b.disabled = false; b.className = ""; }
+    render();
+    document.activeElement && document.activeElement.blur();
+  }
+  function guess(ch) {
+    if (state !== "play" || guessed.has(ch)) return;
+    guessed.add(ch);
+    const hit = word.includes(ch);
+    keys[ch].disabled = true; keys[ch].className = hit ? "hit" : "miss";
+    if (!hit) misses++;
+    if ([...word].every(c => guessed.has(c))) finish(true);
+    else if (misses >= MAX_MISSES) finish(false);
+    render();
+  }
+  function finish(won) {
+    state = won ? "won" : "lost";
+    if (won) { S.won++; S.streak++; } else { S.lost++; S.streak = 0; }
+    store.set("arcade.hangman.won", S.won); store.set("arcade.hangman.lost", S.lost); store.set("arcade.hangman.streak", S.streak);
+    for (const b of Object.values(keys)) b.disabled = true;
+    if (!won) $("gal").classList.add("lost");
+  }
+  function render() {
+    $("word").replaceChildren(...[...word].map(c => {
+      const s = document.createElement("span");
+      if (guessed.has(c)) { s.textContent = c; s.className = "hit"; }
+      else if (state === "lost") { s.textContent = c; s.className = "missed"; }
+      else s.textContent = "\u00a0";
+      return s;
+    }));
+    $("word").setAttribute("aria-label", [...word].map(c => guessed.has(c) || state === "lost" ? c : "blank").join(" "));
+    const wrong = [...guessed].filter(c => !word.includes(c));
+    $("wrong").textContent = wrong.length ? "missed: " + wrong.join(" ") : "";
+    document.querySelectorAll("#gal .part").forEach((p, i) => p.classList.toggle("on", i < misses));
+    const st = $("status"); st.className = "status" + (state === "lost" ? " lost" : "");
+    st.innerHTML = state === "won" ? `<b>solved</b> with ${MAX_MISSES - misses} miss${MAX_MISSES - misses === 1 ? "" : "es"} to spare · enter for a new word`
+                 : state === "lost" ? `<b>out of guesses</b> · the word was ${word.toUpperCase()} · enter for a new word`
+                 : `${word.length} letters · ${MAX_MISSES - misses} miss${MAX_MISSES - misses === 1 ? "" : "es"} left`;
+    $("won").textContent = S.won; $("lost").textContent = S.lost; $("streak").textContent = S.streak;
+  }
+  function toSetup() { state = "setup"; word = ""; $("play").hidden = true; $("setup").hidden = false; }
+  $("again").addEventListener("click", toSetup);
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target === secret) return;
+    if (state === "play" && /^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); guess(e.key.toLowerCase()); return; }
+    if ((state === "won" || state === "lost") && e.key === "Enter") { e.preventDefault(); toSetup(); return; }
+    if (state !== "setup" && e.key === "Escape") { toSetup(); }
+  });
+  render();
+  window.__hangman = { get state() { return state; }, get word() { return word; }, guess, start, WORDS, ADULT, get tier() { return tier; } };
+})();
+</script>
+</body>
+</html>
