@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>glance — 0c0 arcade</title>
+<meta name="description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. The flash gets shorter as you improve. Modeled on the Useful Field of View training from the ACTIVE trial.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/glance/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/glance/">
+<meta property="og:title" content="glance — 0c0 arcade">
+<meta property="og:description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. The flash gets shorter as you improve. Modeled on the Useful Field of View training from the ACTIVE trial.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<script src="/face.js" defer></script>
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+  .board canvas { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  #spark { display:block; width:100%; height:48px; }
+  .cite { color: var(--dim); font-size: .8rem; margin-top: 1.5rem; max-width: 44rem; }
+  .cite a { color: var(--dim); border-bottom: 1px solid var(--line); }
+  .cite a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  @media (max-width: 40rem) {
+    nav.site { margin-bottom: 1rem; }
+    h1 { font-size: 1.5rem; } .tag { display:none; }
+    .game { flex-direction:column; align-items:center; }
+    .side { order:-1; flex-wrap:nowrap; gap:.5rem; }
+    .side > * { flex: 1 1 0; min-width:0; }
+    .side .sparkBox, .side .keys { display:none; }
+    .stat { font-size:.85rem; grid-template-columns: auto 1fr auto 1fr; gap:.1rem 1.5ch; }
+    .box { padding:.35rem .45rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a> <a href="/arcade/2048/">2048</a> <a href="/arcade/minesweeper/">minesweeper</a> <a href="/arcade/solitaire/">solitaire</a> <a href="/arcade/flap/">flap</a> <a href="/arcade/glance/" aria-current="page">glance</a></nav>
+  <h1>gl<span>a</span>nce</h1>
+  <p class="tag">// one flash. what was in the middle, and where was the dot?</p>
+
+  <div class="game">
+    <div class="board" id="board">
+      <canvas id="cv" aria-label="game board"></canvas>
+      <div class="overlay" id="ov">
+        <div class="big" id="ovT">glance</div>
+        <div id="ovM">a shape flashes in the center while a dot flashes on the ring.<br>name the shape, then tap where the dot was.</div>
+        <div class="small" id="ovS">click, tap or press space to start · 40 flashes · about 4 min</div>
+      </div>
+    </div>
+    <aside class="side">
+      <dl class="stat box">
+        <dt>flash</dt><dd id="sMs">—</dd>
+        <dt>trial</dt><dd id="sN">0/40</dd>
+        <dt>stage</dt><dd id="sStage">1</dd>
+        <dt>best</dt><dd id="sBest">—</dd>
+      </dl>
+      <div class="box sparkBox"><h2>flash length</h2><canvas id="spark"></canvas></div>
+      <div class="keys">
+        <kbd>1</kbd> / <kbd>2</kbd> or click: shape<br>
+        click the ring: where the dot was<br>
+        <kbd>space</kbd> start · shorter flash = better
+      </div>
+    </aside>
+  </div>
+  <p class="cite">based on the speed-of-processing training in the ACTIVE trial: in 2,802 older adults it was the only one of three trainings linked to lower dementia risk over 10 years (<a href="https://pubmed.ncbi.nlm.nih.gov/29201994/" rel="noopener noreferrer" target="_blank">Edwards et al. 2017</a>). the trial used about 10 sessions over 6 weeks. this is a game, not a medical treatment.</p>
+</main>
+
+<script>
+(() => {
+"use strict";
+// Speed-of-processing task modeled on the Useful Field of View (UFOV) training used in ACTIVE:
+// central identification + peripheral localization, later with distractors, then a backward mask.
+// Flash length follows a 2-down/1-up staircase (converges near 71% correct); the score is the mean
+// of the last 6 reversals. Flash length is counted in display frames, using the measured refresh
+// interval, so 60 Hz and 120 Hz screens show the same duration.
+const S = 420, TRIALS = 40, R = 150, MIN_MS = 17, MAX_MS = 500, START_MS = 300, KEY = "arcade.glance.best";
+const $ = id => document.getElementById(id), ov = $("ov"), cv = $("cv"), x = cv.getContext("2d"), board = $("board");
+let C = {}, dpr = 1, frameMs = 1000 / 60, raf = 0, timer = 0;
+let st = { ms: START_MS, trial: 0, streak: 0, hist: [], reversals: [], lastDir: 0, phase: "idle", cur: null, ok: false };
+
+function colors() { const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  C = { bg: v("--bg"), panel: v("--panel"), line: v("--line"), fg: v("--fg"), dim: v("--dim"), acc: v("--accent"), warn: v("--warn") }; }
+
+// measure the display refresh interval (median of 20 rAF deltas)
+(function measure() { const t = []; let last = 0;
+  requestAnimationFrame(function f(now) { if (last) t.push(now - last); last = now;
+    if (t.length < 20) requestAnimationFrame(f); else { t.sort((a, b) => a - b); const m = t[10]; if (m > 4 && m < 40) frameMs = m; } });
+})();
+
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  const narrow = matchMedia("(max-width: 40rem)").matches;
+  const top = board.getBoundingClientRect().top + scrollY;
+  const availW = narrow ? document.documentElement.clientWidth - 26 : Math.min(document.documentElement.clientWidth - 280, 560);
+  const availH = innerHeight - top - 18;
+  const px = Math.round(Math.max(260, Math.min(availW, availH, 560)));
+  cv.style.width = cv.style.height = px + "px";
+  cv.width = cv.height = Math.round(px * dpr);
+  x.setTransform(cv.width / S, 0, 0, cv.height / S, 0, 0);
+  draw(); hud();
+}
+
+const best = () => +localStorage.getItem(KEY) || 0;
+const stage = ms => ms > 160 ? 1 : ms > 80 ? 2 : 3;   // 1: target only, 2: + 7 decoy rings, 3: + 32 decoys on two more rings
+
+function newGame() {
+  clearTimeout(timer); cancelAnimationFrame(raf);
+  st = { ms: START_MS, trial: 0, streak: 0, hist: [], reversals: [], lastDir: 0, phase: "idle", cur: null, ok: false };
+  ov.hidden = true; hud(); next();
+}
+function next() {
+  if (st.trial >= TRIALS) return finish();
+  st.cur = { shape: Math.random() * 2 | 0, spoke: Math.random() * 8 | 0, stage: stage(st.ms), pick: null };
+  st.flashFrames = Math.max(1, Math.round(st.ms / frameMs)); st.frames = 0;
+  st.phase = "fix"; draw();
+  timer = setTimeout(() => { st.phase = "flash"; run(); }, 600);
+}
+function run() {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(function f(now) {
+    if (st.phase === "flash" && ++st.frames > st.flashFrames) { st.phase = "mask"; st.maskUntil = now + 350; }
+    if (st.phase === "mask" && now >= st.maskUntil) { st.phase = "shape"; draw(); return; }
+    if (st.phase !== "flash" && st.phase !== "mask") return;
+    draw(); raf = requestAnimationFrame(f);
+  });
+}
+function answer(ok) {
+  st.trial++; st.hist.push({ ms: st.ms, ok });
+  let dir = 0;
+  if (ok) { if (++st.streak >= 2) { st.streak = 0; dir = -1; } } else { st.streak = 0; dir = 1; }
+  if (dir) {
+    if (st.lastDir && dir !== st.lastDir) st.reversals.push(st.ms);
+    st.lastDir = dir;
+    st.ms = Math.round(Math.min(MAX_MS, Math.max(MIN_MS, dir < 0 ? st.ms * 0.85 : st.ms / 0.85)));
+  }
+  st.phase = "feedback"; st.ok = ok; draw(); hud();
+  timer = setTimeout(next, ok ? 450 : 900);
+}
+function threshold() {
+  const r = st.reversals.slice(-6);
+  return Math.round(r.length >= 2 ? r.reduce((a, b) => a + b, 0) / r.length : st.ms);
+}
+function finish() {
+  st.phase = "done";
+  const t = threshold(), b = best(), nb = !b || t < b;
+  if (nb) localStorage.setItem(KEY, t);
+  $("ovT").textContent = t + " ms";
+  $("ovM").innerHTML = "your threshold: the flash length where you get about 70% right." + (nb ? "<br>new best" : "<br>best " + b + " ms");
+  $("ovS").textContent = "click or press space to go again";
+  ov.hidden = false; hud(); draw();
+}
+// leaving the tab mid-trial voids that trial and restarts it, so a hidden flash never counts
+function interrupt() {
+  if (["fix", "flash", "mask"].includes(st.phase)) { clearTimeout(timer); cancelAnimationFrame(raf); st.phase = "paused";
+    $("ovT").textContent = "paused"; $("ovM").textContent = "that flash didn't count"; $("ovS").textContent = "click or press space to resume";
+    ov.hidden = false; draw(); }
+}
+function resume() { ov.hidden = true; next(); }
+addEventListener("blur", interrupt);
+document.addEventListener("visibilitychange", () => { if (document.hidden) interrupt(); });
+
+function hud() {
+  $("sMs").textContent = st.phase === "idle" && !st.trial ? "—" : st.ms + " ms";
+  $("sN").textContent = st.trial + "/" + TRIALS; $("sStage").textContent = stage(st.ms);
+  const b = best(); $("sBest").textContent = b ? b + " ms" : "—";
+  const sp = $("spark"), w = sp.clientWidth, h = 48; if (!w) return;
+  const c = sp.getContext("2d"); sp.width = w * dpr; sp.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const X = i => 2 + i / TRIALS * (w - 4), Y = v => 4 + (1 - Math.log(v / MIN_MS) / Math.log(MAX_MS / MIN_MS)) * (h - 8);
+  const pts = st.hist.map(p => p.ms).concat(st.ms);
+  c.strokeStyle = C.line; c.beginPath(); c.moveTo(0, h - .5); c.lineTo(w, h - .5); c.stroke();
+  c.strokeStyle = C.acc; c.lineWidth = 1.5; c.beginPath(); pts.forEach((v, i) => i ? c.lineTo(X(i), Y(v)) : c.moveTo(X(i), Y(v))); c.stroke();
+  c.fillStyle = C.warn; st.hist.forEach((p, i) => { if (!p.ok) c.fillRect(X(i) - 1.5, Y(p.ms) - 1.5, 3, 3); });
+}
+
+// ---- drawing (logical 420×420)
+const spokeXY = (i, r = R) => { const a = i * Math.PI / 4 - Math.PI / 2; return [S / 2 + Math.cos(a) * r, S / 2 + Math.sin(a) * r]; };
+function shape(k, cx, cy, s, fill) {
+  x.beginPath(); if (k === 0) x.arc(cx, cy, s, 0, Math.PI * 2); else x.rect(cx - s * .88, cy - s * .88, s * 1.76, s * 1.76);
+  fill ? x.fill() : x.stroke();
+}
+function ring(cx, cy, r) { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke(); }
+function label(t, y) { x.fillStyle = C.dim; x.font = "13px ui-monospace,Consolas,monospace"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, S / 2, y); }
+function draw() {
+  x.fillStyle = C.panel; x.fillRect(0, 0, S, S);
+  x.strokeStyle = C.line; x.lineWidth = 1; ring(S / 2, S / 2, R);
+  const ph = st.phase, c = st.cur;
+  if (ph === "fix") { x.strokeStyle = C.dim; x.lineWidth = 1.5; x.beginPath(); x.moveTo(S/2-8, S/2); x.lineTo(S/2+8, S/2); x.moveTo(S/2, S/2-8); x.lineTo(S/2, S/2+8); x.stroke(); }
+  if (ph === "flash") {
+    x.fillStyle = C.fg; shape(c.shape, S / 2, S / 2, 18, true);
+    if (c.stage >= 2) {
+      x.strokeStyle = C.dim; x.lineWidth = 2;
+      for (let i = 0; i < 8; i++) if (i !== c.spoke) { const [a, b] = spokeXY(i); ring(a, b, 9); }
+      if (c.stage >= 3) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2;
+        ring(S/2 + Math.cos(a) * (R - 60), S/2 + Math.sin(a) * (R - 60), 7);
+        ring(S/2 + Math.cos(a + Math.PI/16) * (R + 42), S/2 + Math.sin(a + Math.PI/16) * (R + 42), 7); }
+    }
+    const [a, b] = spokeXY(c.spoke); x.fillStyle = C.acc; x.beginPath(); x.arc(a, b, 10, 0, Math.PI * 2); x.fill();
+  }
+  if (ph === "mask") {
+    x.strokeStyle = C.dim; x.lineWidth = 1.5; x.globalAlpha = .7;
+    for (let i = 0; i < 260; i++) { const px = Math.random() * S, py = Math.random() * S, a = Math.random() * 6.3;
+      x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * 14, py + Math.sin(a) * 14); x.stroke(); }
+    x.globalAlpha = 1;
+  }
+  if (ph === "shape") {
+    label("what was in the middle?", S / 2 - 52);
+    x.strokeStyle = C.fg; x.lineWidth = 2;
+    [0, 1].forEach(k => shape(k, S / 2 + (k ? 40 : -40), S / 2, 18, false));
+    x.fillStyle = C.dim; x.fillText("1", S / 2 - 40, S / 2 + 42); x.fillText("2", S / 2 + 40, S / 2 + 42);
+  }
+  if (ph === "where") {
+    label("where was the dot?", S / 2);
+    x.strokeStyle = C.fg; x.lineWidth = 1.5; for (let i = 0; i < 8; i++) { const [a, b] = spokeXY(i); ring(a, b, 13); }
+  }
+  if (ph === "feedback") {
+    const [a, b] = spokeXY(c.spoke); x.fillStyle = C.acc; x.beginPath(); x.arc(a, b, 10, 0, Math.PI * 2); x.fill();
+    x.fillStyle = C.fg; shape(c.shape, S / 2, S / 2, 18, true);
+    x.fillStyle = st.ok ? C.acc : C.warn; x.font = "600 16px ui-monospace,Consolas,monospace"; x.textAlign = "center"; x.fillText(st.ok ? "✓" : "✗", S / 2, S / 2 + 48);
+  }
+}
+
+// ---- input
+function pickShape(k) { if (st.phase === "shape") { st.cur.pick = k; st.phase = "where"; draw(); } }
+function pickSpoke(i) { if (st.phase === "where") answer(st.cur.pick === st.cur.shape && i === st.cur.spoke); }
+cv.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) * S / r.width, py = (e.clientY - r.top) * S / r.height;
+  if (st.phase === "shape") { if (Math.abs(py - S / 2) < 44 && Math.abs(Math.abs(px - S / 2) - 40) < 36) pickShape(px > S / 2 ? 1 : 0); }
+  else if (st.phase === "where") {
+    if (Math.hypot(px - S / 2, py - S / 2) < R - 55) return;
+    const a = Math.atan2(py - S / 2, px - S / 2) + Math.PI / 2;
+    pickSpoke(((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8);
+  }
+});
+function start() { st.phase === "paused" ? resume() : newGame(); }
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "1" || e.key === "2") { e.preventDefault(); pickShape(+e.key - 1); }
+  if ((e.key === " " || e.key === "Enter") && !ov.hidden) { e.preventDefault(); start(); }
+});
+ov.addEventListener("click", start);
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { colors(); draw(); hud(); });
+addEventListener("resize", resize);
+colors(); resize();
+window.__glance = { get st() { return st; }, get frameMs() { return frameMs; }, newGame, answer, pickShape, pickSpoke, threshold, draw };
+})();
+</script>
+</body>
+</html>
