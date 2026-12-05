@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>not found — 0c0</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.ico">
+<style>
+  :root { --bg:#0e1013; --fg:#d8dee4; --dim:#7d8590; --accent:#7fd1b9; --line:#22272e; --hover:#151a1f; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fafaf7; --fg:#1d2125; --dim:#626a73; --accent:#1f7a63; --line:#e3e3dc; --hover:#f0f0ea; } }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font: 16px/1.6 ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+         min-height:100vh; display:flex; align-items:center; padding:2rem; }
+  main { max-width: 38rem; }
+  h1 { font-size: 3rem; letter-spacing: .08em; margin: 0 0 .25rem; font-weight: 600; }
+  h1 span { color: var(--accent); }
+  .tag { color: var(--dim); margin: 0 0 2.5rem; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  footer { margin-top: 3rem; color: var(--dim); font-size: .85rem; }
+  /* page index: one full-width row per page, like a directory listing */
+  .pages { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid var(--line); }
+  .pages a { display: grid; grid-template-columns: 2ch 10ch 1fr 2ch; gap: 0 1.25ch; align-items: baseline;
+             padding: .7rem .5rem; color: var(--fg); border-bottom: 1px solid var(--line); }
+  .pages a:hover, .pages a:focus-visible { background: var(--hover); outline: none; border-bottom-color: var(--line); }
+  .pages .n { color: var(--dim); font-size: .8rem; }
+  .pages .name { color: var(--accent); }
+  .pages .d { color: var(--dim); }
+  .pages .go { color: var(--accent); opacity: 0; transition: opacity .12s, transform .12s; }
+  .pages a:hover .go, .pages a:focus-visible .go { opacity: 1; transform: translateX(.25ch); }
+  @media (max-width: 34rem) {
+    .pages a { grid-template-columns: 2ch 1fr 2ch; }
+    .pages .d { grid-column: 2; grid-row: 2; font-size: .85rem; }
+    .pages .go { grid-column: 3; grid-row: 1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>4<span>0</span>4</h1>
+  <p class="tag">// nothing here</p>
+  <p>That page doesn't exist. Maybe it moved, maybe it never was.</p>
+  <p><a href="/">← back to 0c0</a></p>
+</main>
+</body>
+</html>
