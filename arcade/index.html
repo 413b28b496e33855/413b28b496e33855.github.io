@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arcade — 0c0</title>
+<meta name="description" content="Small browser games in the 0c0 style: a falling-block puzzle and snake. Keyboard and touch controls, nothing to install, best scores stay on your device.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/">
+<meta property="og:title" content="arcade — 0c0">
+<meta property="og:description" content="Small browser games in the 0c0 style: a falling-block puzzle and snake. Keyboard and touch controls, nothing to install, best scores stay on your device.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<link rel="stylesheet" href="/arcade/arcade.css">
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/arcade/" aria-current="page">arcade</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
+  <h1>arc<span>a</span>de</h1>
+  <p class="tag">// small games. keyboard or touch. best scores stay in this browser.</p>
+
+  <nav aria-label="games">
+  <ul class="pages">
+    <li><a href="/arcade/blocks/"><span class="n">1</span><span class="name">blocks</span><span class="d">falling-block puzzle: clear lines, go faster</span><span class="best" data-k="arcade.blocks.best"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/snake/"><span class="n">2</span><span class="name">snake</span><span class="d">eat, grow, don't bite yourself</span><span class="best" data-k="arcade.snake.best.walls,arcade.snake.best.wrap"></span><span class="go">→</span></a></li>
+  </ul>
+  </nav>
+</main>
+<script>
+  for (const el of document.querySelectorAll(".best")) {
+    let b = 0;
+    try { for (const k of el.dataset.k.split(",")) b = Math.max(b, +localStorage.getItem(k) || 0); } catch {}
+    if (b) el.textContent = "best " + b.toLocaleString();
+  }
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const a = document.querySelectorAll(".pages a")[+e.key - 1];
+    if (a) location.href = a.href;
+  });
+</script>
+</body>
+</html>

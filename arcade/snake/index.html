@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>snake — 0c0 arcade</title>
+<meta name="description" content="Classic snake in the browser: eat, grow, don't bite yourself. Keyboard, swipe and d-pad controls, optional wrap-around edges and a local best score.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/snake/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/snake/">
+<meta property="og:title" content="snake — 0c0 arcade">
+<meta property="og:description" content="Classic snake in the browser: eat, grow, don&#x27;t bite yourself. Keyboard, swipe and d-pad controls, optional wrap-around edges and a local best score.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+  .col { display:flex; flex-direction:column; align-items:flex-start; }
+  .pad { display:none; grid-template-columns: repeat(3, 4rem); grid-template-rows: repeat(2, 3.4rem); gap:.4rem; justify-content:center; margin-top:.9rem; }
+  .pad button { width:100%; height:100%; }
+  @media (pointer: coarse) { .pad { display:grid; } }
+  .pad [data-k="up"] { grid-column:2; grid-row:1; }
+  .pad [data-k="left"] { grid-column:1; grid-row:2; }
+  .pad [data-k="down"] { grid-column:2; grid-row:2; }
+  .pad [data-k="right"] { grid-column:3; grid-row:2; }
+  .pad [data-k="pause"] { grid-column:3; grid-row:1; font-size:.9rem; }
+  .opt { display:flex; align-items:center; gap:.5ch; cursor:pointer; }
+  .opt input { accent-color: var(--accent); }
+  @media (max-width: 40rem) {
+    nav.site { margin-bottom: 1rem; }
+    h1 { font-size: 1.5rem; } .tag { font-size:.85rem; margin-bottom:.8rem; }
+    .game { flex-direction:column; align-items:stretch; }
+    .col { align-items:center; }
+    .side { order:-1; flex-wrap:nowrap; gap:.5rem; }
+    .side > * { flex: 1 1 0; min-width:0; }
+    .stat { font-size:.8rem; gap:0 1ch; }
+    .box { padding:.35rem .45rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/" aria-current="page">snake</a></nav>
+  <h1>sn<span>a</span>ke</h1>
+  <p class="tag">// eat, grow, don't bite yourself. it speeds up as you go.</p>
+
+  <div class="game">
+    <div class="col">
+      <div class="board" id="board">
+        <canvas id="cv" aria-label="game board"></canvas>
+        <div class="overlay" id="ov">
+          <div class="big" id="ovTitle">snake</div>
+          <div id="ovMsg">press <kbd>enter</kbd> or tap to start</div>
+          <div class="small" id="ovSub"></div>
+        </div>
+      </div>
+      <div class="pad" id="pad" aria-label="touch controls">
+        <button data-k="up" aria-label="up">↑</button>
+        <button data-k="left" aria-label="left">←</button>
+        <button data-k="down" aria-label="down">↓</button>
+        <button data-k="right" aria-label="right">→</button>
+        <button data-k="pause" aria-label="pause">❚❚</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <dl class="stat box">
+        <dt>score</dt><dd id="score">0</dd>
+        <dt>length</dt><dd id="len">3</dd>
+        <dt>best</dt><dd id="best">0</dd>
+      </dl>
+      <div class="box">
+        <label class="opt"><input type="checkbox" id="wrap"> wrap edges</label>
+        <div class="small" style="color:var(--dim);font-size:.8rem;margin-top:.2rem">best is kept per mode</div>
+      </div>
+      <div class="keys">
+        <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> or <kbd>wasd</kbd> steer<br>
+        <kbd>p</kbd> / <kbd>space</kbd> pause · <kbd>r</kbd> restart<br>
+        on a phone: swipe on the board
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const N = 20;
+  const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  const $ = id => document.getElementById(id);
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  const ov = $("ov"), ovTitle = $("ovTitle"), ovMsg = $("ovMsg"), ovSub = $("ovSub"), wrapBox = $("wrap");
+  const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+                  set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+  wrapBox.checked = store.get("arcade.snake.wrap") === "1";
+  const bestKey = () => "arcade.snake.best." + (wrapBox.checked ? "wrap" : "walls");
+  let best = +store.get(bestKey()) || 0;
+
+  let C = {};
+  const hex = s => { s = s.trim().replace("#", ""); if (s.length === 3) s = [...s].map(c => c + c).join("");
+                     return [0, 2, 4].map(i => parseInt(s.slice(i, i + 2), 16)); };
+  const mix = (a, b, k) => "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(",") + ")";
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+    C = { panel: v("--panel"), line: v("--line"), fg: v("--fg"), acc: v("--accent"), warn: v("--warn"), bg: v("--bg"),
+          accRGB: hex(v("--accent")), fgRGB: hex(v("--fg")), bgRGB: hex(v("--bg")) };
+  }
+  readColors();
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", readColors);
+
+  let snake, dir, queue, food, score, state = "idle", tickT = 0, deadAt = 0;
+  const speed = () => Math.max(58, 140 - score * 2.5);          // ms per step
+
+  function newGame() {
+    const m = N / 2 | 0;
+    snake = [[m, m], [m - 1, m], [m - 2, m]]; dir = "right"; queue = []; score = 0; tickT = 0;
+    placeFood(); state = "play"; ov.hidden = true; hud();
+  }
+  function placeFood() {
+    const taken = new Set(snake.map(([x, y]) => y * N + x)), free = [];
+    for (let i = 0; i < N * N; i++) if (!taken.has(i)) free.push(i);
+    if (!free.length) { food = null; return win(); }
+    const i = free[Math.random() * free.length | 0]; food = [i % N, i / N | 0];
+  }
+  function steer(d) {
+    if (state !== "play") return;
+    const lastDir = queue.length ? queue[queue.length - 1] : dir;
+    const [ax, ay] = DIRS[d], [bx, by] = DIRS[lastDir];
+    if (d === lastDir || (ax === -bx && ay === -by) || queue.length >= 3) return;
+    queue.push(d);
+  }
+  function step() {
+    if (queue.length) dir = queue.shift();
+    const [dx, dy] = DIRS[dir];
+    let x = snake[0][0] + dx, y = snake[0][1] + dy;
+    if (wrapBox.checked) { x = (x + N) % N; y = (y + N) % N; }
+    else if (x < 0 || y < 0 || x >= N || y >= N) return die();
+    const eat = food && x === food[0] && y === food[1];
+    const body = eat ? snake : snake.slice(0, -1);              // the tail moves out of the way unless we grow
+    if (body.some(([sx, sy]) => sx === x && sy === y)) return die();
+    snake.unshift([x, y]);
+    if (eat) { score++; placeFood(); } else snake.pop();
+    hud();
+  }
+  function die() {
+    state = "over"; deadAt = performance.now();
+    const nb = score > best; if (nb) { best = score; store.set(bestKey(), best); }
+    show("game over", "score " + score + (nb ? " · new best" : ""), "press enter or tap to play again");
+    hud();
+  }
+  function win() {
+    state = "over"; if (score > best) { best = score; store.set(bestKey(), best); }
+    show("board full", "score " + score + " · that's every square", "press enter or tap to play again"); hud();
+  }
+  function pause(on) {
+    if (on && state === "play") { state = "pause"; show("paused", "press p or tap to resume", ""); }
+    else if (!on && state === "pause") { state = "play"; ov.hidden = true; }
+  }
+  function show(t, m, s) { ovTitle.textContent = t; ovMsg.textContent = m; ovSub.textContent = s; ov.hidden = false; }
+  function hud() {
+    $("score").textContent = score || 0; $("len").textContent = snake ? snake.length : 3;
+    $("best").textContent = Math.max(best, score || 0);
+  }
+  wrapBox.addEventListener("change", () => {
+    store.set("arcade.snake.wrap", wrapBox.checked ? "1" : "0");
+    best = +store.get(bestKey()) || 0; wrapBox.blur();
+    if (state === "play" || state === "pause") newGame(); else hud();
+  });
+
+  // ---- input ----
+  const KEYMAP = { ArrowUp: "up", w: "up", W: "up", ArrowDown: "down", s: "down", S: "down",
+                   ArrowLeft: "left", a: "left", A: "left", ArrowRight: "right", d: "right", D: "right" };
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Enter" && (state === "idle" || state === "over")) { e.preventDefault(); return newGame(); }
+    if ((e.key === "r" || e.key === "R") && state !== "idle") { e.preventDefault(); return newGame(); }
+    if (e.key === "p" || e.key === "P" || e.key === " " || e.key === "Escape") {
+      e.preventDefault(); return state === "play" ? pause(true) : state === "pause" ? pause(false) : null;
+    }
+    const d = KEYMAP[e.key]; if (!d) return;
+    e.preventDefault();
+    if (state === "idle") newGame();
+    steer(d);
+  });
+  addEventListener("blur", () => pause(true));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true); });
+  ov.addEventListener("click", () => {
+    if (state === "pause") pause(false);
+    else if ((state === "idle" || state === "over") && performance.now() - deadAt > 350) newGame();
+  });
+  for (const b of document.querySelectorAll("#pad button")) {
+    b.addEventListener("pointerdown", e => {
+      e.preventDefault(); const k = b.dataset.k;
+      if (k === "pause") return state === "play" ? pause(true) : state === "pause" ? pause(false) : null;
+      if (state === "idle" || state === "over") newGame();
+      steer(k);
+    });
+    b.addEventListener("contextmenu", e => e.preventDefault());
+  }
+  // swipe: every ~22px of travel along the dominant axis turns once, so one drag can make an L-turn
+  let sw = null;
+  cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); sw = { x: e.clientX, y: e.clientY }; });
+  cv.addEventListener("pointermove", e => {
+    if (!sw) return;
+    const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+    steer(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
+    sw = { x: e.clientX, y: e.clientY };
+  });
+  for (const ev of ["pointerup", "pointercancel"]) cv.addEventListener(ev, () => { sw = null; });
+
+  // ---- sizing ----
+  let cell = 24, dpr = 1;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const narrow = matchMedia("(max-width: 40rem)").matches;
+    const vw = document.documentElement.clientWidth, vh = innerHeight;
+    const top = $("board").getBoundingClientRect().top + scrollY, pad = $("pad").offsetHeight;
+    const byW = Math.floor((narrow ? vw - 26 : Math.min(vw - 260, 560)) / N);
+    const byH = Math.floor((vh - top - (pad ? pad + 22 : 0) - 16) / N);
+    cell = Math.max(12, Math.min(30, byW, byH));
+    const s = cell * N;
+    cv.style.width = cv.style.height = s + "px";
+    cv.width = cv.height = Math.round(s * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  addEventListener("resize", resize);
+  resize();
+
+  // ---- drawing ----
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fill();
+  }
+  function draw(now) {
+    const S = cell * N, pad = Math.max(2, cell * .12);
+    ctx.fillStyle = C.panel; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = C.line;
+    for (let y = 1; y < N; y++) for (let x = 1; x < N; x++) ctx.fillRect(x * cell - 1, y * cell - 1, 2, 2);
+    if (!wrapBox.checked) { ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.strokeRect(1, 1, S - 2, S - 2); }
+
+    if (food) {
+      const pulse = 1 + Math.sin(now / 180) * .08, r = cell * .32 * pulse;
+      ctx.fillStyle = C.warn; ctx.beginPath(); ctx.arc(food[0] * cell + cell / 2, food[1] * cell + cell / 2, r, 0, 7); ctx.fill();
+    }
+    if (!snake) return;
+    const L = snake.length, dead = state === "over" && food !== null;
+    for (let i = L - 1; i >= 0; i--) {
+      const [x, y] = snake[i], k = L > 1 ? i / (L - 1) : 0;
+      ctx.fillStyle = i === 0 ? (dead ? C.warn : C.acc) : mix(C.accRGB, C.bgRGB, .28 + k * .45);
+      rr(x * cell + pad, y * cell + pad, cell - 2 * pad, cell - 2 * pad, cell * .28);
+      if (i > 0) {                                                 // bridge to the next segment (not across a wrap)
+        const [px, py] = snake[i - 1];
+        if (Math.abs(px - x) + Math.abs(py - y) === 1) {
+          const bx = Math.min(x, px) * cell + (px !== x ? cell / 2 : pad), by = Math.min(y, py) * cell + (py !== y ? cell / 2 : pad);
+          ctx.fillRect(bx, by, px !== x ? cell : cell - 2 * pad, py !== y ? cell : cell - 2 * pad);
+        }
+      }
+    }
+    // eyes
+    const [hx, hy] = snake[0], [dx, dy] = DIRS[queue && queue.length && state === "play" ? dir : dir];
+    const cx = hx * cell + cell / 2 + dx * cell * .14, cy = hy * cell + cell / 2 + dy * cell * .14, o = cell * .17;
+    ctx.fillStyle = C.bg;
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + dy * o * s, cy - dx * o * s, Math.max(1.5, cell * .07), 0, 7); ctx.fill(); }
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(100, now - last); last = now;
+    if (state === "play") { tickT += dt; while (tickT >= speed() && state === "play") { tickT -= speed(); step(); } }
+    draw(now);
+    requestAnimationFrame(frame);
+  }
+  hud();
+  ovSub.textContent = best ? "best " + best : "";
+  requestAnimationFrame(frame);
+  window.__snake = { get state() { return state; }, get score() { return score; }, get snake() { return snake; },
+                     get food() { return food; }, set food(f) { food = f; }, newGame, steer };
+})();
+</script>
+</body>
+</html>
