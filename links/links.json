@@ -89,6 +89,12 @@
      "url": "https://github.com/bmorcelli/Launcher",
      "note": "Firmware launcher for M5Stack, LilyGO, CYD, Marauder and other ESP32 boards: install and switch firmware from SD, a web UI or online repos over OTA, without a USB cable.",
      "added": "2026-12-04"
+    },
+    {
+     "title": "ESPectre",
+     "url": "https://espectre.dev/",
+     "note": "Firmware and C++ SDK that turns an ESP32 into a Wi-Fi motion sensor: it detects movement from changes in Wi-Fi signals, with no camera or microphone, processed on the device. Shows up as a Matter occupancy sensor and can feed lights, heating or alarm automations.",
+     "added": "2026-12-05"
     }
    ]
   },
