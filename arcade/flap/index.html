@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flap — 0c0 arcade</title>
+<meta name="description" content="A one-button bird game in the browser: tap, click or press space to flap through the gaps between pipes. Medals at 10, 20, 30 and 40, and a local best score.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/flap/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/flap/">
+<meta property="og:title" content="flap — 0c0 arcade">
+<meta property="og:description" content="A one-button bird game in the browser: tap, click or press space to flap through the gaps between pipes. Medals at 10, 20, 30 and 40, and a local best score.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+  .board { cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  .medals { display:grid; grid-template-columns: auto 1fr; gap:.1rem 1.5ch; font-size:.85rem; }
+  .medals dt { color: var(--dim); } .medals dd { margin:0; text-align:right; font-variant-numeric: tabular-nums; }
+  .overlay .medal { font-size: 1rem; letter-spacing:.06em; }
+  @media (max-width: 40rem) {
+    nav.site { margin-bottom: 1rem; }
+    h1 { font-size: 1.5rem; } .tag { display:none; }
+    .game { flex-direction:column; align-items:center; }
+    .side { order:-1; flex-wrap:nowrap; gap:.5rem; }
+    .side > * { flex: 1 1 0; min-width:0; }
+    .side .medalsBox { display:none; }
+    .stat { font-size:.85rem; }
+    .box { padding:.35rem .45rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a> <a href="/arcade/2048/">2048</a> <a href="/arcade/minesweeper/">minesweeper</a> <a href="/arcade/solitaire/">solitaire</a> <a href="/arcade/flap/" aria-current="page">flap</a></nav>
+  <h1>fl<span>a</span>p</h1>
+  <p class="tag">// one button. fly through the gaps. it never gets easier.</p>
+
+  <div class="game">
+    <div class="board" id="board">
+      <canvas id="cv" aria-label="game board"></canvas>
+      <div class="overlay" id="ov" hidden>
+        <div class="big" id="ovTitle"></div>
+        <div id="ovMsg"></div>
+        <div class="medal" id="ovMedal"></div>
+        <div class="small" id="ovSub"></div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <dl class="stat box">
+        <dt>score</dt><dd id="score">0</dd>
+        <dt>best</dt><dd id="best">0</dd>
+      </dl>
+      <div class="box medalsBox">
+        <h2>medals</h2>
+        <dl class="medals"><dt>bronze</dt><dd>10</dd><dt>silver</dt><dd>20</dd><dt>gold</dt><dd>30</dd><dt>platinum</dt><dd>40</dd></dl>
+      </div>
+      <div class="keys">
+        <kbd>space</kbd>, <kbd>↑</kbd> or click: flap<br>
+        <kbd>p</kbd> / <kbd>esc</kbd> pause<br>
+        on a phone: tap anywhere on the board
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  // Physics and layout follow nebez/floppybird (Apache-2.0), a widely used browser copy of the 2013 game,
+  // run on a fixed 60 Hz tick: gravity 0.25 px/frame², a flap sets velocity to -4.6, a 420 px fly area,
+  // 52 px pipes with a 90 px gap at least 80 px from the top and the ground, a new pipe every 1400 ms,
+  // pipes crossing 1000 px in 7.5 s, a 34×24 bird at x = 60 whose hitbox follows its tilt,
+  // the ceiling holds the bird at the top instead of killing it, medals at 10/20/30/40.
+  const W = 288, FLY = 420, H = 512, TICK = 1000 / 60;
+  const GRAVITY = 0.25, JUMP = -4.6, GAP = 90, PAD = 80, PIPE_W = 52;
+  const PIPE_SPEED = 1000 / (7.5 * 60), PIPE_EVERY = Math.round(1400 / TICK);
+  const BIRD_X = 60, BIRD_W = 34, BIRD_H = 24, START_Y = 180;
+  const MEDALS = [[40, "platinum"], [30, "gold"], [20, "silver"], [10, "bronze"]];
+  const BEST_KEY = "arcade.flap.best";
+  const $ = id => document.getElementById(id);
+  const store = { get(k) { try { return +localStorage.getItem(k) || 0; } catch { return 0; } },
+                  set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+  let state = "ready", paused = false, y, vel, rot, pipes, score, frame, sinceSpawn, ground, deadT, flashT, wingT;
+  let best = store.get(BEST_KEY);
+
+  function reset() {
+    state = "ready"; paused = false; y = START_Y; vel = 0; rot = 0; pipes = []; score = 0;
+    frame = 0; sinceSpawn = 0; deadT = 0; flashT = 0; wingT = 0;
+    ground = ground || 0; ov.hidden = true; hud();
+  }
+  function start() { state = "play"; sinceSpawn = 0; flap(); }
+  function flap() { if (state === "play") { vel = JUMP; wingT = 0; } }
+  function spawn() {
+    const room = FLY - GAP - PAD * 2;
+    const top = Math.floor(Math.random() * room + PAD);
+    pipes.push({ x: W, top, passed: false });
+  }
+  // the bird's hitbox, as floppybird computes it from the tilted sprite
+  function box() {
+    const r = Math.abs(rot) * Math.PI / 180, cx = BIRD_X + BIRD_W / 2, cy = y + BIRD_H / 2;
+    const aabbH = BIRD_W * Math.sin(r) + BIRD_H * Math.cos(r);
+    const bw = BIRD_W - Math.sin(Math.abs(rot) / 90) * 8, bh = (BIRD_H + aabbH) / 2;
+    return { left: cx - bw / 2, right: cx + bw / 2, top: cy - bh / 2, bottom: cy + bh / 2, aabbBottom: cy + aabbH / 2 };
+  }
+  function tick() {
+    frame++; wingT++;
+    if (flashT > 0) flashT--;
+    if (state === "ready") return;
+    if (state === "dying") {                       // fall to the ground, nose down, then show the score
+      deadT++;
+      if (y + BIRD_W / 2 + BIRD_H / 2 < FLY) { vel = Math.min(vel + GRAVITY * 2, 12); y = Math.min(y + vel, FLY - BIRD_H / 2 - BIRD_W / 2); }
+      rot = Math.min(90, rot + 6);
+      if (deadT >= 60) gameOver();
+      return;
+    }
+    if (state !== "play") return;
+    vel += GRAVITY; y += vel;
+    rot = Math.min(vel / 10 * 90, 90);
+    ground = (ground + PIPE_SPEED) % 24;
+    for (const p of pipes) p.x -= PIPE_SPEED;
+    if (pipes.length && pipes[0].x < -PIPE_W - 10 && pipes[0].passed) pipes.shift();
+    if (++sinceSpawn >= PIPE_EVERY) { sinceSpawn = 0; spawn(); }
+
+    const b = box();
+    if (b.aabbBottom >= FLY) return die();
+    if (b.top <= 0) y = 0;                         // the ceiling holds the bird at the top
+    // score a pipe as soon as the bird is fully past it, THEN test the next one. (floppybird tests first,
+    // which can kill a bird that has already cleared the pipe if it leaves the gap height on that same frame.)
+    let next = pipes.find(p => !p.passed);
+    if (next && b.left > next.x + PIPE_W) { next.passed = true; score++; hud(); next = pipes.find(p => !p.passed); }
+    if (next && b.right > next.x && !(b.top > next.top && b.bottom < next.top + GAP)) return die();
+  }
+  function die() { state = "dying"; deadT = 0; flashT = 8; vel = Math.max(vel, 0); }
+  function gameOver() {
+    state = "over"; deadT = 0;
+    const nb = score > best; if (nb) { best = score; store.set(BEST_KEY, best); }
+    const m = MEDALS.find(([n]) => score >= n);
+    $("ovTitle").textContent = "game over";
+    $("ovMsg").textContent = "score " + score + " · best " + best + (nb && score ? " · new best" : "");
+    $("ovMedal").textContent = m ? m[1] + " medal" : "";
+    $("ovMedal").style.color = m ? MEDAL_COLOR[m[1]]() : "";
+    $("ovSub").textContent = "tap, click or press space to play again";
+    ov.hidden = false; overAt = performance.now(); hud();
+  }
+  let overAt = 0;
+  function hud() { $("score").textContent = score; $("best").textContent = Math.max(best, score); }
+
+  // ---- input: the whole board is the button ----
+  const board = $("board"), ov = $("ov");
+  function press() {
+    if (paused) return pause(false);
+    if (state === "ready") return start();
+    if (state === "play") return flap();
+    if (state === "over" && performance.now() - overAt > 450) reset();
+  }
+  board.addEventListener("pointerdown", e => { if (e.button !== 0) return; e.preventDefault(); press(); });
+  board.addEventListener("contextmenu", e => e.preventDefault());
+  addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === " " || e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === "Enter") {
+      e.preventDefault(); if (!e.repeat) press(); return;
+    }
+    if (e.key === "p" || e.key === "P" || e.key === "Escape") { e.preventDefault(); pause(!paused); }
+  });
+  function pause(on) {
+    if (on && state === "play" && !paused) {
+      paused = true; $("ovTitle").textContent = "paused"; $("ovMsg").textContent = "tap or press p to resume";
+      $("ovMedal").textContent = ""; $("ovSub").textContent = ""; ov.hidden = false;
+    } else if (!on && paused) { paused = false; ov.hidden = true; last = performance.now(); acc = 0; }
+  }
+  addEventListener("blur", () => pause(true));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true); });
+
+  // ---- colours from the page (light and dark) ----
+  let C = {};
+  const MEDAL_COLOR = { bronze: () => "#c98a55", silver: () => C.dim, gold: () => "#e0b545", platinum: () => C.acc };
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+    C = { bg: v("--bg"), panel: v("--panel"), line: v("--line"), fg: v("--fg"), dim: v("--dim"), acc: v("--accent"), warn: v("--warn") };
+  }
+  readColors();
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", readColors);
+
+  // ---- sizing: fit the whole 288×512 field on screen ----
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  let S = 1, dpr = 1;
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const narrow = matchMedia("(max-width: 40rem)").matches;
+    const top = board.getBoundingClientRect().top + scrollY;
+    const availW = narrow ? document.documentElement.clientWidth - 26 : Math.min(document.documentElement.clientWidth - 260, 560);
+    const availH = innerHeight - top - (narrow ? 24 : 18);
+    S = Math.max(0.55, Math.min(availW / W, availH / H, 1.6));
+    cv.style.width = Math.round(W * S) + "px"; cv.style.height = Math.round(H * S) + "px";
+    cv.width = Math.round(W * S * dpr); cv.height = Math.round(H * S * dpr);
+  }
+  addEventListener("resize", resize);
+
+  // ---- drawing ----
+  function rr(x, yy, w, h, r) { ctx.beginPath(); ctx.roundRect(x, yy, w, h, r); }
+  function drawPipe(p) {
+    const lip = 22;
+    ctx.fillStyle = C.bg; ctx.strokeStyle = C.acc; ctx.lineWidth = 2;
+    // upper
+    ctx.fillRect(p.x + 3, -4, PIPE_W - 6, p.top - lip + 4); ctx.strokeRect(p.x + 3, -4, PIPE_W - 6, p.top - lip + 4);
+    rr(p.x, p.top - lip, PIPE_W, lip, 3); ctx.fill(); ctx.stroke();
+    // lower
+    const lb = p.top + GAP;
+    rr(p.x, lb, PIPE_W, lip, 3); ctx.fill(); ctx.stroke();
+    ctx.fillRect(p.x + 3, lb + lip, PIPE_W - 6, FLY - lb - lip + 2); ctx.strokeRect(p.x + 3, lb + lip, PIPE_W - 6, FLY - lb - lip + 2);
+  }
+  function drawBird() {
+    const bob = state === "ready" ? Math.sin(frame / 9) * 4 : 0;
+    ctx.save();
+    ctx.translate(BIRD_X + BIRD_W / 2, y + BIRD_H / 2 + bob);
+    ctx.rotate(rot * Math.PI / 180);
+    ctx.fillStyle = state === "dying" || state === "over" ? C.warn : C.acc;
+    ctx.beginPath(); ctx.ellipse(0, 0, BIRD_W / 2, BIRD_H / 2, 0, 0, Math.PI * 2); ctx.fill();
+    // wing: flaps for a moment after each press, and constantly while waiting
+    const flapping = state === "ready" || (state === "play" && wingT < 18);
+    const wy = flapping ? Math.sin(frame / 2.2) * 5 : 1;
+    ctx.fillStyle = C.bg; ctx.globalAlpha = .35;
+    ctx.beginPath(); ctx.ellipse(-6, wy, 8, 4.5, -0.2, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(8, -4, 3.2, 0, Math.PI * 2); ctx.fill();          // eye
+    ctx.fillStyle = C.warn; ctx.beginPath(); ctx.moveTo(15, -1); ctx.lineTo(22, 2); ctx.lineTo(15, 5); ctx.closePath(); ctx.fill();  // beak
+    ctx.restore();
+  }
+  function text(t, x, yy, size, color, weight = 600) {
+    ctx.font = `${weight} ${size}px ui-monospace, "Cascadia Mono", Consolas, monospace`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 5; ctx.strokeStyle = C.panel; ctx.strokeText(t, x, yy);
+    ctx.fillStyle = color; ctx.fillText(t, x, yy);
+  }
+  function draw() {
+    ctx.setTransform(S * dpr, 0, 0, S * dpr, 0, 0);
+    ctx.fillStyle = C.panel; ctx.fillRect(0, 0, W, H);
+    // faint dots for a sense of speed
+    ctx.fillStyle = C.line;
+    const off = (ground * 0.35) % 32;
+    for (let yy = 24; yy < FLY; yy += 32) for (let x = -off; x < W; x += 32) ctx.fillRect(Math.round(x), yy, 2, 2);
+    for (const p of pipes) drawPipe(p);
+    // ground
+    ctx.fillStyle = C.bg; ctx.fillRect(0, FLY, W, H - FLY);
+    ctx.strokeStyle = C.acc; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, FLY + 1); ctx.lineTo(W, FLY + 1); ctx.stroke();
+    ctx.strokeStyle = C.line;
+    for (let x = -ground; x < W + 24; x += 24) { ctx.beginPath(); ctx.moveTo(x, FLY + 12); ctx.lineTo(x - 10, FLY + 22); ctx.stroke(); }
+    drawBird();
+    if (state === "ready") {
+      text("get ready", W / 2, 110, 26, C.acc);
+      text("tap, click or space to flap", W / 2, 300, 12, C.dim, 400);
+    } else if (state === "play" || state === "dying") text(String(score), W / 2, 60, 40, C.fg, 700);
+    if (flashT > 0) { ctx.fillStyle = C.fg; ctx.globalAlpha = flashT / 16; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  }
+
+  // fixed 60 Hz simulation, drawn on every display frame
+  let last = performance.now(), acc = 0;
+  function loop(now) {
+    const dt = Math.min(250, now - last); last = now;
+    if (!paused) { acc += dt; while (acc >= TICK) { acc -= TICK; tick(); } }
+    draw();
+    requestAnimationFrame(loop);
+  }
+  reset(); resize(); requestAnimationFrame(loop);
+
+  window.__flap = { get state() { return state; }, get score() { return score; }, get y() { return y; }, get vel() { return vel; },
+    get rot() { return rot; }, get pipes() { return pipes; }, set y(v) { y = v; }, box, tick, press, flap, reset, start,
+    spawn, consts: { W, FLY, H, GRAVITY, JUMP, GAP, PAD, PIPE_W, PIPE_SPEED, PIPE_EVERY, BIRD_X, BIRD_W, BIRD_H }, set paused(v) { paused = v; } };
+})();
+</script>
+</body>
+</html>
