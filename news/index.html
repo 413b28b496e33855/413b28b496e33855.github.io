@@ -54,9 +54,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->3 days, 30 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->4 days, 40 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-05">
+  <h2><a href="#2026-12-05">2026-12-05</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/05/m5stack-corep4x-an-esp32-p4x-iot-controller-with-a-2-64-inch-touchscreen-ethernet-and-optional-wifi-6/" rel="noopener noreferrer">M5Stack CoreP4X: an ESP32-P4 controller with a 480x480 touchscreen, Ethernet, PoE option and add-on WiFi 6</a></h3>
+      <p class="src">CNX Software · 2026-12-05</p>
+      <p>M5Stack has introduced the CoreP4X, built on its Stamp-P4X module with Espressif's ESP32-P4NRW32X: a dual-core 400 MHz RISC-V chip with 32MB PSRAM and 16MB flash. It has a 2.64-inch 480x480 capacitive touchscreen, 10/100 Ethernet, two MEMS microphones with echo cancellation, a 1W speaker, a 6-axis IMU, an RTC, IR and microSD. Expansion includes USB-C and USB-A host ports, a 30-pin M5-Bus, Grove, a MIPI CSI camera connector and a PoE connector, while 2.4GHz WiFi 6 is optional through an ESP32-C6 add-on. CNX Software says it targets smart home panels, voice terminals and industrial HMIs.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/04/magnetic-core-memory-as-a-usb-drive/" rel="noopener noreferrer">An RP2040 turns a hand-woven 256-core magnetic core memory into a 32-byte USB drive</a></h3>
+      <p class="src">Hackaday · 2026-12-04</p>
+      <p>A maker known as LCLDIY wove a 256-core magnetic core memory array on a small loom, giving 32 bytes of storage. It sits on a custom PCB with the driver circuitry and an RP2040, inside a box with an LED array that shows the memory contents. The RP2040 presents those 32 bytes to a computer as a USB disk drive, enough for tiny text strings. Hackaday says it is the largest core-memory USB drive it has seen, and the design files are on Hackaday.io.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" rel="noopener noreferrer">Ash: compressed versions of the open pi0.5 robot model that run on a Jetson Orin Nano and Raspberry Pi 5</a></h3>
+      <p class="src">Hugging Face Blog · 2026-12-04</p>
+      <p>Multiverse Computing applied its CompactifAI compression to Physical Intelligence's open pi0.5 vision-language-action model, producing Ash-Droid (1.51B parameters) and Ash-Libero (1.46B), about 60% smaller than the 3.62B original. The company reports, from its own benchmark runs, that both score higher than the original while using about half the memory and 40-50% less time. It says Ash runs on an 8 GB Jetson Orin Nano Super, where the original did not fit, and on an 8 GB Raspberry Pi 5 in INT8, 2.4 times faster than the original.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.theregister.com/ai-and-ml/2026/12/04/researchers-try-and-pin-down-exactly-how-fickle-ai-is-with-its-changing-answers/5314777" rel="noopener noreferrer">AI Reproducibility Index: self-hosted embedding models were fully consistent at FP32 but not at BF16</a></h3>
+      <p class="src">The Register · 2026-12-04</p>
+      <p>The SEMQ Group has launched the AI Reproducibility Index, a benchmark and Hugging Face leaderboard measuring whether AI systems return the same output for the same input. Its first run tested 14 embedding models: all nine self-hosted models were 100 percent consistent at FP32, and among five cloud APIs only Google's Gemini Embedding 001 matched that, with Cohere Embed V4.0 at 16.9 percent. Founder Andres Mac Allister says self-hosted models fell to almost zero agreement when switched to BF16, so the serving stack matters more than where a model runs.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" rel="noopener noreferrer">Critical Veeam Service Provider Console flaws patched in August are now exploited, Canada's cyber centre warns</a></h3>
+      <p class="src">BleepingComputer · 2026-12-04</p>
+      <p>The Canadian Centre for Cyber Security says two critical flaws in Veeam Service Provider Console, CVE-2026-58072 and CVE-2026-58073, are being exploited in the wild. According to BleepingComputer, the first lets low-privileged attackers write arbitrary files on the management server for remote code execution, and the second lets unauthenticated attackers impersonate a managed agent and obtain its credentials. Version 9.2.1.33875 and earlier version 9 builds are affected; Veeam's fix is version 9.3.0.35057. The console is used by managed service providers to run backups for many customers.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/" rel="noopener noreferrer">Eight OpenEMR health-records flaws exploited for credential theft and web shells within a day of disclosure</a></h3>
+      <p class="src">BleepingComputer · 2026-12-04</p>
+      <p>VulnCheck says its honeypots recorded 1,053 attacks on the open-source OpenEMR electronic health records system between November 9 and 27, starting one day after the first batch of CVEs was issued. The attackers used eight flaws, led by the fee sheet SQL injection CVE-2026-124469, along with file read/write bugs, an authentication bypass and an OS command injection. VulnCheck reports credential theft and PHP web shells within four minutes, and one actor dropped an SSH backdoor. OpenEMR 8.5.0 fixes all eight; the flaws are not yet in CISA's KEV catalog.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/WireGuard-v2-Development" rel="noopener noreferrer">WireGuard's lead developer confirms work on a WireGuard v2 protocol with post-quantum cryptography in mind</a></h3>
+      <p class="src">Phoronix · 2026-12-04</p>
+      <p>WireGuard lead developer Jason Donenfeld said on the project mailing list that he has begun work on a WireGuard v2 protocol, citing concern that cryptanalytic progress, including from AI, could weaken current cryptography. In the meantime he recommends using the existing 256-bit pre-shared key option, ideally with the key shared securely offline. Donenfeld says WireGuard's versioned-crypto design allows the protocol to be updated, but that keeping its properties with current post-quantum primitives will be challenging.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/OpenZFS-2.4.5-Released" rel="noopener noreferrer">OpenZFS 2.4.5 adds support for Linux 7.3, the expected 2026 LTS kernel</a></h3>
+      <p class="src">Phoronix · 2026-12-03</p>
+      <p>OpenZFS 2.4.5 collects the 2.4-series fixes that accumulated since the previous point release in August. Its main change is support for the Linux 7.3 kernel, up from Linux 7.2 in OpenZFS 2.4.4; Phoronix notes that 7.3 is expected to be the 2026 long-term support kernel. The release also carries dozens of bug fixes, including fixes for potential deadlocks, ARM/AArch64 handling improvements and L2ARC updates. FreeBSD 13.3/14.0 and later remain supported.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-orbiters-to-separate-on-9-10-december" rel="noopener noreferrer">BepiColombo's two Mercury orbiters are set to separate on 9-10 December</a></h3>
+      <p class="src">ESA · 2026-12-04</p>
+      <p>ESA says its Mercury Planetary Orbiter and JAXA's Mio, which have flown as one spacecraft for eight years, will separate on the night of 9 December, making BepiColombo the first mission with two spacecraft orbiting Mercury at once. After the stack entered orbit on 21 November, it lowered itself to Mio's science orbit; at separation, links will disconnect, a blade will cut the restraining wires and a spring will push the craft apart. ESA expects to confirm their status after 10:00 CET on 10 December, and says Mio will be the first spin-stabilised spacecraft to orbit Mercury.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/bolton-trump-classified-information-sentence-3651cef49f0a7c6d6ea4a0cec0a59842" rel="noopener noreferrer">Former national security adviser John Bolton sentenced to six months in prison for mishandling classified information</a></h3>
+      <p class="src">AP News · 2026-12-04</p>
+      <p>John Bolton, national security adviser in President Trump's first administration, was sentenced on Friday to six months in federal prison for illegally retaining national defense information, the AP reports. He had pleaded guilty to sharing diary-style notes containing classified material with his wife and daughter. Prosecutors had sought five years and his lawyers probation; U.S. District Judge Theodore Chuang said probation would be insufficient and cited an Iran-linked hack of Bolton's personal email as an aggravating factor. Bolton told the court he had erred seriously and must report to prison by Feb. 8.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-04">
   <h2><a href="#2026-12-04">2026-12-04</a></h2>
   <ol>
