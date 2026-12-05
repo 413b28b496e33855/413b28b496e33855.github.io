@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scanner — 0c0</title>
+<meta name="description" content="Read a USB barcode scanner's serial number in the browser and copy it to the clipboard.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='34' fill='none' stroke='%237fd1b9' stroke-width='12'/></svg>">
+<style>
+  :root { --bg:#0e1013; --fg:#d8dee4; --dim:#7d8590; --accent:#7fd1b9; --line:#22272e; --panel:#13161a; --warn:#ffb86b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fafaf7; --fg:#1d2125; --dim:#626a73; --accent:#1f7a63; --line:#e3e3dc; --panel:#f1f1ec; --warn:#a35a00; } }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font: 15px/1.5 ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; padding:2rem 1.25rem; }
+  main { max-width: 60rem; margin: 0 auto; }
+  nav.site { display:flex; flex-wrap:wrap; gap:.25rem 1.5ch; align-items:baseline; margin-bottom: 2rem; padding-bottom:.75rem; border-bottom:1px solid var(--line); }
+  nav.site a { color: var(--dim); }
+  nav.site a:hover { color: var(--accent); }
+  nav.site a.home { color: var(--fg); font-weight:600; margin-right:1ch; letter-spacing:.06em; }
+  nav.site a.home span, nav.site a[aria-current] { color: var(--accent); }
+  h1 { font-size: 2rem; letter-spacing: .06em; margin: 0 0 .25rem; font-weight: 600; }
+  h1 span { color: var(--accent); }
+  h2 { font-size: 1rem; font-weight:600; color: var(--dim); margin: 2rem 0 .5rem; letter-spacing:.04em; }
+  .tag { color: var(--dim); margin: 0 0 1.5rem; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--accent); }
+  .note { border:1px solid var(--warn); color:var(--warn); padding:.6rem .8rem; margin:0 0 1rem; }
+  button { font: inherit; color: var(--fg); background: var(--panel); border:1px solid var(--line); padding:.3rem .6rem; border-radius:3px; cursor:pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  label { color: var(--dim); }
+  code { color: var(--fg); }
+
+  .bar { display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; margin:0 0 1rem; }
+  #read { font-size:1.15rem; padding:.6rem 1.3rem; border-color:var(--accent); color:var(--accent); }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; padding:0 .35rem; border-radius:3px; font: inherit; font-size:.85em; color:var(--fg); }
+  #status { color: var(--dim); }
+  #status.ok { color: var(--accent); }
+  #status.bad { color: var(--warn); }
+
+  .card { border:1px solid var(--line); background:var(--panel); padding:1.25rem 1.25rem 1rem; position:relative; transition:border-color .25s; }
+  .card.flash { border-color: var(--accent); }
+  .card .lbl { color:var(--dim); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+  #serial { display:block; width:100%; text-align:left; background:none; border:0; padding:.35rem 0 .5rem; font-size:clamp(1.4rem, 5.2vw, 2.9rem); font-weight:600; letter-spacing:.06em; color:var(--fg); word-break:break-all; line-height:1.2; cursor:copy; }
+  #serial:hover { color: var(--accent); }
+  #serial.empty { color: var(--dim); font-weight:400; font-size:1.2rem; cursor:default; }
+  .meta { display:flex; flex-wrap:wrap; gap:.2rem 2rem; color:var(--dim); font-size:.85rem; }
+  .meta b { color:var(--fg); font-weight:400; }
+  #copied { position:absolute; top:1rem; right:1rem; color:var(--accent); font-size:.85rem; opacity:0; transition:opacity .2s; }
+  #copied.on { opacity:1; }
+
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th, td { text-align:left; padding:.35rem .5rem; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:400; }
+  td.sn { word-break:break-all; }
+  td.sn button { padding:.05rem .4rem; font-size:.8rem; margin-left:.5rem; }
+  .hist-h { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; }
+  .hist-h .tools { display:flex; gap:.5rem; }
+  .empty-row { color:var(--dim); }
+  details { margin-top:1rem; border:1px solid var(--line); padding:.5rem .8rem; }
+  details summary { cursor:pointer; color:var(--dim); }
+  details p, details li { color:var(--fg); }
+  pre { background:var(--panel); border:1px solid var(--line); padding:.6rem; overflow:auto; font-size:.8rem; margin:.5rem 0; }
+  .hint { color: var(--dim); font-size:.85rem; }
+  footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/" aria-current="page">scanner</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
+  <h1>sc<span>a</span>nner</h1>
+  <p class="tag">// plug in a usb barcode scanner, get its serial number, already on your clipboard. runs entirely in your browser.</p>
+
+  <p id="unsupported" class="note" hidden>This browser has no WebUSB. Use Chrome or Edge on a desktop.</p>
+
+  <div class="bar">
+    <button id="read">read scanner</button>
+    <span class="hint"><kbd>Enter</kbd> read · <kbd>C</kbd> copy again</span>
+    <label><input type="checkbox" id="any"> any usb device</label>
+    <span id="status">plug in a scanner</span>
+  </div>
+
+  <section class="card" id="card">
+    <div class="lbl">serial number</div>
+    <button id="serial" class="empty" title="click to copy">—</button>
+    <span id="copied">copied ✓</span>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <div class="hist-h">
+    <h2>this session <span id="count"></span></h2>
+    <div class="tools"><button id="copyall">copy all</button><button id="csv">save csv</button><button id="clear">clear</button></div>
+  </div>
+  <table>
+    <thead><tr><th>#</th><th>serial</th><th>device</th><th>time</th></tr></thead>
+    <tbody id="hist"></tbody>
+  </table>
+
+  <details>
+    <summary>no browser, no popup: powershell one-liner</summary>
+    <pre id="ps">Get-PnpDevice -PresentOnly | ? { $_.InstanceId -like 'USB\VID_05E0*' -and $_.InstanceId -notlike '*&amp;MI_*' } | % { ($_.InstanceId -split '\\')[-1] } | Select -Unique | Tee-Object -Variable s; $s | Set-Clipboard</pre>
+    <p class="hint">If it prints something like <code>5&amp;2a3b4c&amp;0&amp;3</code>, that's a Windows-made ID: the scanner reports no serial.</p>
+  </details>
+
+  <details>
+    <summary>notes</summary>
+    <ul>
+      <li>The browser asks once per new scanner (pick it, Connect). A scanner you've already allowed is read and copied automatically the moment it's plugged in again.</li>
+      <li>This is the serial the scanner reports over USB. On some models it matches the label; on others it's a 32-character hardware ID that still identifies the unit uniquely. Check one scanner against its label.</li>
+      <li>Strings like <code>S/N:XXXX Rev:YYYY</code> are split: the serial is shown and copied, and the firmware revision goes in the details.</li>
+      <li>Nothing leaves your machine. Session history is kept in this browser's local storage until you clear it.</li>
+    </ul>
+  </details>
+
+  <footer>Uses the browser's WebUSB API, read-only: it reads the device descriptor and never opens the scanner. No trackers, no uploads, no accounts.</footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const ZEBRA = 0x05e0;
+  const hasUSB = "usb" in navigator;
+  const hex = n => n.toString(16).padStart(4, "0");
+  if (!hasUSB) { $("unsupported").hidden = false; $("read").disabled = true; }
+
+  $("any").checked = localStorage.getItem("scanner.any") === "1";
+  $("any").addEventListener("change", () => localStorage.setItem("scanner.any", $("any").checked ? "1" : ""));
+
+  function status(text, cls) { $("status").textContent = text; $("status").className = cls || ""; }
+
+  // "S/N:96AA… Rev:NBCACAAS3" -> { sn: "96AA…", rev: "NBCACAAS3" }
+  function parse(raw) {
+    raw = (raw || "").trim();
+    const m = raw.match(/^S\/?N[:#\s]*([^\s]+)(?:\s+Rev[:\s]*(\S+))?/i);
+    return m ? { sn: m[1], rev: m[2] || "" } : { sn: raw, rev: "" };
+  }
+
+  // ---------------------------------------------------------------- clipboard
+  let current = null;
+  async function copy(text) {
+    if (!text) return false;
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const t = document.createElement("textarea");
+      t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.append(t); t.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch {}
+      t.remove(); return ok;
+    }
+  }
+  let copiedT = 0;
+  async function copyCurrent() {
+    if (!current) return;
+    const ok = await copy(current.sn);
+    $("copied").textContent = ok ? "copied ✓" : "click the serial to copy";
+    $("copied").classList.add("on");
+    clearTimeout(copiedT); copiedT = setTimeout(() => $("copied").classList.remove("on"), 1800);
+  }
+
+  // ---------------------------------------------------------------- history
+  let hist = [];
+  try { hist = JSON.parse(localStorage.getItem("scanner.hist") || "[]"); } catch { hist = []; }
+  const saveHist = () => localStorage.setItem("scanner.hist", JSON.stringify(hist));
+  function renderHist() {
+    const tb = $("hist");
+    tb.replaceChildren();
+    $("count").textContent = hist.length ? `(${hist.length})` : "";
+    if (!hist.length) {
+      const tr = tb.insertRow(), td = tr.insertCell();
+      td.colSpan = 4; td.className = "empty-row"; td.textContent = "nothing read yet";
+      return;
+    }
+    hist.slice().reverse().forEach((h, i) => {
+      const tr = tb.insertRow();
+      tr.insertCell().textContent = hist.length - i;
+      const sn = tr.insertCell(); sn.className = "sn";
+      sn.append(h.sn);
+      const b = document.createElement("button"); b.textContent = "copy";
+      b.addEventListener("click", () => copy(h.sn).then(ok => { b.textContent = ok ? "✓" : "✗"; setTimeout(() => b.textContent = "copy", 1200); }));
+      sn.append(b);
+      tr.insertCell().textContent = h.product || `${h.vid}:${h.pid}`;
+      tr.insertCell().textContent = h.time;
+    });
+  }
+  $("clear").addEventListener("click", () => { if (!hist.length || confirm(`Clear ${hist.length} serials?`)) { hist = []; saveHist(); renderHist(); } });
+  $("copyall").addEventListener("click", async e => {
+    const ok = await copy(hist.map(h => h.sn).join("\n"));
+    e.target.textContent = ok ? "copied ✓" : "failed"; setTimeout(() => e.target.textContent = "copy all", 1200);
+  });
+  $("csv").addEventListener("click", () => {
+    const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+    const rows = [["serial", "raw", "rev", "manufacturer", "product", "vid", "pid", "time"].join(",")]
+      .concat(hist.map(h => [h.sn, h.raw, h.rev, h.mfr, h.product, h.vid, h.pid, h.iso].map(q).join(",")));
+    const d = new Date(), p = n => String(n).padStart(2, "0");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rows.join("\r\n") + "\r\n"], { type: "text/csv" }));
+    a.download = `scanners-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.csv`;
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // ---------------------------------------------------------------- show a device
+  async function show(dev, how) {
+    const raw = dev.serialNumber || "";
+    const card = $("card"), el = $("serial");
+    $("meta").replaceChildren();
+    const meta = (k, v) => { if (!v) return; const s = document.createElement("span"); s.append(k + " "); const b = document.createElement("b"); b.textContent = v; s.append(b); $("meta").append(s); };
+    meta("device", [dev.manufacturerName, dev.productName].filter(Boolean).join(" ") || "unnamed");
+    meta("usb", `${hex(dev.vendorId)}:${hex(dev.productId)}`);
+    if (!raw) {
+      current = null;
+      el.textContent = "this device reports no serial number"; el.className = "empty";
+      status("no serial on that device", "bad");
+      return;
+    }
+    const { sn, rev } = parse(raw);
+    meta("rev", rev);
+    if (raw !== sn) meta("raw", raw);
+    current = { sn };
+    el.textContent = sn; el.className = "";
+    card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 600);
+    await copyCurrent();
+    const d = new Date(), p = n => String(n).padStart(2, "0");
+    const last = hist[hist.length - 1];
+    if (!last || last.sn !== sn) {
+      hist.push({ sn, raw, rev, mfr: dev.manufacturerName || "", product: dev.productName || "", vid: hex(dev.vendorId), pid: hex(dev.productId),
+                  time: `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`, iso: d.toISOString() });
+      saveHist(); renderHist();
+    }
+    status(how === "auto" ? "read automatically" : "read", "ok");
+  }
+
+  // ---------------------------------------------------------------- read
+  async function read() {
+    if (!hasUSB) return;
+    const filters = $("any").checked ? [] : [{ vendorId: ZEBRA }];
+    status("pick the scanner in the browser's popup…");
+    try { await show(await navigator.usb.requestDevice({ filters }), "manual"); }
+    catch (e) {
+      if (e.name === "NotFoundError") status($("any").checked ? "cancelled" : "cancelled — no scanner listed? is it plugged in? try 'any usb device'", "bad");
+      else status(e.message, "bad");
+    }
+  }
+  $("read").addEventListener("click", read);
+  $("serial").addEventListener("click", copyCurrent);
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("input, textarea, select, summary") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Enter" && e.target === document.body) { e.preventDefault(); read(); }
+    else if (e.key.toLowerCase() === "c" && !getSelection().toString()) copyCurrent();
+  });
+
+  // already-allowed (or policy-allowed) scanners: read on plug-in, no clicks
+  if (hasUSB) {
+    navigator.usb.addEventListener("connect", e => {
+      if ($("any").checked || e.device.vendorId === ZEBRA) show(e.device, "auto");
+    });
+    navigator.usb.addEventListener("disconnect", e => {
+      if (current) status("scanner unplugged — plug in the next one");
+    });
+    navigator.usb.getDevices().then(ds => {
+      const z = ds.filter(d => d.vendorId === ZEBRA);
+      if (z.length === 1) show(z[0], "auto");
+      else if (z.length > 1) status(`${z.length} allowed scanners plugged in — unplug all but one, or press read`);
+    });
+  }
+
+  renderHist();
+})();
+</script>
+</body>
+</html>
