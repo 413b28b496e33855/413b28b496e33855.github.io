@@ -56,9 +56,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->4 days, 40 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->5 days, 50 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-06">
+  <h2><a href="#2026-12-06">2026-12-06</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/06/radxa-cm-a7-an-allwinner-a733-compute-module-compatible-with-raspberry-pi-cm5-carrier-boards/" rel="noopener noreferrer">Radxa CM-A7: an Allwinner A733 compute module with a 3 TOPS NPU that fits Raspberry Pi CM5 carrier boards</a></h3>
+      <p class="src">CNX Software · 2026-12-06</p>
+      <p>Radxa has introduced the CM-A7, a 55 x 40 mm compute module that works with the Raspberry Pi CM5 IO board and other CM5 carrier boards, according to CNX Software. It uses an Allwinner A733 with two Cortex-A76 cores, six Cortex-A55 cores, a RISC-V E902 real-time core and a 3 TOPS Vivante NPU, plus up to 16GB of LPDDR5 and optional eMMC. Gigabit Ethernet, WiFi 6 and Bluetooth 5.4 are on board, while HDMI 2.0, DisplayPort 1.4, MIPI DSI/CSI, USB 3.1 Gen 2 and PCIe Gen 3 come out through three 100-pin connectors. Radxa targets embedded vision, robotics and edge AI.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/04/meshtastic-pager-rebuild-gets-phone-paring-product-launch/" rel="noopener noreferrer">EST900: a Motorola T900 pager rebuilt around an ESP32 becomes a Meshtastic messaging product</a></h3>
+      <p class="src">Hackaday · 2026-12-04</p>
+      <p>Ed Zarick has turned his Meshtastic pager conversion into a product called the EST900, Hackaday reports. A custom ESP32 mainboard reuses the pager's original LCD, keyboard and battery compartment, pairs with an Android phone over Bluetooth for text messaging and works as a Meshtastic node. It also adds Wi-Fi pager-to-pager messaging called ESTNet, weather, a calendar and pads for add-on daughter boards. The firmware is being opened up, but the hardware will not be open source; a populated board sells for 99 USD and a finished pager for 229 USD.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1" rel="noopener noreferrer">llama.cpp v1.1.1 adds Ergo 1.1T MoE, MiniCPM5 and Apertus v1.5 support, plus background shell tasks in llama-server</a></h3>
+      <p class="src">GitHub (ggml-org/llama.cpp) · 2026-12-04</p>
+      <p>The llama.cpp v1.1.1 release adds support for Qwen4-35B-A3B, the Amazon-FMR/Ergo 1.1T MoE with MXFP4 conversion, clef-omni, Apertus v1.5 8B/70B text and MiniCPM5 MoE. According to the release notes, <code>llama-server</code> can now run its built-in shell tool as a background task, with a matching task list in Llama Chat. The release fixes shared SWA cell reuse, the KV cache rotation node budget, checkpoint replay at temp 0 and CORS with multiple origins, and updates ggml to v1.2.0 with FP8 and NVFP4 quantization-scale support.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0" rel="noopener noreferrer">SGLang 1.0 ships a Rust router, stricter upgrade rules and Paged Experts for DeepSeek-V4-Flash on one 16 GB GPU</a></h3>
+      <p class="src">GitHub (sgl-project/sglang) · 2026-12-04</p>
+      <p>SGLang v1.0.0 consolidates the 0.5 series and starts the 1.x line with clearer compatibility and upgrade rules, the project says. The Rust-based sgl-router 0.1.0 replaces sgl-model-gateway, and an experimental Rust frontend covers nearly all of the HTTP API. The release claims up to 59% more throughput per GPU for DeepSeek-V4.1-Flash PD on GB300 and up to 49% faster first tokens with long shared prefixes. It adds 12 models, and its Paged Experts feature runs DeepSeek-V4-Flash on a single 16 GB consumer GPU with 62 GB of system RAM.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/" rel="noopener noreferrer">Mixpanel discloses a second breach, this time through an exploited flaw in third-party open-source software</a></h3>
+      <p class="src">BleepingComputer · 2026-12-05</p>
+      <p>Analytics platform Mixpanel says attackers exploited a vulnerability in third-party open-source software used by its web application and gained access to its systems, affecting a subset of customers, BleepingComputer reports. The company says it patched the flaw, signed out all users, rotated credentials, disabled project API secret authentication for its export and query APIs, revoked OAuth app access and purged cached content. Mixpanel has not said which vulnerability was used, how many customers were affected or what data was exposed. The incident follows its November 2025 smishing breach.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/" rel="noopener noreferrer">G.SKILL's official website was hacked to serve backdoored software downloads</a></h3>
+      <p class="src">BleepingComputer · 2026-12-04</p>
+      <p>Software download links on memory maker G.SKILL's website were changed to point to gskill[.]cfd, a domain registered on December 1, BleepingComputer reports after confirming the compromise. The ZIPs contain an unsigned MSI that installs a legitimately signed Twake Desktop executable with a trojanized <code>app.asar</code>, so the backdoor's JavaScript runs through a signed program. The malware sets itself to start at Windows login, generates a device identifier and contacts a command-and-control server. Reddit users report infections after installing the fake Trident Z lighting control software.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/FreeBSD-15.2-RC2" rel="noopener noreferrer">FreeBSD 15.2 slips a week as RC2 lands with a batch of largely AI-found security fixes</a></h3>
+      <p class="src">Phoronix · 2026-12-05</p>
+      <p>FreeBSD 15.2-RELEASE was due on 8 December, but last-minute security advisories and other fixes led to a 15.2-RC2 test build instead, Phoronix reports. The advisories, which Phoronix says were largely AI-driven, include privilege escalation through stale arm64 large page mappings and a <code>listen(2)</code> race, a pam_xdg symlink race, an unauthenticated bsnmpd denial of service and several use-after-free bugs, many affecting all supported versions. RC2 also fixes virtio_net data corruption and an OpenZFS deduplication bug, and updates Zstd to 1.6 and Zlib to 1.4.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-hidden-glaciers-martian-craters-towering.html" rel="noopener noreferrer">Debris-covered glaciers in Martian craters end in ice-and-rock cliffs more than 200 metres tall</a></h3>
+      <p class="src">Phys.org · 2026-12-05</p>
+      <p>A Nantes University team led by Noé Le Becq examined orbital images of 738 craters in Mars's Alba Mons region and found 29 debris-covered glaciers ending in steep cliffs, the tallest over 200 metres high, Phys.org reports. At 17 of the fronts, a smooth upper slope sits above a rough, boulder-rich lower slope that the team interprets as debris carried by ice, a reading supported by comparison with a glacier in Iceland. Glacier-flow modelling suggests the cliffs formed as ice fronts retreated through sublimation. The study appears in Earth and Planetary Science Letters.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-launches-classified-spy-satellites-from-california-for-us-national-reconnaissance-office-photos" rel="noopener noreferrer">Falcon 9 launches NROL-132, another batch of classified reconnaissance satellites, on a booster's 21st flight</a></h3>
+      <p class="src">Space.com · 2026-12-05</p>
+      <p>SpaceX launched the NROL-132 mission for the US National Reconnaissance Office from Vandenberg Space Force Base on Dec. 5, Space.com reports. The payload adds to the NRO's proliferated architecture constellation in low Earth orbit, built by SpaceX and Northrop Grumman for more frequent surveillance coverage. Booster B1088 landed on a droneship in the Pacific on its 21st flight. It was the 16th proliferated-architecture launch and the fifth NROL mission of 2026; the NRO has not disclosed how many satellites were aboard.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.bbc.com/news/articles/cmkgk17zkgqeo" rel="noopener noreferrer">Israel says it targeted the head of Hamas's military wing in an overnight Gaza strike</a></h3>
+      <p class="src">BBC News · 2026-12-06</p>
+      <p>Israel says it targeted Nafiz Sabih, the leader of Hamas's military wing, in an overnight strike in Gaza carried out jointly by the Israel Defense Forces and the Shin Bet, the BBC reports. Sabih is the fifth commander of the military wing since the war began in October 2023, and the BBC says it was unclear whether he was killed. Prime Minister Benjamin Netanyahu and Defence Minister Israel Katz said in a joint statement that no Hamas leader will be immune. Hamas had not confirmed the attack at the time of reporting.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-05">
   <h2><a href="#2026-12-05">2026-12-05</a></h2>
   <ol>
