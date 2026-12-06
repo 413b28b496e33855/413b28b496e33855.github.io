@@ -72,16 +72,17 @@
     <li><a href="/scanner/"><span class="n">7</span><span class="name">scanner</span><span class="d">usb barcode scanner serial, straight to clipboard</span><span class="go">→</span></a></li>
     <li><a href="/arcade/"><span class="n">8</span><span class="name">arcade</span><span class="d">small games: blocks, snake, feed, hangman, 2048, minesweeper, solitaire, flap, glance, drift, loci</span><span class="go">→</span></a></li>
     <li><a href="/microcontrollers/"><span class="n">9</span><span class="name">boards</span><span class="d">microcontrollers and small computers, compared</span><span class="go">→</span></a></li>
+    <li><a href="/rust/"><span class="n">0</span><span class="name">rust</span><span class="d">learn rust next to pascal and javascript: 50 examples + cheat sheet</span><span class="go">→</span></a></li>
   </ul>
   </nav>
 
   <footer>est. 2026-12-02 · press a number to jump</footer>
 </main>
 <script>
-  // 1-9 opens the matching page (ignored while typing or with modifier keys)
+  // 1-9 and 0 open the matching page (ignored while typing or with modifier keys)
   addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey || /input|textarea|select/i.test(e.target.tagName)) return;
-    const a = document.querySelectorAll(".pages a")[+e.key - 1];
+    const a = document.querySelectorAll(".pages a")[e.key === "0" ? 9 : +e.key - 1];
     if (a) location.href = a.href;
   });
 </script>

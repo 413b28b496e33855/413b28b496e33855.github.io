@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rust cheat sheet — 0c0</title>
+<meta name="description" content="A compact Rust cheat sheet: cargo, types, strings, format specifiers, ownership rules, match, Option and Result, collections, iterators, traits, smart pointers, a Pascal/Pascal to Rust table and the compiler errors you&#x27;ll meet.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/rust/cheatsheet/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/rust/cheatsheet/">
+<meta property="og:title" content="rust cheat sheet — 0c0">
+<meta property="og:description" content="A compact Rust cheat sheet: cargo, types, strings, format specifiers, ownership rules, match, Option and Result, collections, iterators, traits, smart pointers, a Pascal/Pascal to Rust table and the compiler errors you&#x27;ll meet.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<script src="/face.js" defer></script>
+<style>
+  :root { --bg:#0e1013; --fg:#d8dee4; --dim:#7d8590; --accent:#7fd1b9; --line:#22272e; --hover:#151a1f; --panel:#13161a; --warn:#ffb86b;
+          --k:#c792ea; --t:#82aaff; --s:#c3e88d; --n:#f78c6c; --c:#6b7280; --m:#7fd1b9; --a:#ffcb6b; }
+  @media (prefers-color-scheme: light) { :root { --bg:#fafaf7; --fg:#1d2125; --dim:#626a73; --accent:#1f7a63; --line:#e3e3dc; --hover:#f0f0ea; --panel:#f3f3ee; --warn:#a35a00;
+          --k:#7c3aed; --t:#1d4ed8; --s:#2f7d32; --n:#b45309; --c:#8a8f98; --m:#1f7a63; --a:#9a6700; } }
+  :root { color-scheme: dark light; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg); }
+  body { font:15px/1.6 ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace; padding:1.5rem 1rem 4rem; }
+  main { max-width: 96rem; margin: 0 auto; }
+  a { color:var(--accent); text-decoration:none; border-bottom:1px solid transparent; }
+  a:hover { border-bottom-color:var(--accent); }
+  nav.site { display:flex; flex-wrap:wrap; gap:.25rem 1.1rem; margin-bottom:1.75rem; font-size:.9rem; }
+  nav.site a { color:var(--dim); } nav.site a[aria-current] { color:var(--accent); } nav.site .home { color:var(--fg); font-weight:600; }
+  nav.site .home span { color:var(--accent); }
+  h1 { font-size:2.2rem; letter-spacing:.06em; margin:0 0 .25rem; font-weight:600; } h1 span { color:var(--accent); }
+  .tag { color:var(--dim); margin:0 0 1.25rem; }
+  .intro { max-width:48rem; color:var(--fg); } .intro p { margin:0 0 .75rem; }
+  code { font:inherit; }
+  :not(pre) > code { background:var(--panel); border:1px solid var(--line); border-radius:3px; padding:0 .25em; font-size:.92em; }
+  pre { margin:0; padding:.7rem .8rem; background:var(--panel); border:1px solid var(--line); border-radius:4px; overflow-x:auto;
+        font-size:.83rem; line-height:1.5; tab-size:4; }
+  .k { color:var(--k); } .t { color:var(--t); } .s { color:var(--s); } .n { color:var(--n); } .c { color:var(--c); font-style:italic; }
+  .m { color:var(--m); } .a { color:var(--a); } .l { color:var(--a); }
+
+  .cards { columns: 3 26rem; column-gap: 1rem; margin-top:1.5rem; }
+  .card { break-inside: avoid; border:1px solid var(--line); border-radius:4px; padding:.7rem .8rem .5rem; margin:0 0 1rem; background:var(--panel); }
+  .card h2 { font-size:.85rem; letter-spacing:.06em; color:var(--accent); margin:0 0 .45rem; font-weight:600; text-transform:lowercase; }
+  .row { display:grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap:.1rem 1ch; padding:.22rem 0; border-top:1px dashed var(--line); font-size:.8rem; }
+  .row:first-of-type { border-top:0; }
+  .row code { white-space:pre-wrap; word-break:break-word; background:none; border:0; padding:0; font-size:1em; } .row .d { color:var(--dim); }
+  .row .d code { background:var(--bg); border:1px solid var(--line); padding:0 .2em; }
+  .row.wide { grid-template-columns: 1fr; } .row.wide .d { padding-left:1ch; }
+  .pascal .row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .pascal .row code:first-child { color:var(--dim); }
+  .err .row { grid-template-columns: 6ch minmax(0,1fr); } .err .row b { color:var(--warn); font-weight:400; }
+  .intro { max-width:52rem; }
+  .src { margin-top:2rem; color:var(--dim); font-size:.85rem; } .src a { margin-right:1.2rem; }
+  @media print { nav.site, .src { display:none; } body { padding:0; } .cards { columns: 2; } }
+  @media (max-width: 40rem) { .row { grid-template-columns: 1fr; } .row .d { padding-left:1ch; } }
+</style>
+</head>
+<body>
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/" aria-current="page">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
+  <h1>r<span>u</span>st cheat sheet</h1>
+  <p class="tag">// one page, ctrl+f friendly, prints on two sheets</p>
+  <p class="intro">The parts of Rust you look up most, plus a Pascal → Rust translation table. The examples behind it are on <a href="/rust/">the 50-program comparison page</a>.</p>
+  <div class="cards">
+    <section class="card"><h2>Toolchain</h2>
+      <div class="row"><code>rustup update</code><span class="d">update the Rust compiler (rustc) and tools</span></div>
+      <div class="row"><code>cargo new myapp</code><span class="d">new project: Cargo.toml + src/main.rs</span></div>
+      <div class="row"><code>cargo run</code><span class="d">compile and run (debug build)</span></div>
+      <div class="row"><code>cargo run --release</code><span class="d">optimized build, much faster</span></div>
+      <div class="row"><code>cargo check</code><span class="d">type-check only, the fastest feedback loop</span></div>
+      <div class="row"><code>cargo clippy</code><span class="d">linter: suggests more idiomatic code</span></div>
+      <div class="row"><code>cargo fmt</code><span class="d">auto-format everything</span></div>
+      <div class="row"><code>cargo add serde</code><span class="d">add a crate (library) to Cargo.toml</span></div>
+      <div class="row"><code>cargo test</code><span class="d">run #[test] functions</span></div>
+      <div class="row"><code>cargo doc --open</code><span class="d">docs for your code and every dependency</span></div>
+    </section>
+    <section class="card"><h2>Variables &amp; types</h2>
+      <div class="row"><code><span class="k">let</span> x = <span class="n">5</span>;</code><span class="d">read-only binding (type inferred: i32)</span></div>
+      <div class="row"><code><span class="k">let</span> <span class="k">mut</span> n = <span class="n">0</span>;</code><span class="d">changeable binding</span></div>
+      <div class="row"><code><span class="k">let</span> x: <span class="t">u8</span> = <span class="n">255</span>;</code><span class="d">explicit type</span></div>
+      <div class="row"><code><span class="k">const</span> <span class="t">MAX</span>: <span class="t">u32</span> = <span class="n">99</span>;</code><span class="d">compile-time constant; type required</span></div>
+      <div class="row"><code><span class="k">let</span> x = x * <span class="n">2</span>;</code><span class="d">shadowing: a new x hides the old one</span></div>
+      <div class="row"><code><span class="t">i8</span> <span class="t">i16</span> <span class="t">i32</span> <span class="t">i64</span> <span class="t">i128</span> <span class="t">isize</span></code><span class="d">signed integers (Pascal Int32 = i32)</span></div>
+      <div class="row"><code><span class="t">u8</span> <span class="t">u16</span> <span class="t">u32</span> <span class="t">u64</span> <span class="t">u128</span> <span class="t">usize</span></code><span class="d">unsigned (Byte = u8); usize = index/len type</span></div>
+      <div class="row"><code><span class="t">f32</span> <span class="t">f64</span></code><span class="d">floats (Double = f64)</span></div>
+      <div class="row"><code><span class="t">bool</span> <span class="t">char</span></code><span class="d">true/false, one Unicode character &#x27;R&#x27;</span></div>
+      <div class="row"><code><span class="k">let</span> t = (<span class="n">1</span>, <span class="s">&quot;a&quot;</span>, <span class="k">true</span>);</code><span class="d">tuple; t.0, t.1 or let (a, b, c) = t;</span></div>
+      <div class="row"><code><span class="k">let</span> a = [<span class="n">0u8</span>; <span class="n">4</span>];</code><span class="d">fixed array of 4 zeros</span></div>
+      <div class="row"><code><span class="k">let</span> y = x <span class="k">as</span> <span class="t">f64</span>;</code><span class="d">explicit numeric conversion</span></div>
+      <div class="row"><code><span class="k">let</span> n: <span class="t">i32</span> = <span class="s">&quot;42&quot;</span>.parse().unwrap();</code><span class="d">text → number</span></div>
+    </section>
+    <section class="card"><h2>Strings</h2>
+      <div class="row"><code><span class="k">let</span> s: &amp;<span class="t">str</span> = <span class="s">&quot;hi&quot;</span>;</code><span class="d">borrowed text view (all literals)</span></div>
+      <div class="row"><code><span class="k">let</span> <span class="k">mut</span> s = <span class="t">String</span>::from(<span class="s">&quot;hi&quot;</span>);</code><span class="d">owned, growable text</span></div>
+      <div class="row"><code>s.push_str(<span class="s">&quot; there&quot;</span>); s.push(<span class="s">&#x27;!&#x27;</span>);</code><span class="d">append</span></div>
+      <div class="row"><code><span class="k">let</span> t = <span class="m">format!</span>(<span class="s">&quot;{s} {}&quot;</span>, <span class="n">5</span>);</code><span class="d">build a String like println!</span></div>
+      <div class="row"><code>s.len()  s.is_empty()</code><span class="d">length in BYTES (UTF-8)</span></div>
+      <div class="row"><code>s.chars().count()</code><span class="d">length in characters</span></div>
+      <div class="row"><code>&amp;s[<span class="n">0</span>..<span class="n">2</span>]</code><span class="d">byte slice (panics if it cuts a multi-byte char)</span></div>
+      <div class="row"><code>s.to_uppercase()  s.trim()</code><span class="d">case and whitespace</span></div>
+      <div class="row"><code>s.contains(<span class="s">&quot;hi&quot;</span>)  s.starts_with(<span class="s">&#x27;h&#x27;</span>)</code><span class="d">searching</span></div>
+      <div class="row"><code>s.replace(<span class="s">&quot;hi&quot;</span>, <span class="s">&quot;yo&quot;</span>)</code><span class="d">returns a new String</span></div>
+      <div class="row"><code>s.split(<span class="s">&#x27;,&#x27;</span>)  s.split_whitespace()  s.lines()</code><span class="d">iterators over &amp;str pieces</span></div>
+      <div class="row"><code>s.as_str()  t.to_string()</code><span class="d">String → &amp;str, &amp;str → String</span></div>
+    </section>
+    <section class="card"><h2>Printing &amp; format!</h2>
+      <div class="row"><code><span class="m">println!</span>(<span class="s">&quot;{}&quot;</span>, x);</code><span class="d">Display (user-facing)</span></div>
+      <div class="row"><code><span class="m">println!</span>(<span class="s">&quot;{x} {y}&quot;</span>);</code><span class="d">variables inline</span></div>
+      <div class="row"><code><span class="m">println!</span>(<span class="s">&quot;{:?}&quot;</span>, v);  <span class="m">println!</span>(<span class="s">&quot;{:#?}&quot;</span>, v);</code><span class="d">Debug; pretty multi-line</span></div>
+      <div class="row"><code>{:&gt;<span class="n">8</span>}  {:&lt;<span class="n">8</span>}  {:^<span class="n">8</span>}</code><span class="d">right / left / center in width 8</span></div>
+      <div class="row"><code>{:<span class="n">08.2</span>}  {:+}</code><span class="d">zero-pad, 2 decimals; always show sign</span></div>
+      <div class="row"><code>{:x}  {:<span class="t">X</span>}  {:b}  {:#x}</code><span class="d">hex, HEX, binary, 0x-prefixed</span></div>
+      <div class="row"><code><span class="m">eprintln!</span>(<span class="s">&quot;oops&quot;</span>);</code><span class="d">print to stderr</span></div>
+      <div class="row"><code><span class="m">print!</span>(<span class="s">&quot;no newline&quot;</span>);</code><span class="d">no trailing newline</span></div>
+      <div class="row"><code><span class="m">dbg!</span>(x * <span class="n">2</span>);</code><span class="d">prints file:line, expression and value; returns it</span></div>
+    </section>
+    <section class="card"><h2>Control flow</h2>
+      <div class="row"><code><span class="k">if</span> x &gt; <span class="n">0</span> { a } <span class="k">else</span> <span class="k">if</span> x &lt; <span class="n">0</span> { b } <span class="k">else</span> { c }</code><span class="d">no parentheses needed; braces required</span></div>
+      <div class="row"><code><span class="k">let</span> v = <span class="k">if</span> ok { <span class="n">1</span> } <span class="k">else</span> { <span class="n">0</span> };</code><span class="d">if is an expression</span></div>
+      <div class="row"><code><span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="n">10</span> { }</code><span class="d">0 to 9 (Pascal: 0 to 9)</span></div>
+      <div class="row"><code><span class="k">for</span> i <span class="k">in</span> (<span class="n">1</span>..=<span class="n">5</span>).rev() { }</code><span class="d">5 down to 1 (Pascal: downto)</span></div>
+      <div class="row"><code><span class="k">for</span> x <span class="k">in</span> &amp;v { }  <span class="k">for</span> x <span class="k">in</span> &amp;<span class="k">mut</span> v { }</code><span class="d">loop over items: read / change</span></div>
+      <div class="row"><code><span class="k">while</span> n &lt; <span class="n">10</span> { n += <span class="n">1</span>; }</code><span class="d">while loop</span></div>
+      <div class="row"><code><span class="k">let</span> r = <span class="k">loop</span> { <span class="k">break</span> <span class="n">42</span>; };</code><span class="d">infinite loop; break can return a value</span></div>
+      <div class="row"><code><span class="l">&#x27;outer</span>: <span class="k">for</span> .. { <span class="k">break</span> <span class="l">&#x27;outer</span>; }</code><span class="d">label to break out of nested loops</span></div>
+    </section>
+    <section class="card"><h2>match &amp; patterns</h2>
+      <div class="row wide"><code><span class="k">match</span> n { <span class="n">0</span> =&gt; a, <span class="n">1</span> | <span class="n">2</span> =&gt; b, <span class="n">3</span>..=<span class="n">9</span> =&gt; c, _ =&gt; d }</code><span class="d">literals, or, ranges, catch-all</span></div>
+      <div class="row wide"><code><span class="k">match</span> p { (<span class="n">0</span>, y) =&gt; .., (x, _) <span class="k">if</span> x &gt; <span class="n">5</span> =&gt; .., _ =&gt; .. }</code><span class="d">tuples, ignore, guards</span></div>
+      <div class="row"><code><span class="t">Some</span>(x) =&gt; ..  <span class="t">None</span> =&gt; ..</code><span class="d">unpack Option</span></div>
+      <div class="row"><code><span class="t">Shape</span>::<span class="t">Rect</span> { w, h } =&gt; w * h</code><span class="d">unpack enum fields by name</span></div>
+      <div class="row"><code><span class="k">if</span> <span class="k">let</span> <span class="t">Some</span>(x) = opt { }</code><span class="d">match just one case</span></div>
+      <div class="row"><code><span class="k">let</span> <span class="t">Some</span>(x) = opt <span class="k">else</span> { <span class="k">return</span> };</code><span class="d">unpack or leave</span></div>
+      <div class="row"><code><span class="k">while</span> <span class="k">let</span> <span class="t">Some</span>(top) = stack.pop() { }</code><span class="d">loop while it matches</span></div>
+      <div class="row"><code><span class="m">matches!</span>(c, <span class="s">&#x27;a&#x27;</span>..=<span class="s">&#x27;z&#x27;</span>)</code><span class="d">pattern test → bool</span></div>
+    </section>
+    <section class="card"><h2>Functions &amp; closures</h2>
+      <div class="row"><code><span class="k">fn</span> add(a: <span class="t">i32</span>, b: <span class="t">i32</span>) -&gt; <span class="t">i32</span> { a + b }</code><span class="d">last expression = return value</span></div>
+      <div class="row"><code><span class="k">fn</span> log(msg: &amp;<span class="t">str</span>) { }</code><span class="d">no return value (returns ())</span></div>
+      <div class="row"><code><span class="k">return</span> x;</code><span class="d">early return (Pascal Exit(x))</span></div>
+      <div class="row"><code><span class="k">fn</span> bump(n: &amp;<span class="k">mut</span> <span class="t">i32</span>) { *n += <span class="n">1</span> }</code><span class="d">Pascal var parameter</span></div>
+      <div class="row"><code><span class="k">let</span> sq = |x: <span class="t">i32</span>| x * x;</code><span class="d">closure</span></div>
+      <div class="row"><code><span class="k">let</span> add = <span class="k">move</span> |x| x + offset;</code><span class="d">closure takes ownership of what it uses</span></div>
+      <div class="row wide"><code><span class="k">fn</span> apply(f: <span class="k">impl</span> <span class="t">Fn</span>(<span class="t">i32</span>) -&gt; <span class="t">i32</span>) -&gt; <span class="t">i32</span> { f(<span class="n">1</span>) }</code><span class="d">accept a closure</span></div>
+      <div class="row"><code><span class="t">Fn</span> / <span class="t">FnMut</span> / <span class="t">FnOnce</span></code><span class="d">closure that reads / changes / consumes what it captured</span></div>
+    </section>
+    <section class="card"><h2>Ownership &amp; borrowing (the rules)</h2>
+      <div class="row"><code>each value has <span class="t">ONE</span> owner</code><span class="d">freed when the owner goes out of scope (Drop)</span></div>
+      <div class="row"><code><span class="k">let</span> b = a;</code><span class="d">MOVES a String/Vec/Box: a is unusable after</span></div>
+      <div class="row"><code><span class="k">let</span> b = a.clone();</code><span class="d">explicit deep copy</span></div>
+      <div class="row"><code><span class="t">i32</span>, <span class="t">f64</span>, <span class="t">bool</span>, <span class="t">char</span>, &amp;<span class="t">T</span> are <span class="t">Copy</span></code><span class="d">copied on assignment, never moved</span></div>
+      <div class="row"><code>&amp;x</code><span class="d">shared borrow: read-only, any number at once</span></div>
+      <div class="row"><code>&amp;<span class="k">mut</span> x</code><span class="d">exclusive borrow: read-write, exactly one, no &amp; alongside</span></div>
+      <div class="row"><code>a borrow ends after its last <span class="k">use</span></code><span class="d">not at the end of the block (NLL)</span></div>
+      <div class="row"><code>a reference can<span class="l">&#x27;t</span> outlive its owner</code><span class="d">the compiler checks it (lifetimes)</span></div>
+      <div class="row"><code>take &amp;<span class="t">str</span> / &amp;[<span class="t">T</span>] / &amp;<span class="t">T</span> to read</code><span class="d">&amp;mut T to change, T to consume</span></div>
+    </section>
+    <section class="card"><h2>Structs, enums &amp; impl</h2>
+      <div class="row"><code><span class="k">struct</span> <span class="t">P</span> { name: <span class="t">String</span>, lvl: <span class="t">u32</span> }</code><span class="d">record</span></div>
+      <div class="row"><code><span class="k">struct</span> <span class="t">Meters</span>(<span class="t">f64</span>);</code><span class="d">tuple struct: wraps one value; .0 to read</span></div>
+      <div class="row"><code><span class="k">let</span> p = <span class="t">P</span> { name, lvl: <span class="n">3</span> };</code><span class="d">field shorthand when the variable has the same name</span></div>
+      <div class="row"><code><span class="k">let</span> q = <span class="t">P</span> { lvl: <span class="n">4</span>, ..p };</code><span class="d">copy the rest from p (moves its non-Copy fields)</span></div>
+      <div class="row"><code><span class="k">impl</span> <span class="t">P</span> { <span class="k">fn</span> new() -&gt; <span class="k">Self</span> { .. } }</code><span class="d">associated fn (constructor by convention): P::new()</span></div>
+      <div class="row"><code><span class="k">fn</span> get(&amp;<span class="k">self</span>)  <span class="k">fn</span> set(&amp;<span class="k">mut</span> <span class="k">self</span>)  <span class="k">fn</span> eat(<span class="k">self</span>)</code><span class="d">method receivers: read / change / consume</span></div>
+      <div class="row"><code><span class="k">enum</span> <span class="t">E</span> { <span class="t">A</span>, <span class="t">B</span>(<span class="t">i32</span>), <span class="t">C</span> { x: <span class="t">f64</span> } }</code><span class="d">variants can carry data</span></div>
+      <div class="row wide"><code><span class="a">#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default, PartialOrd, Ord)]</span></code><span class="d">auto-implement common traits</span></div>
+    </section>
+    <section class="card"><h2>Option &amp; Result</h2>
+      <div class="row"><code><span class="t">Option</span>&lt;<span class="t">T</span>&gt; = <span class="t">Some</span>(<span class="t">T</span>) | <span class="t">None</span></code><span class="d">maybe-a-value (no null)</span></div>
+      <div class="row"><code><span class="t">Result</span>&lt;<span class="t">T</span>, <span class="t">E</span>&gt; = <span class="t">Ok</span>(<span class="t">T</span>) | <span class="t">Err</span>(<span class="t">E</span>)</code><span class="d">success or error (no exceptions)</span></div>
+      <div class="row"><code>x?</code><span class="d">on None/Err: return it from this fn; else unwrap</span></div>
+      <div class="row"><code>opt.unwrap_or(<span class="n">0</span>)  opt.unwrap_or_default()</code><span class="d">fallback value</span></div>
+      <div class="row"><code>opt.map(|v| v * <span class="n">2</span>)  opt.and_then(f)</code><span class="d">transform if present</span></div>
+      <div class="row"><code>opt.ok_or(<span class="s">&quot;missing&quot;</span>)?</code><span class="d">Option → Result</span></div>
+      <div class="row"><code>res.ok()  res.is_ok()  res.is_err()</code><span class="d">Result → Option / test</span></div>
+      <div class="row"><code>res.map_err(|e| e.to_string())?</code><span class="d">convert the error type</span></div>
+      <div class="row"><code>.unwrap()  .expect(<span class="s">&quot;why&quot;</span>)</code><span class="d">crash on None/Err; tests and prototypes only</span></div>
+      <div class="row"><code><span class="k">fn</span> main() -&gt; <span class="t">Result</span>&lt;(), <span class="t">Box</span>&lt;<span class="k">dyn</span> <span class="t">Error</span>&gt;&gt;</code><span class="d">let main use ? too</span></div>
+    </section>
+    <section class="card"><h2>Collections</h2>
+      <div class="row"><code><span class="k">let</span> <span class="k">mut</span> v = <span class="m">vec!</span>[<span class="n">1</span>, <span class="n">2</span>];  v.push(<span class="n">3</span>);  v.pop();</code><span class="d">Vec: growable list (Pascal array of)</span></div>
+      <div class="row"><code>v.len()  v[<span class="n">0</span>]  v.get(<span class="n">9</span>)  v.first()  v.last()</code><span class="d">v[9] panics; get(9) returns None</span></div>
+      <div class="row wide"><code>v.insert(<span class="n">0</span>, x)  v.remove(<span class="n">0</span>)  v.retain(|x| *x &gt; <span class="n">0</span>)</code><span class="d">edit in place</span></div>
+      <div class="row"><code>v.sort()  v.sort_by_key(|p| p.lvl)  v.dedup()</code><span class="d">sorting (dedup removes adjacent dupes)</span></div>
+      <div class="row"><code>v.contains(&amp;<span class="n">3</span>)  v.iter().position(|x| *x == <span class="n">3</span>)</code><span class="d">search</span></div>
+      <div class="row"><code><span class="k">let</span> <span class="k">mut</span> m = <span class="t">HashMap</span>::new();  m.insert(<span class="s">&quot;k&quot;</span>, <span class="n">1</span>);</code><span class="d">map (use std::collections::HashMap)</span></div>
+      <div class="row wide"><code>m.get(<span class="s">&quot;k&quot;</span>)  m[<span class="s">&quot;k&quot;</span>]  m.contains_key(<span class="s">&quot;k&quot;</span>)  m.remove(<span class="s">&quot;k&quot;</span>)</code><span class="d">lookups</span></div>
+      <div class="row"><code>*m.entry(k).or_insert(<span class="n">0</span>) += <span class="n">1</span>;</code><span class="d">count / upsert pattern</span></div>
+      <div class="row"><code><span class="k">for</span> (k, v) <span class="k">in</span> &amp;m { }</code><span class="d">iterate (HashMap order is random)</span></div>
+      <div class="row"><code><span class="t">BTreeMap</span>  <span class="t">HashSet</span>  <span class="t">BTreeSet</span>  <span class="t">VecDeque</span></code><span class="d">sorted map, set, sorted set, double-ended queue</span></div>
+    </section>
+    <section class="card"><h2>Iterators</h2>
+      <div class="row"><code>v.iter()  v.iter_mut()  v.into_iter()</code><span class="d">borrow items / change items / take ownership</span></div>
+      <div class="row wide"><code>.map(|x| ..)  .filter(|x| ..)  .filter_map(|x| ..)</code><span class="d">transform, keep, both at once</span></div>
+      <div class="row wide"><code>.enumerate()  .zip(other)  .rev()  .skip(n)  .take(n)</code><span class="d">index pairs, pair up, reverse, slice</span></div>
+      <div class="row wide"><code>.chain(other)  .flat_map(f)  .windows(<span class="n">2</span>)  .chunks(<span class="n">3</span>)</code><span class="d">join, flatten, sliding pairs, groups</span></div>
+      <div class="row wide"><code>.sum::&lt;<span class="t">i32</span>&gt;()  .count()  .min()  .max()  .max_by_key(f)</code><span class="d">reduce to one value</span></div>
+      <div class="row"><code>.any(|x| ..)  .all(|x| ..)  .find(|x| ..)</code><span class="d">search (stops early)</span></div>
+      <div class="row"><code>.fold(<span class="n">0</span>, |acc, x| acc + x)</code><span class="d">general reduce (JS reduce)</span></div>
+      <div class="row wide"><code>.collect::&lt;<span class="t">Vec</span>&lt;_&gt;&gt;()  .collect::&lt;<span class="t">String</span>&gt;()  .collect::&lt;<span class="t">HashMap</span>&lt;_, _&gt;&gt;()</code><span class="d">build a collection</span></div>
+      <div class="row"><code>.copied()  .cloned()</code><span class="d">turn &amp;T items into T</span></div>
+      <div class="row wide"><code>nothing runs until a consumer (sum, collect, <span class="k">for</span>…)</code><span class="d">iterators are lazy</span></div>
+    </section>
+    <section class="card"><h2>Traits &amp; generics</h2>
+      <div class="row"><code><span class="k">trait</span> <span class="t">Area</span> { <span class="k">fn</span> area(&amp;<span class="k">self</span>) -&gt; <span class="t">f64</span>; }</code><span class="d">interface / contract</span></div>
+      <div class="row wide"><code><span class="k">impl</span> <span class="t">Area</span> <span class="k">for</span> <span class="t">Circle</span> { <span class="k">fn</span> area(&amp;<span class="k">self</span>) -&gt; <span class="t">f64</span> { .. } }</code><span class="d">implement it for a type</span></div>
+      <div class="row"><code><span class="k">fn</span> show(x: &amp;<span class="k">impl</span> <span class="t">Display</span>)</code><span class="d">accept any type with the trait</span></div>
+      <div class="row"><code><span class="k">fn</span> big&lt;<span class="t">T</span>: <span class="t">PartialOrd</span> + <span class="t">Copy</span>&gt;(a: <span class="t">T</span>, b: <span class="t">T</span>) -&gt; <span class="t">T</span></code><span class="d">generic with trait bounds</span></div>
+      <div class="row"><code><span class="k">where</span> <span class="t">T</span>: <span class="t">Clone</span> + <span class="t">Debug</span></code><span class="d">bounds written after the signature</span></div>
+      <div class="row"><code><span class="t">Vec</span>&lt;<span class="t">Box</span>&lt;<span class="k">dyn</span> <span class="t">Area</span>&gt;&gt;</code><span class="d">mixed types behind one trait (runtime dispatch)</span></div>
+      <div class="row"><code><span class="k">impl</span> fmt::<span class="t">Display</span> <span class="k">for</span> <span class="t">P</span> { <span class="k">fn</span> fmt(..) }</code><span class="d">make {} work (gives .to_string())</span></div>
+      <div class="row"><code><span class="k">impl</span> <span class="t">From</span>&lt;io::<span class="t">Error</span>&gt; <span class="k">for</span> <span class="t">MyErr</span></code><span class="d">lets ? convert errors automatically</span></div>
+      <div class="row wide"><code><span class="t">Default</span>, <span class="t">Clone</span>, <span class="t">Debug</span>, <span class="t">PartialEq</span>, <span class="t">Iterator</span>, <span class="t">Drop</span></code><span class="d">the std traits you&#x27;ll implement most</span></div>
+    </section>
+    <section class="card"><h2>Smart pointers &amp; concurrency</h2>
+      <div class="row"><code><span class="t">Box</span>&lt;<span class="t">T</span>&gt;</code><span class="d">owned heap pointer (recursive types, dyn Trait)</span></div>
+      <div class="row"><code><span class="t">Rc</span>&lt;<span class="t">T</span>&gt;  <span class="t">Rc</span>::clone(&amp;rc)</code><span class="d">shared ownership, one thread (refcounted)</span></div>
+      <div class="row"><code><span class="t">RefCell</span>&lt;<span class="t">T</span>&gt;  .borrow()  .borrow_mut()</code><span class="d">borrow rules checked at runtime</span></div>
+      <div class="row"><code><span class="t">Arc</span>&lt;<span class="t">T</span>&gt;</code><span class="d">Rc that is safe across threads</span></div>
+      <div class="row"><code><span class="t">Mutex</span>&lt;<span class="t">T</span>&gt;  m.lock().unwrap()</code><span class="d">one thread at a time; unlocks when the guard drops</span></div>
+      <div class="row"><code>thread::spawn(<span class="k">move</span> || { .. }).join()</code><span class="d">start a thread, wait for it</span></div>
+      <div class="row"><code><span class="k">let</span> (tx, rx) = mpsc::channel();</code><span class="d">send values between threads</span></div>
+      <div class="row"><code><span class="t">Rc</span>&lt;<span class="t">RefCell</span>&lt;<span class="t">T</span>&gt;&gt; / <span class="t">Arc</span>&lt;<span class="t">Mutex</span>&lt;<span class="t">T</span>&gt;&gt;</code><span class="d">the two &quot;shared + changeable&quot; combos</span></div>
+    </section>
+    <section class="card"><h2>Modules &amp; crates</h2>
+      <div class="row"><code><span class="k">mod</span> net;</code><span class="d">load src/net.rs (or src/net/mod.rs)</span></div>
+      <div class="row"><code><span class="k">pub</span> <span class="k">fn</span>  <span class="k">pub</span> <span class="k">struct</span>  <span class="k">pub</span> field</code><span class="d">everything is private unless pub</span></div>
+      <div class="row"><code><span class="k">use</span> std::collections::<span class="t">HashMap</span>;</code><span class="d">bring a name into scope</span></div>
+      <div class="row"><code><span class="k">use</span> <span class="k">crate</span>::net::ping;  <span class="k">use</span> <span class="k">super</span>::*;</code><span class="d">paths from crate root / parent module</span></div>
+      <div class="row"><code>serde  anyhow  clap  tokio  reqwest  regex</code><span class="d">go-to crates: JSON, errors, CLI args, async, HTTP, regex</span></div>
+    </section>
+    <section class="card pascal"><h2>pascal → rust</h2>
+      <div class="row"><code><span class="k">var</span> x: <span class="t">Int32</span> := <span class="n">5</span>;</code><code><span class="k">let</span> <span class="k">mut</span> x: <span class="t">i32</span> = <span class="n">5</span>;</code></div>
+      <div class="row"><code><span class="k">const</span> MAX = <span class="n">10</span>;</code><code><span class="k">const</span> <span class="t">MAX</span>: <span class="t">i32</span> = <span class="n">10</span>;</code></div>
+      <div class="row"><code>WriteLn(<span class="s">&#x27;hp=&#x27;</span>, hp);</code><code><span class="m">println!</span>(<span class="s">&quot;hp={hp}&quot;</span>);</code></div>
+      <div class="row"><code>Format(<span class="s">&#x27;%d %s&#x27;</span>, [n, s])</code><code><span class="m">format!</span>(<span class="s">&quot;{n} {s}&quot;</span>)</code></div>
+      <div class="row"><code>x <span class="k">div</span> y   x <span class="k">mod</span> y</code><code>x / y   x % y</code></div>
+      <div class="row"><code>Inc(n);  n += <span class="n">1</span>;</code><code>n += <span class="n">1</span>;</code></div>
+      <div class="row"><code>ToStr(n)  StrToInt(s)</code><code>n.to_string()  s.parse::&lt;<span class="t">i32</span>&gt;()?</code></div>
+      <div class="row"><code>Length(s)  Copy(s, <span class="n">1</span>, <span class="n">3</span>)</code><code>s.len()  &amp;s[<span class="n">0</span>..<span class="n">3</span>]</code></div>
+      <div class="row"><code><span class="k">if</span> a <span class="k">then</span> b <span class="k">else</span> c;</code><code><span class="k">if</span> a { b } <span class="k">else</span> { c }</code></div>
+      <div class="row"><code><span class="k">for</span> i := <span class="n">0</span> <span class="k">to</span> <span class="n">9</span> <span class="k">do</span></code><code><span class="k">for</span> i <span class="k">in</span> <span class="n">0</span>..<span class="n">10</span> {</code></div>
+      <div class="row"><code><span class="k">for</span> i := <span class="n">9</span> <span class="k">downto</span> <span class="n">0</span> <span class="k">do</span></code><code><span class="k">for</span> i <span class="k">in</span> (<span class="n">0</span>..<span class="n">10</span>).rev() {</code></div>
+      <div class="row"><code><span class="k">for</span> x <span class="k">in</span> arr <span class="k">do</span></code><code><span class="k">for</span> x <span class="k">in</span> &amp;arr {</code></div>
+      <div class="row"><code><span class="k">repeat</span> .. <span class="k">until</span> done;</code><code><span class="k">loop</span> { ..; <span class="k">if</span> done { <span class="k">break</span>; } }</code></div>
+      <div class="row"><code><span class="k">case</span> x <span class="k">of</span> <span class="n">1</span>: ..; <span class="n">2</span>, <span class="n">3</span>: ..; <span class="k">else</span> ..; <span class="k">end</span>;</code><code><span class="k">match</span> x { <span class="n">1</span> =&gt; .., <span class="n">2</span> | <span class="n">3</span> =&gt; .., _ =&gt; .. }</code></div>
+      <div class="row"><code><span class="k">function</span> F(a: <span class="t">Int32</span>): <span class="t">Int32</span>; <span class="k">begin</span> <span class="k">Result</span> := a; <span class="k">end</span>;</code><code><span class="k">fn</span> f(a: <span class="t">i32</span>) -&gt; <span class="t">i32</span> { a }</code></div>
+      <div class="row"><code><span class="k">Exit</span>(x);</code><code><span class="k">return</span> x;</code></div>
+      <div class="row"><code><span class="k">procedure</span> P(<span class="k">var</span> n: <span class="t">Int32</span>);</code><code><span class="k">fn</span> p(n: &amp;<span class="k">mut</span> <span class="t">i32</span>)</code></div>
+      <div class="row"><code><span class="k">procedure</span> P(<span class="k">const</span> s: <span class="t">String</span>);</code><code><span class="k">fn</span> p(s: &amp;<span class="t">str</span>)</code></div>
+      <div class="row"><code><span class="k">out</span> q, r: <span class="t">Int32</span></code><code>-&gt; (<span class="t">i32</span>, <span class="t">i32</span>)</code></div>
+      <div class="row"><code><span class="k">type</span> <span class="t">TP</span> = <span class="k">record</span> X, Y: <span class="t">Int32</span>; <span class="k">end</span>;</code><code><span class="k">struct</span> <span class="t">P</span> { x: <span class="t">i32</span>, y: <span class="t">i32</span> }</code></div>
+      <div class="row"><code><span class="k">function</span> <span class="t">TP</span>.Sum(): <span class="t">Int32</span>;</code><code><span class="k">impl</span> <span class="t">P</span> { <span class="k">fn</span> sum(&amp;<span class="k">self</span>) -&gt; <span class="t">i32</span> { .. } }</code></div>
+      <div class="row"><code><span class="k">type</span> E = <span class="k">enum</span>(A, B);</code><code><span class="k">enum</span> <span class="t">E</span> { <span class="t">A</span>, <span class="t">B</span> }</code></div>
+      <div class="row"><code><span class="k">array</span> <span class="k">of</span> <span class="t">Int32</span>;  arr += <span class="n">4</span>;</code><code><span class="t">Vec</span>&lt;<span class="t">i32</span>&gt;;  v.push(<span class="n">4</span>);</code></div>
+      <div class="row"><code>High(arr)  Length(arr)</code><code>v.len() - <span class="n">1</span>  v.len()</code></div>
+      <div class="row"><code><span class="t">TStringMap</span>&lt;<span class="t">Int32</span>&gt;</code><code><span class="t">HashMap</span>&lt;<span class="t">String</span>, <span class="t">i32</span>&gt;</code></div>
+      <div class="row"><code><span class="k">nil</span> / -<span class="n">1</span> sentinel</code><code><span class="t">Option</span>&lt;<span class="t">T</span>&gt;: <span class="t">None</span></code></div>
+      <div class="row"><code><span class="k">try</span> .. <span class="k">except</span> .. <span class="k">end</span>;</code><code><span class="k">match</span> r { <span class="t">Ok</span>(v) =&gt; .., <span class="t">Err</span>(e) =&gt; .. }</code></div>
+      <div class="row"><code><span class="k">raise</span> <span class="s">&#x27;msg&#x27;</span>;</code><code><span class="k">return</span> <span class="t">Err</span>(<span class="t">MyError</span>::..);</code></div>
+      <div class="row"><code><span class="k">try</span> .. <span class="k">finally</span> .. <span class="k">end</span>;</code><code><span class="t">Drop</span>: automatic at end of scope</code></div>
+      <div class="row"><code>New(p); p^ := <span class="n">5</span>; Dispose(p);</code><code><span class="k">let</span> p = <span class="t">Box</span>::new(<span class="n">5</span>); <span class="c">// freed automatically</span></code></div>
+      <div class="row"><code>@Func  (<span class="k">function</span> <span class="t">pointer</span>)</code><code>func  or a closure |x| ...</code></div>
+      <div class="row"><code><span class="c">{$IFDEF X}</span> .. <span class="c">{$ENDIF}</span></code><code><span class="a">#[cfg(feature = &quot;x&quot;)]</span></code></div>
+      <div class="row"><code><span class="c">{$I lib.inc}</span></code><code><span class="k">mod</span> lib;  <span class="k">use</span> lib::*;</code></div>
+    </section>
+    <section class="card err"><h2>compiler errors you'll meet</h2>
+      <div class="row"><b>E0382</b><span>use of moved value <span class="d">→ borrow with &amp; instead, or .clone()</span></span></div>
+      <div class="row"><b>E0499</b><span>two &amp;mut borrows at once <span class="d">→ finish with one before starting the other</span></span></div>
+      <div class="row"><b>E0502</b><span>&amp; and &amp;mut at the same time <span class="d">→ copy the value out, or reorder so borrows don&#x27;t overlap</span></span></div>
+      <div class="row"><b>E0505</b><span>move while borrowed <span class="d">→ end the borrow (last use) before moving</span></span></div>
+      <div class="row"><b>E0506</b><span>assign to a borrowed value <span class="d">→ same: let the borrow end first</span></span></div>
+      <div class="row"><b>E0384</b><span>assign twice to immutable variable <span class="d">→ let mut</span></span></div>
+      <div class="row"><b>E0308</b><span>mismatched types <span class="d">→ check for a stray ; on the return line, or add <code>as</code></span></span></div>
+      <div class="row"><b>E0004</b><span>non-exhaustive match <span class="d">→ add the missing arms, or <code>_ =&gt;</code></span></span></div>
+      <div class="row"><b>E0106</b><span>missing lifetime specifier <span class="d">→ add &lt;&#x27;a&gt;, or return an owned String</span></span></div>
+      <div class="row"><b>E0597</b><span>borrowed value does not live long enough <span class="d">→ keep the owner alive longer, or return owned data</span></span></div>
+      <div class="row"><b>E0277</b><span>trait bound not satisfied <span class="d">→ derive or implement the trait (often Debug, Clone, Display)</span></span></div>
+      <div class="row"><b>E0425</b><span>cannot find value <span class="d">→ typo, or a missing <code>use</code></span></span></div>
+      <div class="row"><b>E0599</b><span>no method found <span class="d">→ missing <code>use</code> for the trait, or wrong type</span></span></div>
+    </section>
+  </div>
+  <p class="src">go deeper: <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener noreferrer">The Rust Book</a> <a href="https://doc.rust-lang.org/rust-by-example/" target="_blank" rel="noopener noreferrer">Rust by Example</a> <a href="https://doc.rust-lang.org/std/" target="_blank" rel="noopener noreferrer">Standard library docs</a> <a href="https://doc.rust-lang.org/error_codes/error-index.html" target="_blank" rel="noopener noreferrer">Compiler error index</a> <a href="https://cheats.rs/" target="_blank" rel="noopener noreferrer">cheats.rs (the dense, complete one)</a> <a href="https://play.rust-lang.org/" target="_blank" rel="noopener noreferrer">Rust Playground</a> <a href="https://github.com/rust-lang/rustlings" target="_blank" rel="noopener noreferrer">Rustlings exercises</a></p>
+</main>
+</body>
+</html>
