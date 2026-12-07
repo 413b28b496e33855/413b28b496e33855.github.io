@@ -56,9 +56,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->5 days, 50 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->6 days, 60 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-07">
+  <h2><a href="#2026-12-07">2026-12-07</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.raspberrypi.com/news/suspend-to-ram-comes-to-raspberry-pi-5/" rel="noopener noreferrer">Raspberry Pi 5, CM5 and Pi 500 get a preview of suspend to RAM, idling at roughly 230-370 mW</a></h3>
+      <p class="src">Raspberry Pi · 2026-12-07</p>
+      <p>Raspberry Pi has released a preview of suspend to RAM for the Raspberry Pi 5, Compute Module 5, Pi 500 and Pi 500+, keeping only memory powered so the system resumes in a second or two. The company says it measures 230-370 mW in suspend, with typical mains draw around 450 mW. It requires the latest 64-bit Raspberry Pi OS, a full bootloader rewrite via the recovery image, and beta software enabled in <code>raspi-config</code>; then <code>systemctl suspend</code> works. Wake sources include the power button, the RTC, and HDMI CEC or hot plug.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/06/sdr-software-running-on-a-microcontroller/" rel="noopener noreferrer">An ESP32-P4 touchscreen panel runs a full SDR waterfall and demodulator stack with an RTL-SDR or ESP32-C5 front end</a></h3>
+      <p class="src">Hackaday · 2026-12-06</p>
+      <p>Hackaday highlights a project that runs software-defined radio signal processing and demodulation on a Waveshare ESP32-P4 touchscreen panel. The P4 needs an external radio and works with a Nooelec RTL-SDR or an ESP32-C5 running suitable SDR firmware. According to the write-up, it offers a waterfall display, analogue demodulators and built-in decoders for digital transmissions, plus an interface for AI agents and a 3D-printable enclosure.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13030" rel="noopener noreferrer">llama.cpp adds native FP8 (F8_E4M3) Metal kernels, letting NVFP4/FP8 models run fully on Apple GPUs</a></h3>
+      <p class="src">GitHub (ggml-org/llama.cpp) · 2026-12-06</p>
+      <p>llama.cpp build b13030 adds F8_E4M3 dequantization and Metal kernels for matrix multiplication, row lookup, copy, add and flash attention. The release notes say this lets Qwen3.8-27B-NVFP4 run fully on Metal, cutting graph splits from 290 to 2, raising prompt processing from 4.5 to about 340 tokens/s and generation from about 3 to about 25 tokens/s. The developers report the tuned F8 mat-vec path is faster than Q8_0 at single-token decode.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://simonwillison.net/2026/Dec/5/datasette-agent/" rel="noopener noreferrer">Datasette Agent, an AI assistant for exploring SQLite databases, opens a public preview instance</a></h3>
+      <p class="src">Simon Willison&#x27;s Weblog · 2026-12-05</p>
+      <p>Simon Willison published a video introduction to Datasette Agent, an AI assistant for Datasette that helps analyze and explore data held in SQLite. The demo shows its integration with Datasette Charts, including asking the agent to annotate a chart to explain a gap in the data. Willison says anyone can try it on the agent.datasette.io preview instance, where GitHub sign-in exists only to discourage abuse.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/microsoft-warns-of-exploited-exchange-zero-day/" rel="noopener noreferrer">Microsoft warns of an exploited, unpatched Exchange Server zero-day (CVE-2026-145693) triggered via OWA</a></h3>
+      <p class="src">SecurityWeek · 2026-12-07</p>
+      <p>Microsoft says attackers are exploiting CVE-2026-145693 (CVSS 9.3), an unauthenticated Exchange Server spoofing flaw in which a crafted email can run JavaScript when opened in Outlook Web Access. All on-premises Exchange Server SE deployments are affected, and the unsupported Exchange 2016 and 2019 will stay vulnerable; Exchange Online is not affected. No patch exists yet, but Microsoft says the May mitigation for CVE-2026-42897 also covers this flaw and is being re-enabled via the Emergency Mitigation Service or EOMT.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/" rel="noopener noreferrer">CISA adds exploited Azure API Management flaw CVE-2026-139934 to KEV; Microsoft urges secret rotation</a></h3>
+      <p class="src">SecurityWeek · 2026-12-07</p>
+      <p>CISA has added CVE-2026-139934 (CVSS 9.8), an incorrect-authorization flaw in Azure API Management Classic tiers, to its Known Exploited Vulnerabilities catalog. Microsoft says an unauthenticated attacker could perform admin operations including secrets management; it fixed the issue on November 19 after Norwegian energy firms were targeted, but only assigned a CVE on December 3. Microsoft says the fix does not invalidate exposed credentials, so APIM and referenced Key Vault secrets should be rotated, and a researcher advises disabling the legacy management API.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://9to5linux.com/parrot-os-7-5-security-focused-distro-released-with-hyprland-edition" rel="noopener noreferrer">Parrot OS 7.5 adds a Hyprland edition, makes Zed the default editor and moves to deb822 repos</a></h3>
+      <p class="src">9to5Linux · 2026-12-05</p>
+      <p>Parrot OS 7.5, the fifth update in the Debian-based security distro's 7.0 series, runs Linux kernel 7.2 and adds a Hyprland spin with Kitty, Zed and Neovim. According to 9to5Linux, Zed replaces VSCodium as the default editor in the Home and Security editions, and repository configuration moves to the deb822 format. Updated tools include Metasploit 6.5.8 and Burp Suite 2026.11.3, with rustscan and sliver newly added, and the kernel gains drivers for several Realtek USB Wi-Fi chipsets.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-nasa-unveil-images-wide-eyed.html" rel="noopener noreferrer">NASA releases the first images from the Nancy Grace Roman Space Telescope</a></h3>
+      <p class="src">Phys.org (AFP) · 2026-12-07</p>
+      <p>NASA is releasing the first images from the Nancy Grace Roman Space Telescope on Monday, according to AFP. Roman launched on Aug. 30 on a Falcon Heavy, took three months to reach Lagrange Point 2 and has been in commissioning. Its field of view is more than 100 times that of Hubble, and its surveys aim to study dark energy and dark matter and find thousands of exoplanets and tens of thousands of supernovae. NASA is also inviting the public to claim a pixel of the first images.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-webb-hot-jupiters-swallowed-asteroid.html" rel="noopener noreferrer">Webb spectra suggest hot Jupiters gathered most heavy elements from asteroid-like solids as they formed</a></h3>
+      <p class="src">Phys.org (Max Planck Society) · 2026-12-07</p>
+      <p>A team co-led by Eva-Maria Ahrer of the Max Planck Institute for Astronomy compared JWST transmission spectra of seven hot Jupiters to test how these giant planets migrated close to their stars. The researchers say the atmospheric carbon-to-oxygen ratios point to heavy elements picked up from solid, asteroid-like material. They report that uncertainties are still too large to confirm a difference between planets on aligned and misaligned orbits. The results appear in two papers in Monthly Notices of the Royal Astronomical Society.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://abcnews.com/International/wireStory/israeli-opposition-leader-gadi-eisenkot-formed-new-government-138700480" rel="noopener noreferrer">Israeli opposition leader Gadi Eisenkot says he has formed a government to replace Netanyahu's</a></h3>
+      <p class="src">Associated Press (via ABC News) · 2026-12-06</p>
+      <p>Gadi Eisenkot said Sunday, shortly before a midnight deadline, that he has formed an 'emergency government' and informed President Isaac Herzog, a step toward unseating Benjamin Netanyahu, AP reports. The Knesset must vote on the government within seven days, and his wording suggested reliance on outside support from Arab-led parties. As of midday Sunday he had deals with partners holding 47 seats, short of the 61 needed. Netanyahu responded on X: 'We don't resign, we fight.'</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-06">
   <h2><a href="#2026-12-06">2026-12-06</a></h2>
   <ol>
