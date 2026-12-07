@@ -21,7 +21,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Genuine Espressif baseline when you need Bluetooth Classic (A2DP, SPP) or the DAC",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Generic ESP32 DevKit V1 clone (ESP-WROOM-32, 30/38-pin)",
@@ -38,14 +41,17 @@
   "form_factor": "Header dev board; the 30-pin version fits one breadboard with one free row",
   "power": "5 V USB; deep sleep often mA-level because of the LDO and power LED (unverified)",
   "software": "Arduino-ESP32, ESP-IDF, MicroPython, ESPHome, WLED, Rust",
-  "price_usd": 9.99,
+  "price_usd": null,
   "price_note": "Amazon (HiLetgo) $9.99 single board, read from product page, Dec 2026; multi-packs cost less per board",
   "manufacturer_url": "https://www.espressif.com/en/products/socs/esp32",
-  "retailer_url": "https://www.amazon.com/dp/B0718T232Z",
-  "retailer_name": "Amazon (HiLetgo)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Cheap bulk builds such as WLED, ESPHome sensors and Marauder-style tools",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 9.99,
+  "amazon_url": "https://www.amazon.com/dp/B0718T232Z",
+  "amazon_seller": "HiLetgo"
  },
  {
   "name": "ESP32-DevKitC-VIE (ESP32-WROVER-IE)",
@@ -69,7 +75,10 @@
   "retailer_name": "DigiKey",
   "retailer_verified": true,
   "best_for": "Classic ESP32 projects that need PSRAM (audio, larger buffers, LVGL) plus Bluetooth Classic",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Freenove ESP32-WROVER CAM Board",
@@ -87,13 +96,16 @@
   "power": "5 V USB; not found",
   "software": "Arduino and MicroPython (Freenove tutorials), ESP-IDF",
   "price_usd": 18.99,
-  "price_note": "Freenove store $18.99 (FNK0060 kit with 1 GB card), read from product page, Dec 2026",
+  "price_note": "Amazon $17.95 (kit with 1 GB card), sold by Freenove, in stock; Freenove store $18.99 (FNK0060 kit with 1 GB card); Dec 2026",
   "manufacturer_url": "https://github.com/Freenove/Freenove_ESP32_WROVER_Board",
   "retailer_url": "https://store.freenove.com/products/fnk0060",
   "retailer_name": "Freenove Store",
   "retailer_verified": true,
   "best_for": "Camera projects that are easier to program than an ESP32-CAM, with good tutorials",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 17.95,
+  "amazon_url": "https://www.amazon.com/dp/B0CJJHXD1W",
+  "amazon_seller": "Freenove"
  },
  {
   "name": "LOLIN (Wemos) S2 Mini",
@@ -110,14 +122,17 @@
   "form_factor": "D1-mini-shield compatible, through-hole headers",
   "power": "5 V via USB-C, 3.3 V logic; board deep-sleep figure not published (ME6211 500 mA LDO unverified)",
   "software": "MicroPython (factory default), Arduino, CircuitPython, ESP-IDF",
-  "price_usd": 5.16,
+  "price_usd": null,
   "price_note": "Amazon (HiLetgo) 3-pack $15.49 (about $5.16 each), read from product page, Dec 2026",
   "manufacturer_url": "https://www.wemos.cc/en/latest/s2/s2_mini.html",
-  "retailer_url": "https://www.amazon.com/dp/B0B291LZ99",
-  "retailer_name": "Amazon (HiLetgo)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Cheap native-USB HID devices such as macro pads and BadUSB-style tools, and Wi-Fi-only sensors",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 5.16,
+  "amazon_url": "https://www.amazon.com/dp/B0B291LZ99",
+  "amazon_seller": "HiLetgo"
  },
  {
   "name": "ESP32-S3-DevKitC-1",
@@ -141,7 +156,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "General-purpose workhorse for USB devices, displays, cameras, TinyML and voice",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "ESP32-C3-DevKitM-1",
@@ -165,7 +183,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Learning embedded Rust, and low-cost BLE + Wi-Fi nodes",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "ESP32-C3 SuperMini",
@@ -182,14 +203,17 @@
   "form_factor": "Thumb-sized with two 8-pin rows; breadboard friendly",
   "power": "Deep sleep about 43 µA with the power LED removed (community measurement, unverified)",
   "software": "Arduino, ESP-IDF, MicroPython, ESPHome, Rust",
-  "price_usd": 3.4,
+  "price_usd": null,
   "price_note": "Amazon (QIQIAZI) 5-pack $16.99 (about $3.40 each), approx., from search listing, Dec 2026",
   "manufacturer_url": "https://www.espressif.com/en/products/socs/esp32-c3",
-  "retailer_url": "https://www.amazon.com/dp/B0H7HQ9QNQ",
-  "retailer_name": "Amazon (QIQIAZI)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Cheapest tiny Wi-Fi/BLE node for ESPHome sensors and wearables; weak antenna",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 3.4,
+  "amazon_url": "https://www.amazon.com/dp/B0H7HQ9QNQ",
+  "amazon_seller": "QIQIAZI"
  },
  {
   "name": "ESP32-C6-DevKitC-1",
@@ -213,7 +237,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Matter/Thread/Zigbee smart-home devices with Wi-Fi 6. Note: Meshtastic docs say BLE is unsupported on C6.",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "ESP32-H2-DevKitM-1",
@@ -237,7 +264,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Battery Thread/Zigbee end devices, or a Thread radio co-processor (RCP) for a border router",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "ESP32-C5-DevKitC-1",
@@ -261,7 +291,10 @@
   "retailer_name": "DigiKey",
   "retailer_verified": true,
   "best_for": "Dual-band 2.4 + 5 GHz Wi-Fi 6 projects, Wi-Fi research tools, and congested 2.4 GHz environments",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "ESP32-P4-Function-EV-Board",
@@ -285,7 +318,10 @@
   "retailer_name": "DigiKey",
   "retailer_verified": false,
   "best_for": "Touchscreen HMIs, video doorbells and camera/H.264 projects; the most powerful ESP chip",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Waveshare ESP32-P4-NANO",
@@ -303,13 +339,16 @@
   "power": "5 V via USB-C or 5 V header, or PoE with the optional module",
   "software": "ESP-IDF (recommended by Waveshare), Arduino-ESP32 3.x (limited), MicroPython (unverified)",
   "price_usd": 18.99,
-  "price_note": "Waveshare $18.99 for the bare board, approx., from search listing, Dec 2026; kits up to $86.99",
+  "price_note": "Amazon $29.99, sold by waveshare, in stock; Waveshare $18.99 for the bare board, approx., from search listing, Dec 2026; kits up to $86.99",
   "manufacturer_url": "https://docs.waveshare.com/ESP32-P4-NANO",
   "retailer_url": "https://www.waveshare.com/esp32-p4-nano.htm",
   "retailer_name": "Waveshare",
   "retailer_verified": true,
   "best_for": "Cheapest way into the ESP32-P4: Ethernet/PoE cameras, displays, edge AI",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 29.99,
+  "amazon_url": "https://www.amazon.com/dp/B0DKT7FXK4",
+  "amazon_seller": "waveshare"
  },
  {
   "name": "NodeMCU ESP8266 (ESP-12E, CP2102)",
@@ -326,14 +365,17 @@
   "form_factor": "Breadboard dev board (the wider v3 'LoLin' variant leaves few free breadboard rows)",
   "power": "Deep sleep needs GPIO16 wired to RST; board LDO/USB chip raise idle current",
   "software": "Arduino (ESP8266 core), MicroPython, NodeMCU Lua, ESPHome, Tasmota",
-  "price_usd": 6.35,
+  "price_usd": null,
   "price_note": "Amazon US, approx. $12.69 per 2-pack (~$6.35 each), Dec 2026",
   "manufacturer_url": "https://www.espressif.com/en/products/socs/esp8266",
-  "retailer_url": "https://www.amazon.com/dp/B010N1SPRK",
-  "retailer_name": "Amazon (HiLetgo, 2-pack)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Legacy Tasmota/ESPHome devices only; pick an ESP32-C3 for new builds",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 6.35,
+  "amazon_url": "https://www.amazon.com/dp/B010N1SPRK",
+  "amazon_seller": "HiLetgo, 2-pack"
  },
  {
   "name": "Wemos D1 Mini (ESP8266) and clones",
@@ -350,14 +392,17 @@
   "form_factor": "Mini board with stackable shields, breadboard friendly",
   "power": "Deep sleep needs D0 wired to RST",
   "software": "Arduino ESP8266, MicroPython, ESPHome, Tasmota, WLED (legacy)",
-  "price_usd": 2.94,
+  "price_usd": null,
   "price_note": "Amazon US, ACEIRMC 5-pack $14.69 (~$2.94 each), Dec 2026",
   "manufacturer_url": "https://www.wemos.cc/en/latest/d1/d1_mini.html",
-  "retailer_url": "https://www.amazon.com/dp/B081PX9YFV",
-  "retailer_name": "Amazon (ACEIRMC)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Ultra-cheap legacy Wi-Fi nodes; the shield ecosystem fits the LOLIN S2/C3 Mini too",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 2.94,
+  "amazon_url": "https://www.amazon.com/dp/B081PX9YFV",
+  "amazon_seller": "ACEIRMC"
  },
  {
   "name": "Seeed Studio XIAO ESP32-S3",
@@ -375,13 +420,16 @@
   "power": "Deep sleep 14 µA; modem-sleep 27 mA; Wi-Fi active about 100 mA",
   "software": "Arduino, ESP-IDF, MicroPython, CircuitPython, ESPHome",
   "price_usd": 7.49,
-  "price_note": "Seeed Studio, approx. $7.49 (pre-soldered $8.49), Dec 2026",
+  "price_note": "Amazon $16.99, sold by Seeed Studio Official; Seeed Studio, approx. $7.49 (pre-soldered $8.49), Dec 2026",
   "manufacturer_url": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/",
   "retailer_url": "https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html",
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Tiny battery S3 projects and Meshtastic (with Wio-SX1262). The Sense variant suits vision and voice.",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 16.99,
+  "amazon_url": "https://www.amazon.com/dp/B0BYSB66S5",
+  "amazon_seller": "Seeed Studio Official"
  },
  {
   "name": "Seeed Studio XIAO ESP32-C3",
@@ -399,13 +447,16 @@
   "power": "Deep sleep 44 µA; Wi-Fi active about 75 mA; modem-sleep 25 mA",
   "software": "Arduino, ESP-IDF, MicroPython, CircuitPython, ESPHome, Rust",
   "price_usd": 4.9,
-  "price_note": "Seeed Studio, approx. $4.90, Dec 2026",
+  "price_note": "Amazon $9.90, sold by Seeed Studio Official; Seeed Studio, approx. $4.90, Dec 2026",
   "manufacturer_url": "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
   "retailer_url": "https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html",
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Better-built alternative to the C3 SuperMini, with a battery charger and a real antenna",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 9.9,
+  "amazon_url": "https://www.amazon.com/dp/B0B94JZ2YF",
+  "amazon_seller": "Seeed Studio Official"
  },
  {
   "name": "Seeed Studio XIAO ESP32-C6",
@@ -423,13 +474,16 @@
   "power": "Deep sleep 15 µA; light-sleep 3.1 mA; modem-sleep 30 mA",
   "software": "Arduino 3.x, ESP-IDF, MicroPython, ESPHome, Zephyr",
   "price_usd": 5.2,
-  "price_note": "Seeed Studio, approx. $5.20 (pre-soldered $6.20), Dec 2026",
+  "price_note": "Amazon $11.90, sold by Seeed Studio Official; Seeed Studio, approx. $5.20 (pre-soldered $6.20), Dec 2026",
   "manufacturer_url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started/",
   "retailer_url": "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C6-p-5884.html",
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Tiny Zigbee/Thread/Matter sensors for Home Assistant",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 11.9,
+  "amazon_url": "https://www.amazon.com/dp/B0D2NKVB34",
+  "amazon_seller": "Seeed Studio Official"
  },
  {
   "name": "Adafruit ESP32-S3 Feather (4 MB flash / 2 MB PSRAM)",
@@ -453,7 +507,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "CircuitPython and battery projects with FeatherWings and a well-documented ecosystem",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Arduino Nano ESP32",
@@ -471,13 +528,16 @@
   "power": "VIN 6-21 V; 3.3 V I/O (40 mA source / 28 mA sink per pin)",
   "software": "Arduino IDE / Cloud, MicroPython, ESP-IDF",
   "price_usd": 18.3,
-  "price_note": "Arduino US store $18.30 list (on sale $12.81), Dec 2026; headers version (ABX00083) $19.30",
+  "price_note": "Amazon $18.30 (no headers, ABX00092), sold by Arduino, in stock; Arduino US store $18.30 list (on sale $12.81), Dec 2026; headers version (ABX00083) $19.30",
   "manufacturer_url": "https://docs.arduino.cc/hardware/nano-esp32/",
   "retailer_url": "https://store-usa.arduino.cc/products/nano-esp32",
   "retailer_name": "Arduino US store",
   "retailer_verified": true,
   "best_for": "Dropping an S3 into existing Nano shields and projects; beginner-friendly Arduino ecosystem",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 18.3,
+  "amazon_url": "https://www.amazon.com/dp/B0C947C9QS",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "M5Stack AtomS3R",
@@ -495,13 +555,16 @@
   "power": "Sleep 10.75-92.5 µA depending on supply path (USB path highest)",
   "software": "UiFlow2, Arduino, ESP-IDF, PlatformIO, ESPHome",
   "price_usd": 17.5,
-  "price_note": "M5Stack store $17.50, out of stock, Dec 2026",
+  "price_note": "Amazon $39.99, sold by K&S Distro; M5Stack store $17.50, out of stock, Dec 2026",
   "manufacturer_url": "https://docs.m5stack.com/en/core/AtomS3R",
   "retailer_url": "https://shop.m5stack.com/products/atoms3r-dev-kit",
   "retailer_name": "M5Stack store",
   "retailer_verified": true,
   "best_for": "Tiny cased controllers, IR remotes and status displays",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 39.99,
+  "amazon_url": "https://www.amazon.com/dp/B0F1X6JSBL",
+  "amazon_seller": "K&S Distro"
  },
  {
   "name": "M5Stack StickS3 (K150)",
@@ -519,13 +582,16 @@
   "power": "Off 14 µA; L1/L2 sleep 52-102 µA; full load about 519 mA at 4.2 V",
   "software": "UiFlow2, Arduino, ESP-IDF, PlatformIO",
   "price_usd": 21.5,
-  "price_note": "M5Stack store $21.50, Dec 2026",
+  "price_note": "Amazon $31.90, sold by M5Stack Official Store; M5Stack store $21.50, Dec 2026",
   "manufacturer_url": "https://docs.m5stack.com/en/core/StickS3",
   "retailer_url": "https://shop.m5stack.com/products/m5sticks3-esp32s3-mini-iot-dev-kit",
   "retailer_name": "M5Stack store",
   "retailer_verified": true,
   "best_for": "Pocket voice terminal, AI voice assistant or IR remote",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 31.9,
+  "amazon_url": "https://www.amazon.com/dp/B0GWHN8HK3",
+  "amazon_seller": "M5Stack Official Store"
  },
  {
   "name": "M5Stack Chain Captain (C160)",
@@ -549,7 +615,10 @@
   "retailer_name": "M5Stack store",
   "retailer_verified": true,
   "best_for": "Hub for M5Stack Chain modules, IR remotes, desk control panels",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "LilyGO T-Display-S3",
@@ -567,13 +636,16 @@
   "power": "USB-C 5 V; 3.3 V logic; onboard LiPo charging (3.7-4.2 V); set GPIO15 high to power LCD on battery",
   "software": "Arduino (TFT_eSPI / LovyanGFX), MicroPython, ESP-IDF",
   "price_usd": 9.04,
-  "price_note": "LILYGO store from $9.04 (non-soldered), Dec 2026; soldered, touch and shell versions cost more",
+  "price_note": "Amazon $18.00 (headers not soldered), sold by Lily GO, only 14 left in stock; LILYGO store from $9.04 (non-soldered), Dec 2026; soldered, touch and shell versions cost more",
   "manufacturer_url": "https://lilygo.cc/en-us/products/t-display-s3",
   "retailer_url": "https://lilygo.cc/en-us/products/t-display-s3",
   "retailer_name": "LILYGO store",
   "retailer_verified": true,
   "best_for": "Cheap dashboards, tickers and small handheld UIs",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 18.0,
+  "amazon_url": "https://www.amazon.com/dp/B09J112YR7",
+  "amazon_seller": "Lily GO"
  },
  {
   "name": "ESP32-CAM (AI-Thinker) + ESP32-CAM-MB",
@@ -590,14 +662,17 @@
   "form_factor": "Stamp-size module on a programmer baseboard; not breadboard friendly",
   "power": "5 V, at least 2 A supply recommended; about 180 mA (310 mA with flash); deep sleep about 6 mA at 5 V",
   "software": "Arduino (CameraWebServer), ESP-IDF esp32-camera, ESPHome, MicroPython builds",
-  "price_usd": 16.12,
+  "price_usd": null,
   "price_note": "Amazon US, CANADUINO kit approx. $16.12, Dec 2026; multi-packs cheaper per unit",
   "manufacturer_url": "https://vdoc.ai-thinker.com/en/esp32-cam",
-  "retailer_url": "https://www.amazon.com/dp/B08XYLSH15",
-  "retailer_name": "Amazon (CANADUINO)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Cheapest Wi-Fi camera: bird feeders, door cams, timelapse",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 16.12,
+  "amazon_url": "https://www.amazon.com/dp/B08XYLSH15",
+  "amazon_seller": "CANADUINO"
  },
  {
   "name": "ESP32-2432S028R 'Cheap Yellow Display' (CYD)",
@@ -614,14 +689,17 @@
   "form_factor": "All-in-one display board; no battery",
   "power": "5 V USB; about 115 mA typical (Sunton spec)",
   "software": "Arduino (TFT_eSPI / LovyanGFX, LVGL), ESPHome, MicroPython",
-  "price_usd": 14.99,
+  "price_usd": null,
   "price_note": "Amazon US, approx. $14.99, Dec 2026; typical street price $8-15",
   "manufacturer_url": "https://github.com/witnessmenow/ESP32-Cheap-Yellow-Display",
-  "retailer_url": "https://www.amazon.com/dp/B0FCXDVBVZ",
-  "retailer_name": "Amazon (AITIAO)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Cheapest touchscreen ESP32 for control panels, messengers and Marauder CYD builds; watch for the driver-IC revision",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 14.99,
+  "amazon_url": "https://www.amazon.com/dp/B0FCXDVBVZ",
+  "amazon_seller": "AITIAO"
  },
  {
   "name": "Heltec WiFi LoRa 32 V4",
@@ -638,14 +716,17 @@
   "form_factor": "Header dev board with OLED, V3-compatible",
   "power": "Under 20 µA low-power sleep; 3.3-4.2 V LiPo charging, solar input",
   "software": "Meshtastic, MeshCore, LoRaWAN, Arduino, PlatformIO, ESP-IDF, MicroPython",
-  "price_usd": 29.99,
-  "price_note": "Amazon $29.99 sold by Heltec Automation, in stock, Dec 2026; Heltec store $19.90-26.90",
+  "price_usd": 19.9,
+  "price_note": "Amazon $29.99 sold by Heltec Automation, in stock; Heltec store $19.90-26.90 by version; Dec 2026",
   "manufacturer_url": "https://docs.heltec.org/en/node/esp32/wifi_lora_32/index.html",
-  "retailer_url": "https://www.amazon.com/dp/B0FS1R4HXH",
-  "retailer_name": "Amazon (Heltec Automation)",
+  "retailer_url": "https://heltec.org/project/wifi-lora-32-v4",
+  "retailer_name": "Heltec store",
   "retailer_verified": true,
   "best_for": "Cheapest way into Meshtastic/MeshCore off-grid mesh; LoRaWAN nodes",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 29.99,
+  "amazon_url": "https://www.amazon.com/dp/B0FS1R4HXH",
+  "amazon_seller": "Heltec Automation"
  },
  {
   "name": "LilyGO T-Beam Supreme",
@@ -662,14 +743,17 @@
   "form_factor": "Board with 18650 battery holder",
   "power": "AXP2101 power management; 3.7 V 18650 (not included); USB-C 3.9-6 V",
   "software": "Meshtastic, Arduino, PlatformIO, ESP-IDF, MicroPython",
-  "price_usd": 44.0,
-  "price_note": "Amazon $44.00 (915 MHz, L76K, sold by LilyGO), in stock, Dec 2026; LilyGO store from $37.12",
+  "price_usd": 37.12,
+  "price_note": "Amazon $44.00 (915 MHz, L76K, sold by LilyGO), in stock; LILYGO store $37.12 (L76K, 915 MHz); Dec 2026",
   "manufacturer_url": "https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/",
-  "retailer_url": "https://www.amazon.com/dp/B0DR8FJ177",
-  "retailer_name": "Amazon (LilyGO)",
+  "retailer_url": "https://lilygo.cc/products/t-beam-supreme",
+  "retailer_name": "LILYGO store",
   "retailer_verified": true,
   "best_for": "Meshtastic node with GPS that runs for days on an 18650",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 44.0,
+  "amazon_url": "https://www.amazon.com/dp/B0DR8FJ177",
+  "amazon_seller": "LilyGO"
  },
  {
   "name": "LilyGO T-Deck Plus",
@@ -686,14 +770,17 @@
   "form_factor": "Cased handheld with 2000 mAh battery",
   "power": "Built-in 2000 mAh LiPo",
   "software": "Meshtastic, MeshCore, Arduino, PlatformIO, MicroPython",
-  "price_usd": 76.0,
-  "price_note": "Amazon $76.00 (915 MHz, sold by LilyGO), in stock, Dec 2026; LilyGO store $70.99",
+  "price_usd": 70.99,
+  "price_note": "Amazon $76.00 (915 MHz, sold by LilyGO), in stock; LILYGO store $70.99 (u-blox, 915 MHz); Dec 2026",
   "manufacturer_url": "https://wiki.lilygo.cc/products/t-deck-series/t-deck-plus/",
-  "retailer_url": "https://www.amazon.com/dp/B0DSFTKT5V",
-  "retailer_name": "Amazon (LilyGO)",
+  "retailer_url": "https://lilygo.cc/products/t-deck-plus-1",
+  "retailer_name": "LILYGO store",
   "retailer_verified": true,
   "best_for": "Standalone off-grid messenger: Meshtastic without a phone",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 76.0,
+  "amazon_url": "https://www.amazon.com/dp/B0DSFTKT5V",
+  "amazon_seller": "LilyGO"
  },
  {
   "name": "M5Stack Cardputer-Adv",
@@ -710,14 +797,17 @@
   "form_factor": "Cased handheld with 1500 mAh battery",
   "power": "1500 mAh; standby 0.23 µA switched off, about 120 mA running",
   "software": "UiFlow2, Arduino, ESP-IDF; community firmware such as Bruce",
-  "price_usd": 41.9,
-  "price_note": "Amazon $41.90 sold by M5Stack Official Store, in stock, Dec 2026; M5Stack store $29.90",
+  "price_usd": 29.9,
+  "price_note": "Amazon $41.90, sold by M5Stack Official Store, in stock; M5Stack store $29.90; Dec 2026",
   "manufacturer_url": "https://docs.m5stack.com/en/core/Cardputer-Adv",
-  "retailer_url": "https://www.amazon.com/dp/B0G6ZN35ZX",
-  "retailer_name": "Amazon (M5Stack Official Store)",
+  "retailer_url": "https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3",
+  "retailer_name": "M5Stack store",
   "retailer_verified": true,
   "best_for": "Pocket hacking/terminal gadget; tiny keyboard computer",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 41.9,
+  "amazon_url": "https://www.amazon.com/dp/B0G6ZN35ZX",
+  "amazon_seller": "M5Stack Official Store"
  },
  {
   "name": "M5Stack CoreS3",
@@ -734,14 +824,17 @@
   "form_factor": "Cased cube + DinBase (DIN rail / wall mount)",
   "power": "500 mAh battery in the DinBase, or DC 9-24 V input",
   "software": "UiFlow2, Arduino, ESP-IDF",
-  "price_usd": 77.9,
-  "price_note": "Amazon $77.90 sold by M5Stack Official Store, in stock, Dec 2026; M5Stack store $59.90",
+  "price_usd": 59.9,
+  "price_note": "Amazon $77.90, sold by M5Stack Official Store, in stock; M5Stack store $59.90; Dec 2026",
   "manufacturer_url": "https://docs.m5stack.com/en/core/CoreS3",
-  "retailer_url": "https://www.amazon.com/dp/B0C7G5GPGC",
-  "retailer_name": "Amazon (M5Stack Official Store)",
+  "retailer_url": "https://shop.m5stack.com/products/m5stack-cores3-esp32s3-iotdevelopment-kit",
+  "retailer_name": "M5Stack store",
   "retailer_verified": true,
   "best_for": "Wall or desk control panel with camera and voice",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 77.9,
+  "amazon_url": "https://www.amazon.com/dp/B0C7G5GPGC",
+  "amazon_seller": "M5Stack Official Store"
  },
  {
   "name": "Olimex ESP32-POE-ISO",
@@ -758,14 +851,17 @@
   "form_factor": "Open-source hardware board (OSHW BG000021)",
   "power": "PoE, USB or LiPo; 200 µA deep sleep",
   "software": "Any ESP32 toolchain (Arduino, ESP-IDF); Olimex says most popular tools have a board config",
-  "price_usd": 62.25,
-  "price_note": "Amazon $62.25 (sold by KHC Shop), in stock, Dec 2026; Olimex store 24.95 EUR",
+  "price_usd": 29.19,
+  "price_note": "Amazon $62.25 (sold by KHC Shop), in stock; Olimex 24.95 EUR (about $29, before shipping); Dec 2026",
   "manufacturer_url": "https://github.com/OLIMEX/ESP32-POE-ISO",
-  "retailer_url": "https://www.amazon.com/dp/B07R1ZMSG7",
-  "retailer_name": "Amazon (KHC Shop)",
+  "retailer_url": "https://www.olimex.com/Products/IoT/ESP32/ESP32-POE-ISO/open-source-hardware",
+  "retailer_name": "Olimex",
   "retailer_verified": true,
   "best_for": "Wired, PoE-powered Home Assistant/ESPHome nodes",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 62.25,
+  "amazon_url": "https://www.amazon.com/dp/B07R1ZMSG7",
+  "amazon_seller": "KHC Shop"
  },
  {
   "name": "Waveshare ESP32-S3-Zero",
@@ -782,14 +878,17 @@
   "form_factor": "Castellated, solderable onto carrier boards",
   "power": "5 V USB-C or 3.7-6 V on the 5V pad",
   "software": "Arduino, ESP-IDF, MicroPython, CircuitPython",
-  "price_usd": 11.51,
+  "price_usd": null,
   "price_note": "Amazon $11.51 (sold by Bo lin), in stock, Dec 2026; BerryBase 7.00 EUR",
   "manufacturer_url": "https://www.waveshare.com/wiki/ESP32-S3-Zero",
-  "retailer_url": "https://www.amazon.com/dp/B0CHYHGYRH",
-  "retailer_name": "Amazon (Bo lin)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Tiny S3 builds; cheap alternative to the XIAO ESP32-S3",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 11.51,
+  "amazon_url": "https://www.amazon.com/dp/B0CHYHGYRH",
+  "amazon_seller": "Bo lin"
  },
  {
   "name": "Seeed Studio XIAO ESP32-C5",
@@ -806,14 +905,17 @@
   "form_factor": "XIAO",
   "power": "Battery 15 µA in low-power firmware (375 µA on USB)",
   "software": "Arduino",
-  "price_usd": 12.99,
-  "price_note": "Amazon $12.99 sold by Seeed Studio Official, Dec 2026; Seeed store $6.99",
+  "price_usd": 6.9,
+  "price_note": "Amazon $12.99 sold by Seeed Studio Official; Seeed store $6.90; Dec 2026",
   "manufacturer_url": "https://wiki.seeedstudio.com/xiao_esp32c5_getting_started/",
-  "retailer_url": "https://www.amazon.com/dp/B0GWQ8K461",
-  "retailer_name": "Amazon (Seeed Studio Official)",
+  "retailer_url": "https://www.seeedstudio.com/Seeed-Studio-XIAO-ESP32C5-p-6609.html",
+  "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Small nodes on 5 GHz Wi-Fi; Thread/Matter devices",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 12.99,
+  "amazon_url": "https://www.amazon.com/dp/B0GWQ8K461",
+  "amazon_seller": "Seeed Studio Official"
  },
  {
   "name": "LilyGO T-Embed CC1101 Plus",
@@ -830,14 +932,17 @@
   "form_factor": "Cased handheld with 1300 mAh battery",
   "power": "1300 mAh LiPo; BQ25896 charger + BQ27220 fuel gauge",
   "software": "Arduino, ESP-IDF, PlatformIO; community firmware such as Bruce",
-  "price_usd": 66.0,
-  "price_note": "Amazon $66.00 (transparent, sold by LilyGO), in stock, Dec 2026; LilyGO store $54.64; non-Plus (no nRF24) $49.38",
+  "price_usd": 54.64,
+  "price_note": "Amazon $66.00 (transparent, sold by LilyGO), in stock; LILYGO store $54.64 (transparent, ships from China; US warehouse $59.14); non-Plus $49.38; Dec 2026",
   "manufacturer_url": "https://wiki.lilygo.cc/products/t-embed-series/t-embed-cc1101/",
-  "retailer_url": "https://www.amazon.com/dp/B0GT8XRL3X",
-  "retailer_name": "Amazon (LilyGO)",
+  "retailer_url": "https://lilygo.cc/products/t-embed-cc1101-plus",
+  "retailer_name": "LILYGO store",
   "retailer_verified": true,
   "best_for": "Flipper-style radio/NFC/IR experimenting on an open ESP32",
-  "group": "ESP32 / ESP8266"
+  "group": "ESP32 / ESP8266",
+  "amazon_usd": 66.0,
+  "amazon_url": "https://www.amazon.com/dp/B0GT8XRL3X",
+  "amazon_seller": "LilyGO"
  },
  {
   "name": "Arduino Uno R3",
@@ -855,13 +960,16 @@
   "power": "5 V logic; 7-12 V recommended on VIN/barrel jack, or USB 5 V",
   "software": "Arduino IDE/C++, PlatformIO, avr-gcc, Rust (avr-hal); no MicroPython (too little RAM)",
   "price_usd": 27.6,
-  "price_note": "Amazon (sold by Arduino) $27.60, matching the Arduino US store, Dec 2026. Clones cost much less.",
+  "price_note": "Amazon $27.60, sold by Arduino; Arduino US store $27.60; Dec 2026. Clones cost much less",
   "manufacturer_url": "https://store-usa.arduino.cc/products/arduino-uno-rev3",
-  "retailer_url": "https://www.amazon.com/dp/B008GRTSV6",
-  "retailer_name": "Amazon (sold by Arduino)",
+  "retailer_url": "https://store-usa.arduino.cc/products/arduino-uno-rev3",
+  "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "Learning, the classic shield ecosystem, 5 V hobby projects",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 27.6,
+  "amazon_url": "https://www.amazon.com/dp/B008GRTSV6",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "Arduino Uno R4 Minima",
@@ -879,13 +987,16 @@
   "power": "5 V logic; VIN 6-24 V; USB-C 5 V",
   "software": "Arduino IDE (Renesas core), PlatformIO; MicroPython port is experimental; limited Rust support",
   "price_usd": 20.0,
-  "price_note": "Arduino US store, Dec 2026",
+  "price_note": "Amazon $19.99, sold by Arduino, in stock; Arduino US store, Dec 2026",
   "manufacturer_url": "https://store-usa.arduino.cc/products/uno-r4-minima",
   "retailer_url": "https://store-usa.arduino.cc/products/uno-r4-minima",
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "Cheap upgrade from an Uno R3 that keeps shields and 5 V logic; adds a DAC and CAN",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 19.99,
+  "amazon_url": "https://www.amazon.com/dp/B0C78K4CD4",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "Arduino Uno R4 WiFi",
@@ -903,13 +1014,16 @@
   "power": "5 V logic; VIN 6-24 V; USB-C",
   "software": "Arduino IDE (Renesas core), Arduino Cloud, PlatformIO; MicroPython is experimental",
   "price_usd": 27.5,
-  "price_note": "Arduino US store, Dec 2026",
+  "price_note": "Amazon $27.50, sold by Arduino, in stock; Arduino US store, Dec 2026",
   "manufacturer_url": "https://store-usa.arduino.cc/products/uno-r4-wifi",
   "retailer_url": "https://store-usa.arduino.cc/products/uno-r4-wifi",
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "Beginner IoT that stays compatible with Uno shields; LED-matrix demos",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 27.5,
+  "amazon_url": "https://www.amazon.com/dp/B0C8V88Z9D",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "Arduino Nano (classic, V3)",
@@ -933,7 +1047,10 @@
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "Small 5 V breadboard projects that reuse Uno code",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Arduino Nano Every",
@@ -951,13 +1068,16 @@
   "power": "5 V logic; VIN 7-21 V; USB",
   "software": "Arduino IDE (megaAVR core), PlatformIO",
   "price_usd": 12.9,
-  "price_note": "Arduino US store, Dec 2026",
+  "price_note": "Amazon $14.90, sold by Arduino, in stock; Arduino US store, Dec 2026",
   "manufacturer_url": "https://store-usa.arduino.cc/products/nano-every",
   "retailer_url": "https://store-usa.arduino.cc/products/nano-every",
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "Cheapest genuine 5 V Arduino; more RAM than a Nano or Uno",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 14.9,
+  "amazon_url": "https://www.amazon.com/dp/B07VX7MX27",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "Arduino Nano 33 BLE Sense Rev2",
@@ -975,13 +1095,16 @@
   "power": "3.3 V I/O (not 5 V tolerant); VIN 5-18 V nominal",
   "software": "Arduino IDE (Mbed core), MicroPython, TensorFlow Lite Micro / Edge Impulse, Zephyr, Rust (nrf-hal/Embassy)",
   "price_usd": 38.7,
-  "price_note": "Arduino US store, Dec 2026",
+  "price_note": "Amazon $38.70, sold by Arduino, only 1 left in stock; Arduino US store, Dec 2026",
   "manufacturer_url": "https://store-usa.arduino.cc/products/nano-33-ble-sense-rev2",
   "retailer_url": "https://store-usa.arduino.cc/products/nano-33-ble-sense-rev2",
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "TinyML and sensor-fusion demos over BLE",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 38.7,
+  "amazon_url": "https://www.amazon.com/dp/B0BQHXVSGM",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "Arduino Nano RP2040 Connect",
@@ -1005,7 +1128,10 @@
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "RP2040 with Wi-Fi, IMU and mic in one small board",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Arduino Mega 2560 Rev3",
@@ -1023,13 +1149,16 @@
   "power": "5 V logic; VIN 7-12 V recommended",
   "software": "Arduino IDE, PlatformIO, avr-gcc, Rust (avr-hal)",
   "price_usd": 49.9,
-  "price_note": "Arduino US store, Dec 2026",
+  "price_note": "Amazon $49.90, sold by Arduino, in stock; Arduino US store, Dec 2026",
   "manufacturer_url": "https://store-usa.arduino.cc/products/arduino-mega-2560-rev3",
   "retailer_url": "https://store-usa.arduino.cc/products/arduino-mega-2560-rev3",
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "3D-printer/CNC controllers and projects that need lots of 5 V I/O",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 49.9,
+  "amazon_url": "https://www.amazon.com/dp/B0046AMGW0",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "Arduino Giga R1 WiFi",
@@ -1047,13 +1176,16 @@
   "power": "3.3 V I/O (not 5 V tolerant); VIN 6-24 V",
   "software": "Arduino IDE (Mbed core), MicroPython, STM32Cube/HAL",
   "price_usd": 69.6,
-  "price_note": "Arduino US store, Dec 2026",
+  "price_note": "Amazon $69.60, sold by Arduino, in stock; Arduino US store, Dec 2026",
   "manufacturer_url": "https://store-usa.arduino.cc/products/giga-r1-wifi",
   "retailer_url": "https://store-usa.arduino.cc/products/giga-r1-wifi",
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "Heavy MCU work: audio, displays, cameras, many pins",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 69.6,
+  "amazon_url": "https://www.amazon.com/dp/B0BTTRZ9TB",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "Arduino Portenta H7",
@@ -1071,13 +1203,16 @@
   "power": "3.3 V I/O; 5 V via USB-C or VIN (regulated 5 V only); 1-cell Li-Po",
   "software": "Arduino IDE (Mbed core), MicroPython, OpenMV, STM32Cube",
   "price_usd": 114.0,
-  "price_note": "Arduino US store, Dec 2026",
+  "price_note": "Amazon $113.90, sold by Arduino, in stock; Arduino US store, Dec 2026",
   "manufacturer_url": "https://store-usa.arduino.cc/products/portenta-h7",
   "retailer_url": "https://store-usa.arduino.cc/products/portenta-h7",
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "Industrial and pro prototypes, machine vision, edge ML",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 113.9,
+  "amazon_url": "https://www.amazon.com/dp/B088KPDM8S",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "Raspberry Pi Pico",
@@ -1101,7 +1236,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Cheapest capable MCU; PIO for custom protocols and LED driving",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi Pico W",
@@ -1119,13 +1257,16 @@
   "power": "3.3 V logic; VSYS 1.8-5.5 V",
   "software": "Pico C SDK, MicroPython, CircuitPython, Arduino, Rust (Embassy cyw43)",
   "price_usd": 6.0,
-  "price_note": "Adafruit $6.00 (out of stock), Dec 2026; Raspberry Pi list price $6",
+  "price_note": "Amazon $13.30, sold by Evotock, LLC, only 14 left in stock; Adafruit $6.00 (out of stock), Dec 2026; Raspberry Pi list price $6",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-pico/",
   "retailer_url": "https://www.adafruit.com/product/5526",
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Cheap Wi-Fi sensor nodes in MicroPython",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 13.3,
+  "amazon_url": "https://www.amazon.com/dp/B0B5H17CMK",
+  "amazon_seller": "Evotock, LLC"
  },
  {
   "name": "Raspberry Pi Pico 2",
@@ -1149,7 +1290,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Drop-in faster Pico with an FPU; try RISC-V",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi Pico 2 W",
@@ -1173,7 +1317,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Best-value non-Espressif Wi-Fi MCU",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Teensy 4.0",
@@ -1191,13 +1338,16 @@
   "power": "3.3 V I/O (not 5 V tolerant); 5 V USB/VIN",
   "software": "Arduino + Teensyduino, PlatformIO, CircuitPython (partial), Rust (teensy4-rs)",
   "price_usd": 23.8,
-  "price_note": "SparkFun, Dec 2026",
+  "price_note": "Amazon $23.80, sold by SparkFun Electronics Inc., only 7 left in stock; SparkFun, Dec 2026",
   "manufacturer_url": "https://www.pjrc.com/store/teensy40.html",
   "retailer_url": "https://www.sparkfun.com/teensy-4-0.html",
   "retailer_name": "SparkFun",
   "retailer_verified": true,
   "best_for": "Audio DSP, fast USB MIDI/HID, heavy real-time maths",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 23.8,
+  "amazon_url": "https://www.amazon.com/dp/B07W5J3WNH",
+  "amazon_seller": "SparkFun Electronics Inc."
  },
  {
   "name": "Teensy 4.1",
@@ -1215,13 +1365,16 @@
   "power": "3.3 V I/O (not 5 V tolerant); 5 V via USB or VIN",
   "software": "Arduino + Teensyduino, PlatformIO, CircuitPython, Rust (teensy4-rs)",
   "price_usd": 31.5,
-  "price_note": "SparkFun page price (with Ethernet chip), in stock, Dec 2026",
+  "price_note": "Amazon $31.50, sold by 3DMakerWorld, Inc., in stock; SparkFun page price (with Ethernet chip), in stock, Dec 2026",
   "manufacturer_url": "https://www.pjrc.com/store/teensy41.html",
   "retailer_url": "https://www.sparkfun.com/teensy-4-1.html",
   "retailer_name": "SparkFun",
   "retailer_verified": true,
   "best_for": "Fastest Arduino-compatible board: audio, data logging, Ethernet",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 31.5,
+  "amazon_url": "https://www.amazon.com/dp/B088JY7P2H",
+  "amazon_seller": "3DMakerWorld, Inc."
  },
  {
   "name": "STM32F411 'Black Pill' (WeAct)",
@@ -1245,7 +1398,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Cheap entry to STM32 and Rust embedded with USB-C and an FPU",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "STM32F103 'Blue Pill'",
@@ -1262,14 +1418,17 @@
   "form_factor": "Pill DIP-40 style; breadboard friendly",
   "power": "3.3 V logic (some pins 5 V tolerant); 5 V USB",
   "software": "STM32CubeIDE, Arduino (STM32duino), libopencm3, Rust (stm32f1xx-hal); needs an ST-Link",
-  "price_usd": 25.99,
+  "price_usd": null,
   "price_note": "Amazon page price for a board + ST-Link V2 bundle, Dec 2026; a bare board costs a few dollars",
   "manufacturer_url": "https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html",
-  "retailer_url": "https://www.amazon.com/dp/B079B7FGRB",
-  "retailer_name": "Amazon (initeq)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Legacy and tutorial use; the Black Pill is a better buy now",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 25.99,
+  "amazon_url": "https://www.amazon.com/dp/B079B7FGRB",
+  "amazon_seller": "initeq"
  },
  {
   "name": "STM32 Nucleo-64 F446RE",
@@ -1287,13 +1446,16 @@
   "power": "3.3 V logic; USB 5 V or VIN 7-12 V",
   "software": "STM32CubeIDE/HAL, Mbed (legacy), Arduino (STM32duino), MicroPython, Zephyr, Rust (stm32f4xx-hal/Embassy)",
   "price_usd": 18.66,
-  "price_note": "ST eStore page price, in stock, Dec 2026",
+  "price_note": "Amazon $36.19, sold by Xoralure, only 19 left in stock; ST eStore page price, in stock, Dec 2026",
   "manufacturer_url": "https://www.st.com/en/evaluation-tools/nucleo-f446re.html",
   "retailer_url": "https://estore.st.com/en/nucleo-f446re-cpn.html",
   "retailer_name": "ST eStore",
   "retailer_verified": true,
   "best_for": "Learning professional STM32 workflow with a free on-board debugger",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 36.19,
+  "amazon_url": "https://www.amazon.com/dp/B01I8XLEM8",
+  "amazon_seller": "Xoralure"
  },
  {
   "name": "Adafruit Feather RP2040",
@@ -1311,13 +1473,16 @@
   "power": "3.3 V logic; USB or LiPo",
   "software": "CircuitPython, MicroPython, Arduino, Pico C SDK, Rust",
   "price_usd": 11.95,
-  "price_note": "Adafruit page price, Dec 2026",
+  "price_note": "Amazon $21.95, sold by Electronics123 Inc., only 3 left in stock; Adafruit page price, Dec 2026",
   "manufacturer_url": "https://www.adafruit.com/product/4884",
   "retailer_url": "https://www.adafruit.com/product/4884",
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Battery-powered CircuitPython projects with FeatherWings",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 21.95,
+  "amazon_url": "https://www.amazon.com/dp/B096N5FJ9J",
+  "amazon_seller": "Electronics123 Inc."
  },
  {
   "name": "Adafruit Feather nRF52840 Express",
@@ -1341,7 +1506,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Battery BLE gadgets such as HID remotes and sensors",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Adafruit QT Py RP2040",
@@ -1365,7 +1533,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Tiny plug-and-play I2C sensor and USB HID projects",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Seeed Studio XIAO RP2040",
@@ -1383,13 +1554,16 @@
   "power": "3.3 V logic; USB-C 5 V",
   "software": "Arduino, MicroPython, CircuitPython, PlatformIO, Pico SDK, TinyGo, Rust, Zephyr",
   "price_usd": 3.9,
-  "price_note": "Seeed store page price (un-soldered), Dec 2026",
+  "price_note": "Amazon $9.99, sold by Seeed Studio Official; Seeed store page price (un-soldered), Dec 2026",
   "manufacturer_url": "https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html",
   "retailer_url": "https://www.seeedstudio.com/XIAO-RP2040-v1-0-p-5026.html",
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Cheapest tiny RP2040; macropads and wearables",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 9.99,
+  "amazon_url": "https://www.amazon.com/dp/B09NNVNW7M",
+  "amazon_seller": "Seeed Studio Official"
  },
  {
   "name": "Seeed Studio XIAO RP2350",
@@ -1407,13 +1581,16 @@
   "power": "3.3 V logic; USB-C or battery",
   "software": "Arduino, MicroPython, CircuitPython, PlatformIO, Pico SDK",
   "price_usd": 4.9,
-  "price_note": "Seeed store page price (un-soldered), Dec 2026",
+  "price_note": "Amazon $9.52, sold by UNIVERSAL-SOLDER Electronics Ltd. Canada, only 6 left in stock; Seeed store page price (un-soldered), Dec 2026",
   "manufacturer_url": "https://www.seeedstudio.com/Seeed-XIAO-RP2350-p-5944.html",
   "retailer_url": "https://www.seeedstudio.com/Seeed-XIAO-RP2350-p-5944.html",
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Tiny, fast, cheap board with battery support",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 9.52,
+  "amazon_url": "https://www.amazon.com/dp/B0H3FZT4V4",
+  "amazon_seller": "UNIVERSAL-SOLDER Electronics Ltd. Canada"
  },
  {
   "name": "Seeed Studio XIAO nRF52840 Sense",
@@ -1431,13 +1608,16 @@
   "power": "3.3 V logic; USB-C 5 V or 3.7 V LiPo",
   "software": "Arduino (Seeed nRF52 / Mbed cores), CircuitPython, Zephyr/nRF Connect SDK, Edge Impulse, Rust (Embassy)",
   "price_usd": 15.9,
-  "price_note": "Seeed store page price (un-soldered), Dec 2026",
+  "price_note": "Amazon $25.99 (pre-soldered), sold by Seeed Studio Official; Seeed store page price (un-soldered), Dec 2026",
   "manufacturer_url": "https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html",
   "retailer_url": "https://www.seeedstudio.com/Seeed-XIAO-BLE-Sense-nRF52840-p-5253.html",
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Battery wearables, TinyML, low-power BLE nodes (e.g. Meshtastic/ZMK)",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 25.99,
+  "amazon_url": "https://www.amazon.com/dp/B0DRNTLCWC",
+  "amazon_seller": "Seeed Studio Official"
  },
  {
   "name": "Seeed Studio XIAO SAMD21",
@@ -1455,13 +1635,16 @@
   "power": "3.3 V logic; USB-C 5 V",
   "software": "Arduino, CircuitPython, MicroPython, PlatformIO, Zephyr, Rust (atsamd-hal)",
   "price_usd": 5.99,
-  "price_note": "Seeed store page price (un-soldered), Dec 2026",
+  "price_note": "Amazon $9.50, sold by Seeed Studio Official, in stock; Seeed store page price (un-soldered), Dec 2026",
   "manufacturer_url": "https://www.seeedstudio.com/Seeeduino-XIAO-Arduino-Microcontroller-SAMD21-Cortex-M0-p-4426.html",
   "retailer_url": "https://www.seeedstudio.com/Seeeduino-XIAO-Arduino-Microcontroller-SAMD21-Cortex-M0-p-4426.html",
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Tiny USB HID or DAC projects for beginners",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 9.5,
+  "amazon_url": "https://www.amazon.com/dp/B08CN5YSQF",
+  "amazon_seller": "Seeed Studio Official"
  },
  {
   "name": "Nordic nRF52840 Dongle (PCA10059)",
@@ -1479,13 +1662,16 @@
   "power": "USB 5 V (1.7-5.5 V supported)",
   "software": "nRF Connect SDK/Zephyr, nRF Connect for Desktop, Arduino (community), CircuitPython, Rust (Embassy); used as a Zigbee/Thread sniffer or coordinator",
   "price_usd": 17.68,
-  "price_note": "DigiKey page price (qty 1), Dec 2026; tariffs may apply",
+  "price_note": "Amazon $21.98 (third-party seller), in stock; DigiKey $17.68 (qty 1); Dec 2026; tariffs may apply",
   "manufacturer_url": "https://www.nordicsemi.com/Products/Development-hardware/nRF52840-Dongle",
   "retailer_url": "https://www.digikey.com/en/products/detail/nordic-semiconductor-asa/NRF52840-DONGLE/9491124",
   "retailer_name": "DigiKey",
   "retailer_verified": true,
   "best_for": "BLE/Thread/Zigbee sniffing, Matter/Thread radio coprocessor",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 21.98,
+  "amazon_url": "https://www.amazon.com/dp/B0F2J95GDR",
+  "amazon_seller": "Development board evaluation board"
  },
  {
   "name": "BBC micro:bit V2 (V2.2)",
@@ -1503,13 +1689,16 @@
   "power": "3 V via 2xAAA pack or 5 V USB",
   "software": "MakeCode blocks/JS, MicroPython, Python Editor, C++ (CODAL), Arduino (community), Rust (microbit-v2 crate)",
   "price_usd": 17.95,
-  "price_note": "Adafruit page price (board only, out of stock), Dec 2026",
+  "price_note": "Amazon $25.80, sold by elecfreaks, in stock; Adafruit page price (board only, out of stock), Dec 2026",
   "manufacturer_url": "https://tech.microbit.org/hardware/",
   "retailer_url": "https://www.adafruit.com/product/4781",
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Kids and classroom coding; standard target for learning Rust embedded",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 25.8,
+  "amazon_url": "https://www.amazon.com/dp/B0B2836JNC",
+  "amazon_seller": "elecfreaks"
  },
  {
   "name": "Pimoroni Pico Plus 2",
@@ -1533,7 +1722,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "MicroPython or emulators needing lots of RAM/flash, in a Pico footprint",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Olimex CH32V003-EVB",
@@ -1557,7 +1749,10 @@
   "retailer_name": "Olimex",
   "retailer_verified": true,
   "best_for": "Learning bare-metal RISC-V; sub-$1 chips for mass-produced gadgets",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "RAK WisBlock Meshtastic Starter Kit (RAK4631)",
@@ -1574,14 +1769,17 @@
   "form_factor": "Modular core + base board",
   "power": "Very low power nRF52840; LiPo + solar charging on the base",
   "software": "Meshtastic; LoRaWAN 1.0.2 stack (RAK docs)",
-  "price_usd": 31.97,
-  "price_note": "Amazon $31.97 (Mini kit, RAK19003 base, US915, sold by Rokland), in stock, Dec 2026; RAK store $24.99",
+  "price_usd": 24.99,
+  "price_note": "Amazon $31.97 (Mini kit, RAK19003 base, US915, sold by Rokland), in stock; RAK store $24.99 (RAK19003 mini base, 900 MHz); Dec 2026",
   "manufacturer_url": "https://docs.rakwireless.com/product-categories/wisblock/rak4631/overview/",
-  "retailer_url": "https://www.amazon.com/dp/B0DFMMTQZM",
-  "retailer_name": "Amazon (Rokland)",
+  "retailer_url": "https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit",
+  "retailer_name": "RAK store",
   "retailer_verified": true,
   "best_for": "Low-power solar Meshtastic relays and repeaters",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 31.97,
+  "amazon_url": "https://www.amazon.com/dp/B0DFMMTQZM",
+  "amazon_seller": "Rokland"
  },
  {
   "name": "Waveshare RP2040-Zero",
@@ -1598,14 +1796,17 @@
   "form_factor": "Castellated, solderable onto carrier boards",
   "power": "5 V USB-C; 800 mA LDO",
   "software": "MicroPython, C/C++ Pico SDK, Arduino (arduino-pico)",
-  "price_usd": 9.59,
+  "price_usd": null,
   "price_note": "Amazon $9.59 (sold by Bo lin), in stock, Dec 2026; Waveshare's own Amazon listing $9.99",
   "manufacturer_url": "https://www.waveshare.com/wiki/RP2040-Zero",
-  "retailer_url": "https://www.amazon.com/dp/B09SBCKYSC",
-  "retailer_name": "Amazon (Bo lin)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Macro pads, keyboards and LED projects where a Pico is too big",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": 9.59,
+  "amazon_url": "https://www.amazon.com/dp/B09SBCKYSC",
+  "amazon_seller": "Bo lin"
  },
  {
   "name": "Seeed Studio XIAO nRF54LM20A",
@@ -1629,7 +1830,10 @@
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Coin-cell/battery BLE sensors and wearables; trying Bluetooth 6",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Seeed Studio XIAO STM32C5",
@@ -1653,7 +1857,10 @@
   "retailer_name": "Seeed Studio",
   "retailer_verified": true,
   "best_for": "Tiny CAN FD nodes: robots, vehicles, motor controllers",
-  "group": "Other MCU"
+  "group": "Other MCU",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi Zero (v1.3)",
@@ -1677,7 +1884,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Cheapest wired Linux node, USB gadget projects, very low power",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi Zero W",
@@ -1701,7 +1911,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Legacy low-power Wi-Fi sensors. Zero 2 W costs the same and is ~5x faster",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi Zero 2 W",
@@ -1719,13 +1932,16 @@
   "power": "5V micro-USB; recommended PSU 2A; typical bare-board ~350mA (~1.75W)",
   "software": "Raspberry Pi OS 32/64-bit, DietPi, etc.",
   "price_usd": 15,
-  "price_note": "Official price $15 (raspberrypi.com, Dec 2026). Amazon listing (SC0510) price not shown. In production until at least Jan 2030.",
+  "price_note": "official price $15 (raspberrypi.com); Dec 2026. Amazon listing currently unavailable. In production until at least Jan 2030.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
-  "retailer_url": "https://www.amazon.com/dp/B09LH5SBPS",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": "https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/",
+  "retailer_name": "Raspberry Pi (official price)",
+  "retailer_verified": false,
   "best_for": "Tiny headless Wi-Fi Linux: cameras, Pi-hole, Bluetooth audio, step up from ESP32 when you need Linux",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi 3 Model A+",
@@ -1749,7 +1965,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Compact embedded builds needing full HDMI, camera, DSI and dual-band Wi-Fi",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi 3 Model B (legacy)",
@@ -1767,13 +1986,16 @@
   "power": "5V/2.5A micro-USB; typical bare-board ~400mA; official figures: ~0.30A idle (~1.5W), ~0.85A avg under stress (~4.3W)",
   "software": "Raspberry Pi OS 32/64-bit",
   "price_usd": 35,
-  "price_note": "Adafruit $35, in stock (Dec 2026). The 3B+ is now $40.",
+  "price_note": "Amazon $49.19, sold by JIBOTECH, in stock; Adafruit $35, in stock (Dec 2026). The 3B+ is now $40.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-3-model-b/",
   "retailer_url": "https://www.adafruit.com/product/3055",
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Drop-in replacement for existing Pi 3 projects",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 49.19,
+  "amazon_url": "https://www.amazon.com/dp/B01N13X8V1",
+  "amazon_seller": "JIBOTECH"
  },
  {
   "name": "Raspberry Pi 3 Model B+",
@@ -1791,13 +2013,16 @@
   "power": "5V/2.5A micro-USB; typical bare-board ~500mA (~2.5W)",
   "software": "Raspberry Pi OS 32/64-bit",
   "price_usd": 40,
-  "price_note": "Official price $40 since Oct 2025 (was $35). PiShop.us $40, in stock (Dec 2026). In production until at least Jan 2030.",
+  "price_note": "Amazon $52.43, sold by MemoryWhiz; Official price $40 since Oct 2025 (was $35). PiShop.us $40, in stock (Dec 2026). In production until at least Jan 2030.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-3-model-b-plus/",
   "retailer_url": "https://www.pishop.us/product/raspberry-pi-3-model-b-plus/",
   "retailer_name": "PiShop.us",
   "retailer_verified": true,
   "best_for": "Full-size Pi 3 with dual-band Wi-Fi, 1GB RAM and PoE-HAT support; the 1GB Pi 4 costs $35",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 52.43,
+  "amazon_url": "https://www.amazon.com/dp/B07BDR5PDW",
+  "amazon_seller": "MemoryWhiz"
  },
  {
   "name": "Raspberry Pi 4 Model B (2GB; also 1GB/3GB)",
@@ -1821,7 +2046,10 @@
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Mature, well-supported mid-range Pi; the 1GB at $35 is now the value pick",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi 4 Model B 4GB",
@@ -1839,13 +2067,16 @@
   "power": "5V/3A USB-C; ~3W idle, ~6W under stress (official measurements)",
   "software": "Raspberry Pi OS 32/64-bit and others",
   "price_usd": 100,
-  "price_note": "Official price $100 since Apr 2026 (was $55 in 2025). Amazon listing price not shown (Dec 2026).",
+  "price_note": "Amazon $144.99 (third-party seller MemoryWhiz); official price $100 (raspberrypi.com); Dec 2026.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
-  "retailer_url": "https://www.amazon.com/dp/B07TC2BK1X",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
+  "retailer_name": "Raspberry Pi (official price)",
+  "retailer_verified": false,
   "best_for": "Home servers and desktop use if you already own Pi 4 accessories; the Pi 5 4GB costs only $10 more",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 144.99,
+  "amazon_url": "https://www.amazon.com/dp/B07TC2BK1X",
+  "amazon_seller": "MemoryWhiz"
  },
  {
   "name": "Raspberry Pi 4 Model B 8GB",
@@ -1863,13 +2094,16 @@
   "power": "5V/3A USB-C; ~3W idle, ~6W under stress",
   "software": "Raspberry Pi OS 64-bit and others",
   "price_usd": 165,
-  "price_note": "Official price $165 since Apr 2026 (was $75 in 2025). Amazon $165.00, in stock (Dec 2026).",
+  "price_note": "Amazon $165.00; official price $165 (raspberrypi.com); Dec 2026.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
-  "retailer_url": "https://www.amazon.com/dp/B0899VXM8F",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": "https://www.raspberrypi.com/products/raspberry-pi-4-model-b/",
+  "retailer_name": "Raspberry Pi (official price)",
+  "retailer_verified": false,
   "best_for": "Rarely worth it now; the Pi 5 8GB is $10 more and 2-3x faster",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 165.0,
+  "amazon_url": "https://www.amazon.com/dp/B0899VXM8F",
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi 5 2GB (also 1GB)",
@@ -1893,7 +2127,10 @@
   "retailer_name": "PiShop.us",
   "retailer_verified": true,
   "best_for": "Fast headless controller, robotics or NVMe projects on a budget; the 1GB at $45 is the best value Pi 5",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi 5 4GB",
@@ -1911,13 +2148,16 @@
   "power": "5V/5A USB-C PD (27W PSU recommended); ~4W typical active",
   "software": "Raspberry Pi OS Trixie/Bookworm",
   "price_usd": 110,
-  "price_note": "Official price $110 since Apr 2026 (was $60 in 2025). Amazon $127.49 (Dec 2026).",
+  "price_note": "Amazon $127.49; official price $110 (raspberrypi.com); Dec 2026.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
-  "retailer_url": "https://www.amazon.com/dp/B0CK3L9WD3",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+  "retailer_name": "Raspberry Pi (official price)",
+  "retailer_verified": false,
   "best_for": "General-purpose desktop, Home Assistant, media and camera projects",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 127.49,
+  "amazon_url": "https://www.amazon.com/dp/B0CK3L9WD3",
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi 5 8GB",
@@ -1935,13 +2175,16 @@
   "power": "5V/5A USB-C PD (27W); ~4W typical active",
   "software": "Raspberry Pi OS Trixie/Bookworm",
   "price_usd": 175,
-  "price_note": "Official price $175 since Apr 2026 (was $80 in 2025). Amazon $199.94 (Dec 2026).",
+  "price_note": "Amazon $199.94; official price $175 (raspberrypi.com); Dec 2026.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
-  "retailer_url": "https://www.amazon.com/dp/B0CK2FCG1K",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+  "retailer_name": "Raspberry Pi (official price)",
+  "retailer_verified": false,
   "best_for": "Heavy desktop use, containers, local AI with AI HAT+, multi-camera",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 199.94,
+  "amazon_url": "https://www.amazon.com/dp/B0CK2FCG1K",
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi 5 16GB",
@@ -1965,7 +2208,10 @@
   "retailer_name": "PiShop.us",
   "retailer_verified": true,
   "best_for": "Only if you truly need 16GB (large LLMs, many containers)",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi 400",
@@ -1983,13 +2229,16 @@
   "power": "5V/3A USB-C; typical ~800mA (~4W)",
   "software": "Raspberry Pi OS",
   "price_usd": 60,
-  "price_note": "Unit $60, kit $80 (official product brief). Adafruit unit $60 (Dec 2026).",
+  "price_note": "Amazon $89.99 (Pi 400 Keyboard Only), sold by M-X-C Tech, only 8 left in stock; Unit $60, kit $80 (official product brief). Adafruit unit $60 (Dec 2026).",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-400/",
   "retailer_url": "https://www.adafruit.com/product/4795",
   "retailer_name": "Adafruit",
   "retailer_verified": true,
   "best_for": "Cheapest complete Pi desktop or learning machine with GPIO access",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 89.99,
+  "amazon_url": "https://www.amazon.com/dp/B08T6KSF7F",
+  "amazon_seller": "M-X-C Tech"
  },
  {
   "name": "Raspberry Pi 500",
@@ -2007,13 +2256,16 @@
   "power": "5V USB-C (5A recommended); typical ~800mA (~4W)",
   "software": "Raspberry Pi OS",
   "price_usd": 180,
-  "price_note": "Official: unit $180, desktop kit $200 (raspberrypi.com, Dec 2026). Launched at $90. Amazon (US unit, SC1231) price not shown.",
+  "price_note": "Amazon $238.99 (third-party seller Platinum Micro); official price $180 (raspberrypi.com); Dec 2026.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-500/",
-  "retailer_url": "https://www.amazon.com/dp/B0DPX84896",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": "https://www.raspberrypi.com/products/raspberry-pi-500/",
+  "retailer_name": "Raspberry Pi (official price)",
+  "retailer_verified": false,
   "best_for": "Pi 5-class desktop in a keyboard",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 238.99,
+  "amazon_url": "https://www.amazon.com/dp/B0DPX84896",
+  "amazon_seller": "Platinum Micro"
  },
  {
   "name": "Raspberry Pi 500+",
@@ -2031,13 +2283,16 @@
   "power": "5V USB-C (5A recommended); typical ~800mA with LEDs off and SSD idle",
   "software": "Raspberry Pi OS",
   "price_usd": 410,
-  "price_note": "Official: unit $410, kit $430 (launched at $200). Amazon US unit $387.99 (Dec 2026).",
+  "price_note": "Amazon $387.99; official price $410 (raspberrypi.com); Dec 2026.",
   "manufacturer_url": "https://www.raspberrypi.com/products/raspberry-pi-500-plus/",
-  "retailer_url": "https://www.amazon.com/dp/B0FT96R1MN",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": "https://www.raspberrypi.com/products/raspberry-pi-500-plus/",
+  "retailer_name": "Raspberry Pi (official price)",
+  "retailer_verified": false,
   "best_for": "Premium all-in-one Pi desktop. Cheaper than a 16GB Pi 5 ($385) plus an SSD",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": 387.99,
+  "amazon_url": "https://www.amazon.com/dp/B0FT96R1MN",
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi Compute Module 4",
@@ -2061,7 +2316,10 @@
   "retailer_name": "PiShop.us",
   "retailer_verified": true,
   "best_for": "Embedding a Pi into custom products and industrial carriers",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Raspberry Pi Compute Module 5 (+ CM5 IO Board)",
@@ -2085,7 +2343,10 @@
   "retailer_name": "PiShop.us",
   "retailer_verified": true,
   "best_for": "Pi 5 performance in custom carriers, rugged or industrial builds, ECC RAM",
-  "group": "Raspberry Pi"
+  "group": "Raspberry Pi",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Milk-V Duo 256M",
@@ -2109,7 +2370,10 @@
   "retailer_name": "Arace Tech (official Milk-V distributor)",
   "retailer_verified": true,
   "best_for": "Cheapest real Linux + camera/NPU node, or an MCU replacement when an ESP32 runs out of RAM",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Milk-V Duo S",
@@ -2127,13 +2391,16 @@
   "power": "5V/1A via USB-C (PoE optional)",
   "software": "Vendor Buildroot/Debian images on an old BSP kernel. Thin community support compared with Pi, and no Armbian. RISC-V/ARM boot switch is novel but software is immature.",
   "price_usd": 9.99,
-  "price_note": "Arace Tech $9.99 (512MB, no eMMC, no Wi-Fi); $14.99-$55 for eMMC/Wi-Fi/PoE versions. Out of stock, Dec 2026.",
+  "price_note": "Amazon $56.90 (Wi-Fi version), sold by Kocoo Mall, only 5 left in stock; Arace Tech $9.99 (512MB, no eMMC, no Wi-Fi); $14.99-$55 for eMMC/Wi-Fi/PoE versions. Out of stock, Dec 2026.",
   "manufacturer_url": "https://milkv.io/docs/duo/getting-started/duos",
   "retailer_url": "https://arace.tech/products/milkv-duo-s",
   "retailer_name": "Arace Tech",
   "retailer_verified": true,
   "best_for": "Tiny headless RISC-V box: Ethernet + Wi-Fi sensor gateway or camera node",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 56.9,
+  "amazon_url": "https://www.amazon.com/dp/B0H17T21D9",
+  "amazon_seller": "Kocoo Mall"
  },
  {
   "name": "Sipeed LicheeRV Nano (B/E/W/WE)",
@@ -2151,13 +2418,16 @@
   "power": "5V via USB-C",
   "software": "Weak to fair. Sipeed Buildroot SDK plus Debian images on the vendor kernel. Early (70405) boards run the NPU stably only at 0.5 TOPS and have slower Wi-Fi. Shares its SoC with MaixCAM.",
   "price_usd": 32.9,
-  "price_note": "Spotpear $32.90 (Nano-B basic), Dec 2026; ships from China. Amazon US sells only 2-packs and a camera add-on.",
+  "price_note": "Amazon $25.99 (Nano-E with Ethernet), sold by ElecMii; Spotpear $32.90 (Nano-B basic, ships from China); Dec 2026",
   "manufacturer_url": "https://wiki.sipeed.com/hardware/en/lichee/RV_Nano/1_intro",
   "retailer_url": "https://spotpear.com/shop/Sipeed-LicheeRV-Nano-SG2002-256MB-WiFi6-ETH/LicheeRV-Nano-Basic.html",
   "retailer_name": "Spotpear",
   "retailer_verified": true,
   "best_for": "Ultra-small camera + display + audio Linux gadgets",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 25.99,
+  "amazon_url": "https://www.amazon.com/dp/B0DMV8T55H",
+  "amazon_seller": "ElecMii"
  },
  {
   "name": "Luckfox Pico Mini (A/B)",
@@ -2175,13 +2445,16 @@
   "power": "5V via USB-C",
   "software": "Luckfox SDK with Buildroot or Ubuntu 22.04 rootfs on Rockchip's vendor kernel. Good Luckfox wiki docs (RKNN, LVGL). Essentially no mainline/Armbian support. 64MB RAM limits it to tiny userlands.",
   "price_usd": 9.99,
-  "price_note": "Luckfox store $9.99 (Mini A, 64MB, no header); Mini B $14.99. Dec 2026.",
+  "price_note": "Amazon $17.99, sold by EC Buying, only 4 left in stock; Luckfox store $9.99 (Mini A, 64MB, no header); Mini B $14.99. Dec 2026.",
   "manufacturer_url": "https://wiki.luckfox.com/Luckfox-Pico/Luckfox-Pico-RV1103/",
   "retailer_url": "https://www.luckfox.com/Luckfox-Pico-Mini-A",
   "retailer_name": "Luckfox official store",
   "retailer_verified": true,
   "best_for": "Embedding Linux + camera where an ESP32-CAM is too weak",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 17.99,
+  "amazon_url": "https://www.amazon.com/dp/B0DPM4ZPCC",
+  "amazon_seller": "EC Buying"
  },
  {
   "name": "Luckfox Pico Max",
@@ -2199,13 +2472,16 @@
   "power": "5V via USB-C",
   "software": "Vendor Luckfox SDK (Buildroot or Ubuntu 22.04) on the vendor kernel. Docs are good for the RKNN/camera pipeline, but there is no mainline/Armbian path.",
   "price_usd": 37.99,
-  "price_note": "Luckfox store $37.99 (Max, 256MB, no header), Dec 2026. Waveshare lists Pro/Max at $32.99-$38.99 (approx.).",
+  "price_note": "Amazon $45.99, sold by waveshare, only 9 left in stock; Luckfox store $37.99 (Max, 256MB, no header), Dec 2026. Waveshare lists Pro/Max at $32.99-$38.99 (approx.).",
   "manufacturer_url": "https://wiki.luckfox.com/Luckfox-Pico-Pro-Max",
   "retailer_url": "https://www.waveshare.com/luckfox-pico-pro.htm",
   "retailer_name": "Waveshare (Pico Pro/Max listing)",
   "retailer_verified": true,
   "best_for": "Wired IP camera / tiny edge-AI vision node with Ethernet",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 45.99,
+  "amazon_url": "https://www.amazon.com/dp/B0CKR2GD9X",
+  "amazon_seller": "waveshare"
  },
  {
   "name": "Luckfox Pico Ultra W",
@@ -2223,13 +2499,16 @@
   "power": "5V via USB-C, or PoE (802.3af) with the PoE module",
   "software": "Vendor SDK (Buildroot / Ubuntu 22.04) on Rockchip's BSP kernel. Fine for appliance builds, but no mainline/Armbian support.",
   "price_usd": 46.99,
-  "price_note": "Luckfox store $46.99 (Ultra W board only, 256MB), Dec 2026. PoE and LCD kits cost $58.99-$81.99.",
+  "price_note": "Amazon $62.39, sold by Ethink, only 17 left in stock; Luckfox store $46.99 (Ultra W board only, 256MB), Dec 2026. PoE and LCD kits cost $58.99-$81.99.",
   "manufacturer_url": "https://wiki.luckfox.com/Luckfox-Pico-Ultra",
   "retailer_url": "https://www.luckfox.com/EN-Luckfox-Pico-Ultra",
   "retailer_name": "Luckfox official store",
   "retailer_verified": true,
   "best_for": "PoE/Wi-Fi smart camera, doorbell, small touchscreen panel",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 62.39,
+  "amazon_url": "https://www.amazon.com/dp/B0D8T54XJR",
+  "amazon_seller": "Ethink"
  },
  {
   "name": "Onion Omega2+ (legacy)",
@@ -2253,7 +2532,10 @@
   "retailer_name": "Onion store",
   "retailer_verified": true,
   "best_for": "Maintaining existing Omega deployments only; prefer an OpenWrt router or a Luckfox/Milk-V board for new builds",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Radxa ZERO 3W / 3E",
@@ -2270,14 +2552,17 @@
   "form_factor": "Raspberry Pi Zero footprint",
   "power": "5V/2A via USB-C",
   "software": "Fair to good. Radxa OS (Debian) plus Armbian. RK3566 mainline is solid for headless use (Panfrost GPU); NPU/VPU still need vendor kernels. Faster CPU and USB 3 than a Pi Zero 2 W.",
-  "price_usd": 62.98,
+  "price_usd": null,
   "price_note": "Amazon US $62.98 (3W, 1GB, no eMMC, no header), Dec 2026.",
   "manufacturer_url": "https://docs.radxa.com/en/zero/zero3",
-  "retailer_url": "https://www.amazon.com/dp/B0CZD4HS2H",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Pi Zero-sized Pi-hole/Tailscale node or a tiny Wi-Fi 6 + USB3 gadget",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 62.98,
+  "amazon_url": "https://www.amazon.com/dp/B0CZD4HS2H",
+  "amazon_seller": null
  },
  {
   "name": "Orange Pi Zero 2W",
@@ -2294,14 +2579,17 @@
   "form_factor": "Raspberry Pi Zero footprint",
   "power": "5V 2-3A via USB-C",
   "software": "Fair. Orange Pi Debian/Ubuntu images on vendor kernels (sporadic updates). Armbian community images exist. H616/H618 mainline is decent for headless use, and Allwinner has good open-source community history (linux-sunxi).",
-  "price_usd": 62.99,
+  "price_usd": null,
   "price_note": "Amazon US $62.99 (2GB, sold by Orange Pi Official), Dec 2026.",
   "manufacturer_url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-2W.html",
-  "retailer_url": "https://www.amazon.com/dp/B0H4LK79GQ",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Drop-in Pi Zero 2 W alternative with more RAM",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 62.99,
+  "amazon_url": "https://www.amazon.com/dp/B0H4LK79GQ",
+  "amazon_seller": null
  },
  {
   "name": "Banana Pi BPI-M4 Zero",
@@ -2319,13 +2607,16 @@
   "power": "5V/3A via USB-C",
   "software": "Fair. Banana Pi Android/Debian BSP images. Armbian community support exists (kernel 6.1/6.6 builds). Vendor long-term updates are historically weak, so plan on Armbian.",
   "price_usd": 64.95,
-  "price_note": "Ameridroid $64.95 (2GB/8GB eMMC), out of stock, Dec 2026.",
+  "price_note": "Amazon $69.50 (2GB/8GB eMMC basic kit), sold by youyeetoo tech; Ameridroid $64.95 (2GB/8GB eMMC), out of stock, Dec 2026.",
   "manufacturer_url": "https://wiki.banana-pi.org/Banana_Pi_BPI-M4_Zero",
   "retailer_url": "https://ameridroid.com/products/banana-pi-m4-zero",
   "retailer_name": "Ameridroid (US)",
   "retailer_verified": true,
   "best_for": "Zero-form-factor build that needs onboard eMMC instead of SD",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 69.5,
+  "amazon_url": "https://www.amazon.com/dp/B0DDY328MQ",
+  "amazon_seller": "youyeetoo tech"
  },
  {
   "name": "Orange Pi Zero 3",
@@ -2342,14 +2633,17 @@
   "form_factor": "Compact square (Orange Pi Zero series)",
   "power": "5V/3A USB-C",
   "software": "Fair. Orange Pi Debian 11/12 and Ubuntu 20.04/22.04 images. Armbian supports the Zero 3 and is the recommended route. Mainline H618 works well headless.",
-  "price_usd": 43.99,
+  "price_usd": null,
   "price_note": "Amazon US $43.99 (1.5GB, sold by Orange Pi), Dec 2026.",
   "manufacturer_url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-3.html",
-  "retailer_url": "https://www.amazon.com/dp/B0CB1B5H58",
-  "retailer_name": "Amazon US (sold by Orange Pi)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Cheap Gigabit headless node: Pi-hole, WireGuard/Tailscale exit, Home Assistant satellite",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 43.99,
+  "amazon_url": "https://www.amazon.com/dp/B0CB1B5H58",
+  "amazon_seller": "Orange Pi"
  },
  {
   "name": "Libre Computer Le Potato (AML-S905X-CC)",
@@ -2366,14 +2660,17 @@
   "form_factor": "Raspberry Pi 3 Model B+ footprint and port layout",
   "power": "Micro-USB 5V. About 2.5W typical, 4W full load.",
   "software": "Best upstream story here: mainline Linux since 4.13 and upstream U-Boot, with software support promised to 2047. Official Debian/Ubuntu images. Weak points: old CPU, 100Mb Ethernet, no Wi-Fi.",
-  "price_usd": 60,
-  "price_note": "Amazon US $60.00 (2GB), Dec 2026. Libre Computer MSRP $50 (1GB) / $70 (2GB).",
+  "price_usd": 70,
+  "price_note": "Amazon $60.00 (2GB); Libre Computer list price $50 (1GB) / $70 (2GB); Dec 2026",
   "manufacturer_url": "https://libre.computer/products/aml-s905x-cc/",
-  "retailer_url": "https://www.amazon.com/dp/B074P6BNGZ",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": "https://libre.computer/products/aml-s905x-cc/",
+  "retailer_name": "Libre Computer (list price)",
+  "retailer_verified": false,
   "best_for": "Long-lived appliance or kiosk where mainline kernel support matters more than speed",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 60,
+  "amazon_url": "https://www.amazon.com/dp/B074P6BNGZ",
+  "amazon_seller": null
  },
  {
   "name": "Libre Computer Sweet Potato (AML-S905X-CC-V2)",
@@ -2390,14 +2687,17 @@
   "form_factor": "Pi 3 B-like footprint with USB-C power",
   "power": "5V USB-C, or PoE via the mezzanine header",
   "software": "Excellent mainline: device tree is in mainline Linux and the 6.12/6.18 LTS kernels; Libre also maintains its own kernel. UEFI boot.",
-  "price_usd": 60,
-  "price_note": "Amazon US $60.00 for the 2GB, in stock (Dec 2026). MSRP $50 (1GB) / $70 (2GB).",
+  "price_usd": 70,
+  "price_note": "Amazon $60.00 (2GB, sold by LoveRPi), in stock; Libre Computer list price $50 (1GB) / $70 (2GB); Dec 2026",
   "manufacturer_url": "https://libre.computer/products/aml-s905x-cc-v2/",
-  "retailer_url": "https://www.amazon.com/dp/B0CHHJX44N",
-  "retailer_name": "Amazon US (LoveRPi)",
-  "retailer_verified": true,
+  "retailer_url": "https://libre.computer/products/aml-s905x-cc-v2/",
+  "retailer_name": "Libre Computer (list price)",
+  "retailer_verified": false,
   "best_for": "Set-and-forget upstream-kernel Linux box with PoE",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 60,
+  "amazon_url": "https://www.amazon.com/dp/B0CHHJX44N",
+  "amazon_seller": "LoveRPi"
  },
  {
   "name": "BeagleBone Black (Rev C)",
@@ -2415,13 +2715,16 @@
   "power": "5V barrel jack or mini-USB, or 5V via expansion header",
   "software": "Very good mainline (AM335x has been upstream for over a decade). BeagleBoard Debian images. PRU real-time tooling is unique. CPU is slow by 2026 standards.",
   "price_usd": 122.21,
-  "price_note": "DigiKey US $122.21 single unit, in stock (Dec 2026).",
+  "price_note": "Amazon $94.99, sold by AmpOhm360; DigiKey US $122.21 single unit, in stock (Dec 2026).",
   "manufacturer_url": "https://www.beagleboard.org/boards/beaglebone-black",
   "retailer_url": "https://www.digikey.com/en/products/detail/beagleboard-by-seeed-studio/102110420/12719590",
   "retailer_name": "DigiKey",
   "retailer_verified": true,
   "best_for": "Hard-real-time I/O (PRUs), industrial control, capes",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 94.99,
+  "amazon_url": "https://www.amazon.com/dp/B0GW7RS84G",
+  "amazon_seller": "AmpOhm360"
  },
  {
   "name": "Orange Pi 3B",
@@ -2438,14 +2741,17 @@
   "form_factor": "Raspberry Pi 4 B-like footprint",
   "power": "5V/3A USB-C",
   "software": "Fair. Orange Pi Debian/Ubuntu/Android images on a vendor kernel. Armbian community support. Board-level mainline support is limited, though the RK3566 SoC is well upstreamed.",
-  "price_usd": 70.99,
+  "price_usd": null,
   "price_note": "Amazon US $70.99 for the 2GB, 1 left in stock (Dec 2026). orangepi.net lists the 4GB at $108 (approx.).",
   "manufacturer_url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-3B.html",
-  "retailer_url": "https://www.amazon.com/dp/B0CDQ99CBR",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Cheapest Pi-sized board with an NVMe slot: small NAS or self-hosting node",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 70.99,
+  "amazon_url": "https://www.amazon.com/dp/B0CDQ99CBR",
+  "amazon_seller": null
  },
  {
   "name": "Pine64 Quartz64 Model B",
@@ -2469,7 +2775,10 @@
   "retailer_name": "Pine Store",
   "retailer_verified": true,
   "best_for": "Mainline-friendly tinkering/server board with M.2",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "Arduino UNO Q (2GB / 4GB)",
@@ -2487,13 +2796,16 @@
   "power": "USB-C PD (15W+ supply, e.g. 5V/3A) or 7-24V VIN",
   "software": "Good and improving. Arduino ships Debian with upstream kernel support, Docker/Compose and App Lab (Python + sketches, with a bridge to the MCU). Young ecosystem, and NPU/AI tooling is less mature than RKNN/TI. Needs a PD dock for desktop use.",
   "price_usd": 59,
-  "price_note": "Arduino Store USA $59 (2GB/16GB, in stock) and $79 (4GB/32GB) (Dec 2026).",
+  "price_note": "Amazon $59.00 (2GB), sold by Arduino, in stock; Arduino Store USA $59 (2GB/16GB, in stock) and $79 (4GB/32GB) (Dec 2026).",
   "manufacturer_url": "https://www.arduino.cc/product-uno-q",
   "retailer_url": "https://store-usa.arduino.cc/products/uno-q",
   "retailer_name": "Arduino Store USA",
   "retailer_verified": true,
   "best_for": "Linux + real-time Arduino I/O on one board; robotics or a local-agent hardware bridge",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 59.0,
+  "amazon_url": "https://www.amazon.com/dp/B0FVLQLMSV",
+  "amazon_seller": "Arduino"
  },
  {
   "name": "BeagleY-AI",
@@ -2517,7 +2829,10 @@
   "retailer_name": "DigiKey",
   "retailer_verified": true,
   "best_for": "Open-hardware vision/AI on a Pi-shaped board, with real-time cores",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "StarFive VisionFive 2",
@@ -2535,13 +2850,16 @@
   "power": "9-12V USB-C PD (up to 30W), or 5V/3A via GPIO header. PoE via HAT.",
   "software": "Best-supported RISC-V SBC. Much of the JH7110 is upstream in 6.x kernels, with Debian/Ubuntu/Fedora riscv64 images. The GPU stack is weak or proprietary, and RISC-V package gaps remain. Slower than a Pi 4 per core.",
   "price_usd": 81.99,
-  "price_note": "Waveshare $81.99 for the 4GB board only, up to $170.99 for kits (Dec 2026).",
+  "price_note": "Amazon $89.99, sold by WayPonDEV, in stock; Waveshare $81.99 for the 4GB board only, up to $170.99 for kits (Dec 2026).",
   "manufacturer_url": "https://www.starfivetech.com/en/index.php?s=hardware&c=show&id=14",
   "retailer_url": "https://www.waveshare.com/visionfive2.htm",
   "retailer_name": "Waveshare",
   "retailer_verified": true,
   "best_for": "Learning and porting software to RISC-V Linux",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 89.99,
+  "amazon_url": "https://www.amazon.com/dp/B0BGM6STN8",
+  "amazon_seller": "WayPonDEV"
  },
  {
   "name": "Radxa ROCK 5C (and 5C Lite)",
@@ -2558,14 +2876,17 @@
   "form_factor": "Raspberry Pi 4/5 B footprint",
   "power": "5V USB-C (Radxa 30W PD adapter recommended)",
   "software": "Fair to good. Radxa OS (Debian) on the vendor 6.1 BSP. Armbian support exists. RK3588 mainline is now usable headless (Panthor GPU, USB3, PCIe, HDMI). NPU/VPU work best on the vendor kernel. Weaker than Pi on polish and long-term images.",
-  "price_usd": 117.99,
+  "price_usd": null,
   "price_note": "Amazon US $117.99 for the 2GB (Dec 2026). The listing covers both 5C and Lite; confirm the SoC before buying.",
   "manufacturer_url": "https://radxa.com/products/rock5/5c/",
-  "retailer_url": "https://www.amazon.com/dp/B0CYZYGJXH",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Pi 5 footprint with roughly 1.5-2x Pi 5 multicore performance plus an NPU",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 117.99,
+  "amazon_url": "https://www.amazon.com/dp/B0CYZYGJXH",
+  "amazon_seller": null
  },
  {
   "name": "Orange Pi 5 Pro",
@@ -2582,14 +2903,17 @@
   "form_factor": "Close to Pi B footprint (slightly longer)",
   "power": "5V/5A USB-C",
   "software": "Fair. Orange Pi OS, Ubuntu and Debian on the vendor kernel. Armbian has community support. Orange Pi updates tend to lag and docs are rough; mainline RK3588S is usable but not plug-and-play for every peripheral.",
-  "price_usd": 216.99,
+  "price_usd": null,
   "price_note": "Amazon US $216.99 for the 8GB, 3 left in stock (Dec 2026).",
   "manufacturer_url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5-Pro.html",
-  "retailer_url": "https://www.amazon.com/dp/B0H74W6HG5",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Pi 5-sized home server with an onboard M.2 slot and dual HDMI",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 216.99,
+  "amazon_url": "https://www.amazon.com/dp/B0H74W6HG5",
+  "amazon_seller": null
  },
  {
   "name": "Orange Pi 5 Max",
@@ -2606,14 +2930,17 @@
   "form_factor": "Near Pi B footprint",
   "power": "5V/5A USB-C",
   "software": "Fair. Same Orange Pi vendor-image caveats as the 5 Pro. Armbian support exists. The full RK3588 is better upstream than older Rockchip SoCs, but expect vendor kernels for NPU/VPU.",
-  "price_usd": 168.99,
+  "price_usd": null,
   "price_note": "Amazon US $168.99 for the 6GB, 5 left in stock (Dec 2026).",
   "manufacturer_url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5-Max.html",
-  "retailer_url": "https://www.amazon.com/dp/B0HKVWP5G6",
-  "retailer_name": "Amazon US",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Pi 5-sized board with 2.5GbE, Wi-Fi 6E and PCIe 3.0 x4 NVMe: NAS or router or self-hosting",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 168.99,
+  "amazon_url": "https://www.amazon.com/dp/B0HKVWP5G6",
+  "amazon_seller": null
  },
  {
   "name": "Radxa ROCK 5B+ (successor to ROCK 5B)",
@@ -2637,7 +2964,10 @@
   "retailer_name": "Arace Tech",
   "retailer_verified": true,
   "best_for": "Best-supported RK3588 board: dual NVMe, 2.5GbE, HDMI-in, cellular",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": null,
+  "amazon_url": null,
+  "amazon_seller": null
  },
  {
   "name": "NVIDIA Jetson Orin Nano Super Developer Kit",
@@ -2655,13 +2985,16 @@
   "power": "DC barrel jack, 19V adapter included; 7-25W modes",
   "software": "Excellent for AI: JetPack (Ubuntu-based L4T) with CUDA/TensorRT, Isaac and Metropolis; runs local LLMs and VLMs. Vendor kernel, not mainline; setup is fiddly for Linux newcomers.",
   "price_usd": 399,
-  "price_note": "SparkFun $399.00, in stock (Dec 2026). Amazon listing showed no price. Launch MSRP $249.",
+  "price_note": "Amazon $399.00, sold by Amazon.com, in stock; SparkFun $399.00, in stock; Dec 2026",
   "manufacturer_url": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
   "retailer_url": "https://www.sparkfun.com/nvidia-jetson-orin-nano-developer-kit.html",
   "retailer_name": "SparkFun",
   "retailer_verified": true,
   "best_for": "Local LLM/vision AI at the edge: the ceiling above Pi 5 + AI HAT",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 399.0,
+  "amazon_url": "https://www.amazon.com/dp/B0BZJTQ5YP",
+  "amazon_seller": "Amazon.com"
  },
  {
   "name": "Orange Pi 5 Plus",
@@ -2678,14 +3011,17 @@
   "form_factor": "Full-size SBC (not Pi-B compatible)",
   "power": "USB-C power",
   "software": "Orange Pi OS, Android 12, Debian 11, Ubuntu 22.04 (listing)",
-  "price_usd": 154.99,
+  "price_usd": null,
   "price_note": "Amazon $154.99 (4GB, sold by Orange Pi), buyable, Dec 2026; 6GB $163.99",
   "manufacturer_url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-5-plus.html",
-  "retailer_url": "https://www.amazon.com/dp/B0C5M9ZX17",
-  "retailer_name": "Amazon (Orange Pi)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Pi 5 alternative for homelab, router or NAS with dual 2.5GbE and NVMe",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 154.99,
+  "amazon_url": "https://www.amazon.com/dp/B0C5M9ZX17",
+  "amazon_seller": "Orange Pi"
  },
  {
   "name": "Orange Pi Zero 4",
@@ -2702,14 +3038,17 @@
   "form_factor": "Zero-class, smaller than a business card",
   "power": "USB-C",
   "software": "Orange Pi OS / Linux images",
-  "price_usd": 67.99,
+  "price_usd": null,
   "price_note": "Amazon $67.99 (4GB, sold by Orange Pi Official), in stock, Dec 2026",
   "manufacturer_url": "http://www.orangepi.org/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-Zero-4.html",
-  "retailer_url": "https://www.amazon.com/dp/B0HGDS6175",
-  "retailer_name": "Amazon (Orange Pi Official)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Small edge-AI or 4K media box far faster than a Pi Zero 2 W",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 67.99,
+  "amazon_url": "https://www.amazon.com/dp/B0HGDS6175",
+  "amazon_seller": "Orange Pi Official"
  },
  {
   "name": "ZimaBoard 2 (832)",
@@ -2726,13 +3065,16 @@
   "form_factor": "Fanless board with heatsink case",
   "power": "12 V 5 A supply; 10 W TDP",
   "software": "ZimaOS (preinstalled); runs standard x86 Linux or Windows",
-  "price_usd": 339.9,
+  "price_usd": null,
   "price_note": "Amazon $339.90 sold by IceWhale, in stock, Dec 2026; Zima store $339",
   "manufacturer_url": "https://www.zimaspace.com/products/single-board2-server",
-  "retailer_url": "https://www.amazon.com/dp/B0H1212BVP",
-  "retailer_name": "Amazon (IceWhale)",
-  "retailer_verified": true,
+  "retailer_url": null,
+  "retailer_name": null,
+  "retailer_verified": false,
   "best_for": "Two-drive NAS or homelab box that runs normal x86 software",
-  "group": "Other Linux SBC"
+  "group": "Other Linux SBC",
+  "amazon_usd": 339.9,
+  "amazon_url": "https://www.amazon.com/dp/B0H1212BVP",
+  "amazon_seller": "IceWhale"
  }
 ]
