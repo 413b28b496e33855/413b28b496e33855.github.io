@@ -56,9 +56,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->6 days, 60 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->7 days, 70 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-08">
+  <h2><a href="#2026-12-08">2026-12-08</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://cnx-software.com/2026/12/07/weact-esp32-s31-core-board-a-compact-wifi-6-ble-5-4-and-zigbee-thread-board-with-44-gpio-pins" rel="noopener noreferrer">WeAct ESP32-S31 Core Board exposes 44 GPIOs with WiFi 6, Bluetooth 5.4 and Thread/Zigbee</a></h3>
+      <p class="src">CNX Software · 2026-12-07</p>
+      <p>WeAct has introduced a compact 55.7 x 40 mm development board built around the ESP32-S31-WROOM-3 module. It carries a 320 MHz RISC-V CPU, 16 MB of flash, 16 MB of PSRAM, two USB-C ports, an RGB LED and a microSD slot. Wireless support covers WiFi 6, Bluetooth 5.4 LE and an 802.15.4 radio for Zigbee, Thread and Matter. WeAct publishes schematics, a datasheet, a STEP file and ESP-IDF code samples for the LED, microSD and UART on GitHub.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://cnx-software.com/2026/12/07/esp32-s3-watch-like-development-kit-features-1-69-inch-full-color-round-e-paper-display" rel="noopener noreferrer">Waveshare ESP32-S3 watch-style kit uses a 1.69-inch round color e-paper display</a></h3>
+      <p class="src">CNX Software · 2026-12-07</p>
+      <p>CNX Software reports that the Waveshare ESP32-S3-ePaper-1.69-ER2 is the first circular color e-paper ESP32-S3 development kit it has seen. The board has a 400x400 E6 full-color display with a 17 second full refresh, 8 MB of PSRAM and 32 MB of flash. It also includes two microphones, a speaker header, a QMI8658 motion sensor, an RTC and an AXP2101 power management chip for battery charging.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://cohere.com/blog/transcribe-2" rel="noopener noreferrer">Cohere releases Transcribe 2 and Transcribe 2 Nano as open-weight speech recognition models</a></h3>
+      <p class="src">Cohere · 2026-12-07</p>
+      <p>Cohere says Transcribe 2 has the lowest word error rate of any open model on its English and multilingual benchmarks. The company says the 450M-parameter Transcribe 2 Nano matches the original Transcribe at a quarter of its size. Both models add word-level timestamps, automatic language detection and verbatim or clean transcription modes. Cohere says they can run locally on-device and reports higher serving throughput on vLLM.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://github.com/mudler/LocalAI/releases/tag/v5.2.0" rel="noopener noreferrer">LocalAI 5.2.0 speeds up llama.cpp and adds multi-step agent automations</a></h3>
+      <p class="src">GitHub (LocalAI release) · 2026-12-05</p>
+      <p>The LocalAI 5.2.0 release notes say llama.cpp now adapts speculative drafting under load, speeds up GPU prompt processing and streams model experts when memory is tight. A paged serving option reads long prompts in smaller chunks so other chats keep streaming, with <code>paged_kv: false</code> restoring the upstream batch size. Agents gain an Automations feature that can start multi-step workflows from events, webhooks, schedules or incoming files, with optional approval before a step sends or deletes anything.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/" rel="noopener noreferrer">Two critical PingIDM flaws are exploited in attacks, CISA warns</a></h3>
+      <p class="src">SecurityWeek · 2026-12-07</p>
+      <p>SecurityWeek reports that CISA is warning of active exploitation of CVE-2026-80325 and CVE-2026-80326, both rated CVSS 9.3, in Ping Identity PingIDM. The first lets authenticated attackers execute arbitrary scripts on the IDM server through policy object validation. The second lets lower-privileged attackers bypass field-level access controls and escalate privileges. Versions 7.3.x through 8.1.x are affected, and new installs of 8.1.2, 8.0.3 and 7.5.4 are unaffected by default.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" rel="noopener noreferrer">TeamViewer patches a CVSS 10.0 remote code execution chain in Remote, Tensor and ONE</a></h3>
+      <p class="src">The Hacker News · 2026-12-07</p>
+      <p>TeamViewer released updates for all supported platforms to fix CVE-2026-125690, a vulnerability chain rated CVSS 10.0 that could allow code execution over a network. The company says a researcher reported it through its bug bounty program and that there is no indication of exploitation. As a precaution, a server-side measure makes affected clients accept connections only from partners they have connected to before. TeamViewer says this does not replace the update and recommends stopping the application if patching is not possible.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/mozilla-firefox-162-improves-privacy-adds-arc-browser-data-import" rel="noopener noreferrer">Firefox 162 strips tracking parameters from copied URLs and adds Arc data import</a></h3>
+      <p class="src">Linuxiac · 2026-12-08</p>
+      <p>Linuxiac reports that Firefox 162 removes tracking parameters when a tab URL is copied with the keyboard shortcut. It adds a <code>--start-maximized</code> command-line flag and support for importing data from the Arc browser. On Linux it fixes window position restore on GNOME 51 and later. For web developers, the release adds streaming uploads through the Fetch API, multiple import maps and declarative push messages.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-nasa-dart-mission-huge-crater.html" rel="noopener noreferrer">Hera's first images show a stadium-sized crater on Dimorphos left by NASA's DART impact</a></h3>
+      <p class="src">Phys.org · 2026-12-07</p>
+      <p>Phys.org reports that the first close-up images from ESA's Hera spacecraft show the face of Dimorphos struck by DART flattened into a crater about the size of a sports stadium. Hundreds of new boulders a few meters across orbit the asteroid pair, and Dimorphos is now tumbling. The side opposite the impact appears unchanged. The article says Hera's two cubesats will be released in January, and one is due to attempt a landing.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://www.sciencedaily.com/releases/2026/12/261201200725.htm" rel="noopener noreferrer">Neptune's deep atmosphere appears richer in oxygen than Uranus's, suggesting different origins</a></h3>
+      <p class="src">ScienceDaily · 2026-12-07</p>
+      <p>An international team that includes Southwest Research Institute scientists combined atmospheric chemistry models with carbon monoxide observations, including recent ALMA measurements. The study, published in Astronomy &amp; Astrophysics, finds that Neptune's deep atmosphere holds considerably more oxygen than Uranus's. The researchers say this suggests the two ice giants may not have formed from the same reservoir of early solar system material, despite their similar size and mass.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.bbc.com/news/articles/crwy4j7yvw4do" rel="noopener noreferrer">Zelensky warns Russia plans more hybrid attacks on the UK during London visit</a></h3>
+      <p class="src">BBC News · 2026-12-07</p>
+      <p>Ukrainian President Volodymyr Zelensky told the Daily Telegraph that Russia hates the UK and will launch many hybrid attacks, including on the City of London's financial markets. His comments followed a warning from MI6 chief Blaise Metreweli about Russian sabotage and cyber attacks across Europe, and a fake transcript of a UK-France leaders' call that Moscow amplified. Zelensky also called for frozen Russian assets to be released to fund Ukraine's war effort. He is in the UK for a parliamentary summit on Crimea.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-07">
   <h2><a href="#2026-12-07">2026-12-07</a></h2>
   <ol>
