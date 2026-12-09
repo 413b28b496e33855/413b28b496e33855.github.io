@@ -56,9 +56,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->7 days, 70 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->8 days, 80 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-09">
+  <h2><a href="#2026-12-09">2026-12-09</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/08/a-proper-esp32-os-from-scratch/" rel="noopener noreferrer">EspressoOS: a Unix-like OS written in Rust for the ESP32-S3</a></h3>
+      <p class="src">Hackaday · 2026-12-08</p>
+      <p>EspressoOS, by developer JorgeGBeltre, is a Unix-like operating system written in Rust for the Extensa-based ESP32-S3. It provides the usual Unix commands, runs ELF binaries with preemptive multitasking, and can be reached over serial or an SSH server. It uses both cores of the chip. Hackaday's writer notes the project does not look vibe-coded and wonders whether it is a toy or something people will actually use.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/09/usb-password-manager-is-offline-by-design/" rel="noopener noreferrer">Lomenett: an offline open-source USB password manager built on the RP2354</a></h3>
+      <p class="src">Hackaday · 2026-12-09</p>
+      <p>Lomenett is an open-source USB password manager that presents itself to the computer as a keyboard, so no software is needed on the host. It is built around an RP2354, which has no wireless hardware, with a CH32V003 handling power management. A 128x32 OLED and a thumb wheel are used for PIN entry and browsing. Credentials are added by mounting the device as USB mass storage and editing a plain-text file.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://github.com/open-webui/open-webui/releases/tag/v0.14.0" rel="noopener noreferrer">Open WebUI v0.14.0 adds programmatic tool calling and scheduled automations</a></h3>
+      <p class="src">GitHub (Open WebUI) · 2026-12-07</p>
+      <p>The v0.14.0 release of the self-hosted chat interface Open WebUI adds programmatic tool calling, where a model calls several tools from a short Python program and returns only what it needs. It also adds team sharing, scheduled automations with Python actions, per-project personal memories, background shell commands in chat and paragraph-level citations. The release notes report faster large uploads, with 20 files of 20 MB taking about 15 minutes instead of 29 in a pgvector test. CalDAV calendar sync and right-to-left layouts are also included.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.noze.it/en/insights/qwen-4-35b-a3b-local/" rel="noopener noreferrer">Guide to running the open-weight Qwen4-35B-A3B locally with 1M-token context</a></h3>
+      <p class="src">noze.it · 2026-12-06</p>
+      <p>The article describes Qwen4-35B-A3B as a multimodal mixture-of-experts model with 35B parameters, 3B active, and a native 1M-token context. It says a 20.5B n-gram table is read from disk by llama.cpp, letting machines with 24-32 GB of memory run it. Commands are given for Ollama, llama.cpp (b12969 or later, with MTP speculative decoding) and vLLM with FP8. The author notes that Qwen's benchmark figures have not yet been reproduced by third parties.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/" rel="noopener noreferrer">HashiCorp restricts software releases after CI compromise</a></h3>
+      <p class="src">SecurityWeek · 2026-12-08</p>
+      <p>HashiCorp says it detected malicious activity in its CI systems on Dec 5. Attackers reportedly used two of its GitHub bot accounts to plant credential-stealing code in 12 repositories. Aikido confirmed that credentials were exfiltrated for the Terraform providers for AWS, Google Cloud and Azure, and for Vault, Packer and the developer portal. HashiCorp found no evidence that published releases were compromised and advises users to pause automated upgrades and pin Terraform dependencies.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html" rel="noopener noreferrer">Critical ASP.NET flaw NemesIIS draws exploitation attempts within hours of disclosure</a></h3>
+      <p class="src">The Hacker News · 2026-12-09</p>
+      <p>CVE-2026-142748, nicknamed NemesIIS, is a CVSS 9.8 flaw that lets an unauthenticated attacker send a crafted request to an ASP.NET app on .NET Framework that allows runtime compilation and execute code. Searchlight Cyber reports finding it with OpenAI's Daybreak models, and Microsoft patched it in December's Patch Tuesday. Previdian recorded 126 exploitation attempts from 16 IP addresses within a day, mostly checking for code execution. No successful exploitation has been confirmed.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/sqlite-3-55-debuts-as-first-release-with-ai-assisted-development/" rel="noopener noreferrer">SQLite 3.55 is the first release developed with AI assistance</a></h3>
+      <p class="src">Linuxiac · 2026-12-07</p>
+      <p>SQLite 3.55.0 is the first release since the project moved to AI-assisted development, and creator Richard Hipp says 3.54.1 was the last written entirely by humans. The release notes cite fixes for obscure AI-discovered bugs, a new <code>SQLITE_LIMIT_CTES</code> limit against denial-of-service attacks, and about 10,000 lines of new CLI tests. The developers also removed the <code>dbdump.c</code> and <code>vtshim.c</code> extensions from the source tree so they do not become targets for AI bug scanners.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/truenas-27-released-with-native-s3-storage-and-openzfs-2-4/" rel="noopener noreferrer">TrueNAS 27 adds native S3 storage and OpenZFS 2.4</a></h3>
+      <p class="src">Linuxiac · 2026-12-08</p>
+      <p>TrueNAS 27 adds native S3-compatible object storage in which each bucket is a ZFS dataset with snapshots, encryption and replication. The service is free in the Community Edition. The release runs on Linux kernel 6.18 and OpenZFS 2.4, adds full LXC container support, and includes early MCP integration for AI agents. TrueNAS is also moving to an annual major release cycle, and S3 Object Lock and object versioning require a paid subscription.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/" rel="noopener noreferrer">NASA's IMAP reveals new structures at the edge of the solar system</a></h3>
+      <p class="src">NASA Science · 2026-12-08</p>
+      <p>The first six months of data from NASA's IMAP mission show a new filament structure, which suggests the edge of the heliosphere is scalloped and changes over time. The data also show an unexplained new structure in the heliosphere's tail, a narrower-than-expected ribbon, and a belt that is really a collection of distinct features. The results place the solar system in the overlap of two interstellar clouds, the G-cloud and the local interstellar cloud.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://bbc.com/news/articles/cr782q4gv2glo" rel="noopener noreferrer">Houthi missile strike damages Riyadh's Kingdom Tower, at least 13 hurt</a></h3>
+      <p class="src">BBC News · 2026-12-09</p>
+      <p>At least 13 people were injured when Riyadh's 300m Kingdom Tower was damaged on Tuesday night. A Saudi-led coalition says two Houthi ballistic missiles were intercepted, though it is unclear whether the building was hit by debris or a missile. The Houthis had warned of the strike, which followed a Dec 6 drone strike on the Al Faisaliah Tower. The Houthi health ministry says a Saudi strike on a Sanaa power station killed eight people.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-08">
   <h2><a href="#2026-12-08">2026-12-08</a></h2>
   <ol>
