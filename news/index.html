@@ -56,9 +56,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->8 days, 80 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->9 days, 90 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-10">
+  <h2><a href="#2026-12-10">2026-12-10</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://blog.adafruit.com/2026/12/09/st-said-no-so-a-team-wrote-open-source-st-link-compatible-firmware/" rel="noopener noreferrer">Open-source Hybridlink firmware turns ST-Link probes into ST-Link or CMSIS-DAP debuggers</a></h3>
+      <p class="src">Adafruit Blog · 2026-12-09</p>
+      <p>STM32World has released Hybridlink, open-source debug probe firmware that can be switched over USB between ST-Link/V2-1 and CMSIS-DAP modes. In ST-Link mode it works with STM32CubeIDE and OpenOCD, while the DAPLink-compatible mode programs and debugs non-ST targets; the team says it flashed an RP2350 from VS Code with the Pico SDK. STM32World says ST declined to supply its firmware or binaries, so the team wrote the code from scratch with Claude. The source is MIT licensed and still a work in progress, and the report warns that converting a probe carries some risk.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://blog.adafruit.com/2026/12/09/ms-dos-without-the-bloat-on-raspberry-pi/" rel="noopener noreferrer">Bare Metal DOS runs a DOSBox core directly on Raspberry Pi hardware</a></h3>
+      <p class="src">Adafruit Blog · 2026-12-09</p>
+      <p>GitHub user mmoroca's Bare Metal DOS (BM-DOS) runs a port of the DOSBox core directly on Raspberry Pi hardware, using the Circle bare-metal C++ environment for USB, microSD, audio and display. It is reported to start about as fast as a 486DX2 PC, with a BIOS-style setup screen for emulated RAM, graphics and sound cards plus the Pi's clock and thermal limits. IPX network packets are wrapped in UDP so multiplayer DOS games work over modern networks, and several Pis can play Doom together. It runs on the Raspberry Pi 3 and newer, with a prebuilt image for microSD.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://madeinjapan.dev/news/nanbeige4-3-3b-open-agent-model-benchmarks/" rel="noopener noreferrer">Nanbeige4.3-3B: a 2.6 GiB Apache 2.0 agent model with GGUF and Ollama builds</a></h3>
+      <p class="src">madeinjapan.dev · 2026-12-09</p>
+      <p>Nanbeige published Nanbeige4.3-3B on Hugging Face under Apache 2.0, with a Q4_K_M GGUF of 2.60 GiB aimed at terminal use, tool calling and search on 8 GB devices. The model card reports a 41-benchmark average of 50.67 against 30.72 for Qwen3.5-9B, but these figures are self-reported. Artificial Analysis gives it an Intelligence Index of 15, which the article says is not a frontier result. The GGUF build needs a recent llama.cpp, and an Ollama listing exists.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://onpremworld.com/en/news/2026-12-vllm-v0-35-python-3-14-rocm-10-1" rel="noopener noreferrer">vLLM v0.35 moves images to Python 3.14 and ships 24 security fixes</a></h3>
+      <p class="src">OnPrem World · 2026-12-08</p>
+      <p>vLLM v0.35.0 switches its official Docker images from Python 3.12 to Python 3.14, builds against CUDA 13.2.1, and moves AMD images to ROCm 10.1. The release adds models including Kimi K3.1 Pro and Thinking Machines Inkling 2, and bundles 24 security pull requests, among them a fix for an authentication bypass through <code>--root-path</code> prefix matching. Mamba1 models, DBRX and the <code>lm-format-enforcer</code> backend are removed, and several legacy entry points are slated for removal in v0.37.0. OnPrem World advises testing in a copy of production first because custom Python 3.12 packages will need rebuilding.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/cobalt-strike-licenses-revoked-after-mysterious-fortra-security-incident/" rel="noopener noreferrer">Fortra revokes all Cobalt Strike licenses after an 'AI-driven cybersecurity event'</a></h3>
+      <p class="src">SecurityWeek · 2026-12-09</p>
+      <p>Fortra has revoked all existing Cobalt Strike license keys in response to what it calls an 'AI-driven cybersecurity event'. The company says it disabled some public-facing services for Cobalt Strike, Brand Protection, Cloud Email Protection and Suspicious Email Analysis after detecting suspicious activity on November 30. Version 4.13.1 works only with newly issued licenses, though existing installations keep working until their licenses expire. Fortra says there is no evidence of customer information being compromised and has engaged an outside incident response firm, but has not said how AI was involved or why every key was revoked.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/syncthing-2-2-file-sync-tool-fixes-security-vulnerability/" rel="noopener noreferrer">Syncthing 2.2 fixes a folder-isolation flaw and adds versioning storage limits</a></h3>
+      <p class="src">Linuxiac · 2026-12-09</p>
+      <p>Syncthing 2.2 fixes a vulnerability that let a trusted peer device retrieve data blocks recently transferred to another device in a different shared folder, bypassing folder isolation. Linuxiac advises users running earlier versions to upgrade. The release also adds configurable maximum storage sizes for Trash Can and Simple file versioning, and token-based authentication for the <code>syncthing browse</code> command. It additionally fixes an issue where invalid files on remote devices were wrongly treated as available for sync.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Zed-Splits-Out-GPUI" rel="noopener noreferrer">Zed moves its GPUI Rust UI framework into a standalone repository</a></h3>
+      <p class="src">Phoronix · 2026-12-09</p>
+      <p>The Zed editor team has split GPUI, its GPU-accelerated Rust UI framework, out of the editor codebase into its own Git repository. Phoronix reports the move is meant to foster collaboration and adoption, and the project now has its own website at GPUI.rs. GPUI is already used by Zed and its Delta project, as well as open-source projects such as GitComet, OpenLogi and Quiet.md. The announcement was made on the Zed blog.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-roman-images-showcase-bestiary-galaxies.html" rel="noopener noreferrer">Roman Space Telescope releases its first seven images</a></h3>
+      <p class="src">Phys.org (Caltech) · 2026-12-08</p>
+      <p>NASA's Nancy Grace Roman Space Telescope has released its first seven images, including the Orion Nebula, the Fornax galaxy cluster, the Milky Way's center and the Abell 3128 cluster. Caltech says a single snapshot covers about 100 times more sky than Hubble, and the Milky Way mosaic holds 12 billion pixels. A scientist at the Space Telescope Science Institute says Roman took more data during commissioning than Hubble has in its whole lifetime. A coronagraph demonstration blocked more than 99.9999% of the light from the star Beta Carinae.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-star-nursery-earth-astronomers-newborn.html" rel="noopener noreferrer">Webb data hint at three newborn exomoons around the young planet STORM 58</a></h3>
+      <p class="src">Phys.org (Harvard CfA) · 2026-12-09</p>
+      <p>Astronomers using the James Webb Space Telescope report brightness dips in STORM 58, an object in the Orion Nebula about eight times Jupiter's mass, that they interpret as three candidate exomoons. The study, published in The Astrophysical Journal Letters, caught two transits for the fastest candidate and one each for the others. The researchers say dust clumps could still explain the dips, and an outside astronomer says a third dip at the same period is needed for confirmation. The team is preparing a proposal for more telescope time.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.npr.org/2026/12/08/g-s1-158050/germany-far-right-party" rel="noopener noreferrer">Far-right AfD's Ulrich Siegmund elected to lead the German state of Saxony-Anhalt</a></h3>
+      <p class="src">NPR (AP) · 2026-12-08</p>
+      <p>AP reports that regional lawmakers elected Ulrich Siegmund of the Alternative for Germany as governor of Saxony-Anhalt, the first time a far-right party has led a German state since World War II. He lost the first ballot by one vote and won the second with 44 votes, which means five lawmakers from other parties backed him. More than 2,000 people protested outside the parliament in Magdeburg. Chancellor Friedrich Merz called the result 'a profound turning point' for the country.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-09">
   <h2><a href="#2026-12-09">2026-12-09</a></h2>
   <ol>
