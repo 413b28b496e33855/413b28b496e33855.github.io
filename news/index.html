@@ -56,9 +56,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->9 days, 90 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->10 days, 100 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-11">
+  <h2><a href="#2026-12-11">2026-12-11</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/10/elecrow-thinknode-m8-an-nrf52840-lora-meshtastic-smartwatch-with-a-1-54-inch-e-ink-display-and-gps/" rel="noopener noreferrer">Elecrow ThinkNode M8 is an nRF52840 Meshtastic smartwatch with an E-Ink display and GPS</a></h3>
+      <p class="src">CNX Software · 2026-12-10</p>
+      <p>Elecrow has introduced the ThinkNode M8, a Meshtastic smartwatch built around a Nordic nRF52840 (Arm Cortex-M4F at 64 MHz) and a Semtech SX1262 LoRa transceiver. It has a 200 x 200 1.54-inch E-Ink display, built-in GPS, a 900mAh battery and Bluetooth 5.4 for phone pairing. Navigation uses a rotary crown and physical buttons rather than a touchscreen. CNX Software notes the specifications closely match the earlier ThinkNode M1, which uses the same MCU, radio, display and GPS in a handheld case.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/10/orange-pi-aifly-hi3403v100-ai-vision-sbc-targets-drones-robots-battery-powered-camera-applications/" rel="noopener noreferrer">Orange Pi AI FLY is a Hi3403V100 vision SBC with 10.4 TOPS aimed at drones and robots</a></h3>
+      <p class="src">CNX Software · 2026-12-10</p>
+      <p>Orange Pi's AI FLY board uses the HiSilicon Hi3403V100 SoC, which has four Cortex-A55 cores at 1.4GHz, a 500MHz MCU and up to 10.4 TOPS at INT8. It comes with 4GB or 8GB of LPDDR4X, an M.2 2280 slot for NVMe, HDMI 2.0, MIPI DSI, two MIPI CSI connectors for stereo vision, Gigabit Ethernet and Wi-Fi 5. A 40-pin GPIO header exposes UART, I2C, SPI, PWM and ADC. The listed typical power draw is 5.2W in a 4K30 plus 4 TOPS scenario, and the board is aimed at drones, robots and battery-powered cameras.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://ashutoshai.com/ai-compass/2026/12/10/zyphra-zaya1-5-8b-diffusion-open-coding-model/" rel="noopener noreferrer">Zyphra releases ZAYA1.5-8B-Diffusion, an Apache 2.0 self-speculative diffusion LLM with vLLM and GGUF support</a></h3>
+      <p class="src">AI Compass · 2026-12-10</p>
+      <p>Zyphra released ZAYA1.5-8B-Diffusion on Hugging Face under Apache 2.0, with day-0 vLLM serving support and GGUF builds. The mixture-of-experts model has 8.8B total and 1.3B active parameters. It drafts blocks of tokens by masked diffusion and verifies them autoregressively in the same forward pass. Zyphra reports decoding 1.7 to 2.1 times faster than the same weights run autoregressively, and 61.1% on SWE-bench Verified. These figures are the developer's own, and the speed numbers were measured on a single NVIDIA B200 GPU.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html" rel="noopener noreferrer">F5 confirms exploitation of a critical BIG-IP APM code-execution flaw and an AI Guardrails SSRF</a></h3>
+      <p class="src">The Hacker News · 2026-12-10</p>
+      <p>F5 says two vulnerabilities are being exploited. CVE-2026-145717 (CVSS v3 9.8) lets an unauthenticated remote attacker make BIG-IP APM's Traffic Management Microkernel run attacker-supplied code when a VDI profile is configured. CVE-2026-144435 is a server-side request forgery in the web interface of F5 AI Guardrails and AI Red Team, reachable by an authenticated administrator when a non-default setting is enabled. It is fixed in version 10.160.5.1. F5 said it has learned of exploitation of both flaws but gave no details on the actors or the scale.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks" rel="noopener noreferrer">Cisco warns of a new exploited zero-day in Secure Email Gateway</a></h3>
+      <p class="src">BleepingComputer · 2026-12-10</p>
+      <p>BleepingComputer reports that Cisco has warned of a new zero-day in its Secure Email Gateway that is being exploited in attacks. The flaw is tracked as CVE-2026-131530 and stems from insufficient protections in the email header parsing logic. An attacker can exploit it by sending a maliciously crafted email that hides arbitrary code in SMTP headers to an unpatched device. The article is attributed to reporter Sergiu Gatlan.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Servo-0.9-Released" rel="noopener noreferrer">Servo 0.9 can load Google Docs and is 55% faster on Speedometer 3.1 since September</a></h3>
+      <p class="src">Phoronix · 2026-12-11</p>
+      <p>Servo 0.9, the open-source browser engine, arrives with 585 commits since the previous monthly release. Google Docs now loads when experimental web platform features are enabled, and WebGPU content works better under the same option. Phoronix reports the Speedometer 3.1 benchmark is 55% faster than in September. The release adds the popover attribute, the CSS <code>random()</code> function, wider <code>align-content</code> support and partial <code>dominant-baseline</code> support, along with continued work on embedding.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/neovim-0-13-text-editor-adds-native-multiple-cursors/" rel="noopener noreferrer">Neovim 0.13 adds native multiple cursors and remote editing over SSH</a></h3>
+      <p class="src">Linuxiac · 2026-12-10</p>
+      <p>Neovim 0.13 can edit at several cursor positions at once without plugins; cursors are placed with <code>Q</code> or Ctrl-click and work in normal, visual and insert modes. The <code>:connect</code> command now discovers running instances and SSH hosts, and <code>:detach!</code> leaves a session running after the terminal closes. For plugin authors there is a coroutine-based <code>vim.async</code> module, and the <code>netrw</code> file browser is replaced by a Lua implementation called <code>dir.lua</code>. Terminal and remote clients now reject server-to-client API calls by default, and Linuxiac notes the release includes breaking changes to configurations and plugins.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury" rel="noopener noreferrer">BepiColombo becomes the first two-spacecraft mission at Mercury</a></h3>
+      <p class="src">ESA · 2026-12-10</p>
+      <p>ESA says the Mercury Planetary Orbiter and JAXA's Mio orbiter separated from one another on the night of 9 December 2026, after eight years of travel and a months-long sequence of arrival manoeuvres. BepiColombo is now the first mission orbiting Mercury with two spacecraft at once. ESA says measuring from two different locations will give a much more complete picture of the planet. ESA also published the first Mercury image from the mission's science camera.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://sciencedaily.com/releases/2026/12/261209235641.htm" rel="noopener noreferrer">Europa Clipper images Earth in infrared and as a crescent during its gravity-assist flyby</a></h3>
+      <p class="src">ScienceDaily · 2026-12-10</p>
+      <p>In material from NASA's Jet Propulsion Laboratory, Europa Clipper captured views of Earth during a 3 December flyby that used Earth's gravity to speed it toward Jupiter. Its E-THEMIS instrument scanned the planet every eight hours, and the final scan was assembled into an infrared portrait at roughly 25 kilometers per pixel. The flyby also served as a rehearsal for the spacecraft's nine science instruments, and its star trackers captured a farewell view of Earth. NASA says the spacecraft enters orbit around Jupiter in April 2030.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.bbc.com/news/articles/cxvg2mq375leo" rel="noopener noreferrer">Putin says conquest of eastern Ukraine is 'inevitable' at annual call-in event</a></h3>
+      <p class="src">BBC News · 2026-12-10</p>
+      <p>At his annual televised phone-in and news conference, Russian President Vladimir Putin said the pace of the war in Ukraine is 'accelerating' and that conquest of the eastern Donbas is 'inevitable'. He claimed Ukraine's control of Donetsk region fell from 18% to 8% this year. The BBC reports that independent estimates put Ukraine's share at about 20% and that Russia's advance has been far slower than its military suggests. Putin also said the conflict would end within months if Western support for Kyiv stopped.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-10">
   <h2><a href="#2026-12-10">2026-12-10</a></h2>
   <ol>
