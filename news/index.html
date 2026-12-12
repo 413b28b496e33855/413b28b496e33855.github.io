@@ -56,9 +56,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/" aria-current="page">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->10 days, 100 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->11 days, 110 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-12">
+  <h2><a href="#2026-12-12">2026-12-12</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/10/astronav-puts-rp2350-in-the-nose-of-a-rocket/" rel="noopener noreferrer">AstroNav Nano packs an RP2350A flight computer into a 16 × 13.6 mm model-rocket board</a></h3>
+      <p class="src">Hackaday · 2026-12-10</p>
+      <p>YoupSpace's AstroNav Nano combines a Raspberry Pi RP2350A, an ICM-45686 IMU, a BMP581 barometer and 2 MB of flash on a 16 × 13.6 mm PCB. The project's documentation calls it the world's smallest model rocket controller, a claim Hackaday says it cannot independently verify. Companion Mission Control software lets users plan a flight, for example the parachute deployment altitude. Flight data is logged at 20 samples per second in RAM and written to flash once the rocket has landed.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://blog.arduino.cc/2026/12/09/running-a-local-llm-on-the-arduino-uno-q-board-a-hands-on-project-using-arduino-app-lab/" rel="noopener noreferrer">Arduino tests a local language model on the UNO Q with App Lab</a></h3>
+      <p class="src">Arduino Blog · 2026-12-09</p>
+      <p>Arduino's blog walks through running a small language model on the UNO Q using App Lab, paired with a Modulino temperature and humidity module. The model turns sensor readings into plain-language status text without an internet connection. The article reports 13.67 GB of 21 GB disk in use and says a larger model can take over a minute per response. It concludes that compact models suit interactive use, while larger ones fit only batch jobs such as summarizing sensor logs.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/qvac/transcribepsy2" rel="noopener noreferrer">Tether's TranscribePsy2 open speech-recognition models run as GGUF on phones and laptops</a></h3>
+      <p class="src">Hugging Face Blog (QVAC) · 2026-12-10</p>
+      <p>Tether AI Research released TranscribePsy2 in a 0.6B size covering 25 European languages and a 254M size covering eight. The team says the 0.6B model beats NVIDIA's Parakeet-TDT-0.6B-v3 on all 25 Open ASR Leaderboard test sets, with 19% fewer errors in English. Both models are published as GGUF files for <code>qvac-fabric-speech.cpp</code> on phones and laptops, and run on GPUs through NeMo or TensorRT. The post advises against safety-critical or other high-stakes use without human oversight.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/phonon-15-languages" rel="noopener noreferrer">Gradium's small Phonon text-to-speech model adds ten languages, for 15 in total</a></h3>
+      <p class="src">Hugging Face Blog (Gradium) · 2026-12-10</p>
+      <p>Gradium extended its on-device Phonon text-to-speech model with Arabic, Dutch, Finnish, Hindi, Italian, Japanese, Korean, Norwegian, Polish and Swedish. The developers say the models have passed one million downloads and that native listeners preferred Phonon over comparable open on-device models in every language tested. It can be run from a terminal with <code>uvx ptts</code>, or in Python after <code>pip install ptts</code>. Packages for web, Swift, Android, Rust and C are listed, along with a Docker image with an OpenAI-compatible API and a Home Assistant app.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/" rel="noopener noreferrer">Palo Alto Networks warns of exploited PAN-OS SAML flaw CVE-2026-0342</a></h3>
+      <p class="src">SecurityWeek · 2026-12-11</p>
+      <p>Palo Alto Networks says exploit attempts have been seen against unpatched PAN-OS devices affected by CVE-2026-0342 (CVSS 8.3), an improper signature validation bug in SAML authentication. A crafted SAML response can cause denial of service or let attackers make unauthorized requests from the firewall to internal services. PA-Series, VM-Series and Panorama appliances with an active SAML profile are affected. CISA added the flaw to its KEV catalog with a December 24 patch deadline. Patches arrived December 9, with more hotfixes planned for December 16.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" rel="noopener noreferrer">Ryanair says breach at payment provider APEXX exposed data of about 500,000 passengers</a></h3>
+      <p class="src">BleepingComputer · 2026-12-11</p>
+      <p>Ryanair says an unauthorized party accessed the database of its payment service provider APEXX on or around December 3, exposing about 500,000 passengers' names, contact details and booking references. The airline says no payment data was compromised and its own IT systems were not affected. It has suspended payment processing through APEXX and restricted online changes to affected bookings. Ryanair warns the data could be used in targeted phishing that impersonates the airline.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/openwrt-limits-security-support-to-its-latest-stable-release/" rel="noopener noreferrer">OpenWrt limits security support to its latest stable release</a></h3>
+      <p class="src">Linuxiac · 2026-12-10</p>
+      <p>OpenWrt has revised its security policy so that only the latest stable series and the main development branch receive security maintenance. That leaves 25.12 as the only supported stable series. 24.10 reached end of life in September 2026, and users of it or older releases are advised to upgrade. The project cites the limited resources of its volunteer team and says that vulnerabilities fixed internally often receive no CVE identifier. A final 24.10.9 update is planned within two weeks.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/" rel="noopener noreferrer">NASA says Chandra confirms two supermassive black holes only 570 light-years apart</a></h3>
+      <p class="src">NASA Science · 2026-12-09</p>
+      <p>NASA says Chandra X-ray data and VLT MUSE spectroscopy confirm two growing supermassive black holes in the lensed system MG B2016+112, separated by about 570 light-years. NASA describes it as the smallest confirmed separation for such a pair when the universe was about two billion years old. The second black hole is heavily obscured by gas. The results are published in two papers, in The Astrophysical Journal and The Astrophysical Journal Letters. The black holes are not yet gravitationally bound to each other.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://www.space.com/astronomy/dwarf-planets/claude-ai-discovered-a-possible-dwarf-planet-hiding-in-public-data-in-just-5-hours" rel="noopener noreferrer">AI-driven search of public TESS data turns up a possible dwarf planet, TESS TNO-2</a></h3>
+      <p class="src">Space.com · 2026-12-10</p>
+      <p>Space.com reports that a University of Toronto PhD student, Nolan Koblischke, used an AI model to drive a shift-and-stack search of NASA TESS images and found a suspected trans-Neptunian object within about five hours. Named TESS TNO-2, it is estimated at 700 to 900 km across, roughly a third of Pluto's diameter, and about twice as far from the sun as Pluto. An MIT-led team independently found the same object in a separate arXiv preprint. The results are not yet peer-reviewed.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.bbc.com/news/articles/cm782y0v445do" rel="noopener noreferrer">Russian attacks kill 29 across Ukraine as Trump-backed holiday ceasefires are floated</a></h3>
+      <p class="src">BBC News · 2026-12-11</p>
+      <p>The BBC reports that Russian attacks killed 29 people across Ukraine on Friday, including 20 on a passenger bus in Zaporizhzhia and a car bomb in Kyiv that killed three senior military officers. President Zelensky called the bus strike absolutely insane. Trump said on Truth Social that Putin had agreed to ceasefires from 31 December to 2 January and 6 to 8 January. Zelensky said Ukraine supports the American proposals, with dates of 24-26 December also under discussion.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-11">
   <h2><a href="#2026-12-11">2026-12-11</a></h2>
   <ol>
