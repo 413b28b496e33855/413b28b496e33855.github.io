@@ -57,6 +57,7 @@
   #out { margin:0; height:26rem; overflow:auto; padding:.6rem; white-space:pre-wrap; word-break:break-all; font-size:13px; line-height:1.4; }
   .send { display:flex; gap:.4rem; padding:.5rem; border-top:1px solid var(--line); }
   .send input { flex:1; min-width:0; }
+  .send input.secret { border-color: var(--warn); }
   #cv { width:100%; height:26rem; display:block; }
   #legend { display:flex; flex-wrap:wrap; gap:.25rem 1rem; padding:.4rem .6rem; border-top:1px solid var(--line); font-size:.85rem; min-height:2.1rem; }
   #legend i { display:inline-block; width:.8rem; height:.8rem; margin-right:.35rem; vertical-align:-1px; }
@@ -118,6 +119,7 @@
   </div>
 
   <p class="hint">The plotter graphs lines that hold only numbers (<code>12 3.4 -5</code>) or labelled values (<code>temp:21.5 hum:40</code>), the same format as the Arduino Serial Plotter, up to 8 series. Example: <code>Serial.printf("temp:%.1f hum:%.0f\n", t, h);</code></p>
+  <p class="hint">When the board prints a line ending in <code>password:</code> (or passphrase/pin/psk), the send box hides the next thing you type and keeps it out of the terminal log and history. Esc cancels.</p>
   <footer>Uses the browser's Web Serial API. No trackers, no uploads, no accounts.</footer>
 </main>
 
@@ -158,11 +160,27 @@
       if (partialT === null && parts[i] !== "") partialT = new Date();
       partial += parts[i];
       if (i < parts.length - 1) {
-        pushLine(partial.replace(/\r/g, ""), partialT || new Date(), true);
+        const done = partial.replace(/\r/g, "");
+        pushLine(done, partialT || new Date(), true);
+        if (done.trim()) checkSecret(done);
         partial = ""; partialT = null;
       }
     }
+    if (partial.trim()) checkSecret(partial);
     schedule();
+  }
+  // a board asking for a password: hide the next thing typed, keep it out of the log + history
+  const SECRET_PROMPT = /\b(password|passphrase|passcode|pin|psk)\b[^\n]*[:?]\s*$/i;
+  let secretNext = false;
+  function checkSecret(s) { if (SECRET_PROMPT.test(s.replace(/\r/g, ""))) setSecret(true); }   // only send / Esc / disconnect turn it off
+  function setSecret(on) {
+    if (on === secretNext) return;
+    secretNext = on;
+    const tx = $("tx");
+    tx.type = on ? "password" : "text";
+    tx.placeholder = on ? "password (hidden, not logged)…" : "send… (↑/↓ for history)";
+    tx.classList.toggle("secret", on);
+    if (on && !tx.disabled) tx.focus();
   }
   const note = s => { pushLine(s, new Date(), false); schedule(); };
   function rerender() {
@@ -348,7 +366,7 @@
     if (reader) { try { await reader.cancel(); } catch {} }
     if (readDone) { try { await readDone; } catch {} }
     try { await port.close(); } catch {}
-    port = null; readDone = null;
+    port = null; readDone = null; setSecret(false);
     note(why || "[disconnected]");
     setState("off", "disconnected");
   }
@@ -367,18 +385,21 @@
   const history = []; let hIdx = 0;
   async function send() {
     if (!port || !port.writable) return;
-    const s = $("tx").value;
+    const s = $("tx").value, secret = secretNext;
     const eol = { lf: "\n", crlf: "\r\n", cr: "\r", none: "" }[$("eol").value];
     const w = port.writable.getWriter();
-    try { await w.write(enc.encode(s + eol)); note(`> ${s}`); }
+    try { await w.write(enc.encode(s + eol)); note(secret ? `> ${s ? "•".repeat(8) : "(empty)"}` : `> ${s}`); }
     catch (e) { note(`[error] send: ${e.message}`); }
     finally { w.releaseLock(); }
-    if (s && history[history.length - 1] !== s) history.push(s);
+    if (secret) setSecret(false);
+    else if (s && history[history.length - 1] !== s) history.push(s);
     hIdx = history.length; $("tx").value = "";
   }
   $("send").addEventListener("click", send);
   $("tx").addEventListener("keydown", e => {
     if (e.key === "Enter") { e.preventDefault(); send(); }
+    else if (e.key === "Escape" && secretNext) { $("tx").value = ""; setSecret(false); }
+    else if (secretNext && (e.key === "ArrowUp" || e.key === "ArrowDown")) { e.preventDefault(); }
     else if (e.key === "ArrowUp" && hIdx > 0) { e.preventDefault(); $("tx").value = history[--hIdx]; }
     else if (e.key === "ArrowDown") { e.preventDefault(); hIdx = Math.min(history.length, hIdx + 1); $("tx").value = history[hIdx] || ""; }
   });
