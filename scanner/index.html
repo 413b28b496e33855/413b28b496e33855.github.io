@@ -78,10 +78,25 @@
   .hint { color: var(--dim); font-size:.85rem; }
   footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--dim); font-size: .85rem; }
 </style>
+<style id="navcss">
+  nav.site .grp { display:inline-flex; flex-wrap:wrap; gap:.25rem 1ch; align-items:baseline; }
+  nav.site .sep, nav.site .lbl { color: var(--dim); opacity:.7; }
+  nav.site a[aria-current="page"] { font-weight:600; }
+  nav.site a.g[aria-current] { color: var(--fg); }
+  @media (max-width: 40rem) {
+    /* phones: row 1 = 0c0 + the four groups, row 2 = the open group's pages */
+    body:not(.play) nav.site .grp { display: contents; }
+    body:not(.play) nav.site::after { content:""; order:1; flex-basis:100%; height:0; }
+    body:not(.play) nav.site .grp > :not(.g) { order:2; }
+    body:not(.play) nav.site .grp > .sep:first-of-type { display:none; }
+    /* game pages: just 0c0 play › arcade › game, so the board gets the screen */
+    body.play nav.site > a:not(.home), body.play nav.site .lbl, body.play nav.site .grp a:not([aria-current]) { display:none; }
+  }
+</style>
 </head>
 <body>
 <main>
-  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/" aria-current="page">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/#read">read</a> <span class="grp"><a href="/#tools" class="g" aria-current="true">tools</a><span class="sep">›</span><a href="/osint/">osint</a><a href="/bench/">bench</a><a href="/scanner/" aria-current="page">scanner</a><a href="/microcontrollers/">boards</a></span> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>sc<span>a</span>nner</h1>
   <p class="tag">// plug in a usb barcode scanner, get its serial number, already on your clipboard. runs entirely in your browser.</p>
 

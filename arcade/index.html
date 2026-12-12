@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>arcade — 0c0</title>
-<meta name="description" content="Small browser games in the 0c0 style: blocks, snake, feed, hangman, 2048, minesweeper, solitaire, flap, glance, drift, loci and bricks. Keyboard and touch controls, nothing to install, best scores stay on your device.">
+<meta name="description" content="Small browser games in the 0c0 style: bricks, blocks, snake, flap, feed, 2048, minesweeper, solitaire, hangman, glance, drift and loci. Keyboard and touch controls, nothing to install, best scores stay on your device.">
 <!-- meta:begin -->
 <link rel="canonical" href="https://0c0.us/arcade/">
 <meta property="og:site_name" content="0c0">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://0c0.us/arcade/">
 <meta property="og:title" content="arcade — 0c0">
-<meta property="og:description" content="Small browser games in the 0c0 style: blocks, snake, feed, hangman, 2048, minesweeper, solitaire, flap, glance, drift, loci and bricks. Keyboard and touch controls, nothing to install, best scores stay on your device.">
+<meta property="og:description" content="Small browser games in the 0c0 style: bricks, blocks, snake, flap, feed, 2048, minesweeper, solitaire, hangman, glance, drift and loci. Keyboard and touch controls, nothing to install, best scores stay on your device.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
@@ -21,27 +21,49 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <script src="/face.js" defer></script>
 <link rel="stylesheet" href="/arcade/arcade.css">
+<style id="navcss">
+  nav.site .grp { display:inline-flex; flex-wrap:wrap; gap:.25rem 1ch; align-items:baseline; }
+  nav.site .sep, nav.site .lbl { color: var(--dim); opacity:.7; }
+  nav.site a[aria-current="page"] { font-weight:600; }
+  nav.site a.g[aria-current] { color: var(--fg); }
+  @media (max-width: 40rem) {
+    /* phones: row 1 = 0c0 + the four groups, row 2 = the open group's pages */
+    body:not(.play) nav.site .grp { display: contents; }
+    body:not(.play) nav.site::after { content:""; order:1; flex-basis:100%; height:0; }
+    body:not(.play) nav.site .grp > :not(.g) { order:2; }
+    body:not(.play) nav.site .grp > .sep:first-of-type { display:none; }
+    /* game pages: just 0c0 play › arcade › game, so the board gets the screen */
+    body.play nav.site > a:not(.home), body.play nav.site .lbl, body.play nav.site .grp a:not([aria-current]) { display:none; }
+  }
+  /* navlist */
+  .pages li.h { color: var(--dim); font-size:.8rem; letter-spacing:.06em; padding: 1.1rem 0 .3rem; border-bottom:1px solid var(--line); scroll-margin-top: 1rem; }
+  .pages li.h:first-child { padding-top:.6rem; }
+  .pages li.h:target { color: var(--accent); }
+</style>
 </head>
 <body>
 <main>
-  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/" aria-current="page">arcade</a> <a href="/rust/">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/#read">read</a> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <span class="grp"><a href="/#play" class="g" aria-current="true">play</a><span class="sep">›</span><a href="/arcade/" aria-current="page">arcade</a><a href="/sisyphus/">sisyphus</a><a href="/osrs/">osrs</a></span></nav>
   <h1>arc<span>a</span>de</h1>
   <p class="tag">// small games. keyboard or touch. best scores stay in this browser.</p>
 
   <nav aria-label="games">
   <ul class="pages">
-    <li><a href="/arcade/blocks/"><span class="n">1</span><span class="name">blocks</span><span class="d">falling-block puzzle: clear lines, go faster</span><span class="best" data-k="arcade.blocks.best"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/snake/"><span class="n">2</span><span class="name">snake</span><span class="d">eat, grow, don't bite yourself</span><span class="best" data-k="arcade.snake.best.walls,arcade.snake.best.wrap"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/feed/"><span class="n">3</span><span class="name">feed</span><span class="d">the 1980 maze chase: all 256 levels</span><span class="best" data-k="arcade.feed.best"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/hangman/"><span class="n">4</span><span class="name">hangman</span><span class="d">your word or a random one, kids or adult list</span><span class="best" data-k="arcade.hangman.won" data-label="won"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/2048/"><span class="n">5</span><span class="name">2048</span><span class="d">slide and merge tiles to reach 2048</span><span class="best" data-k="arcade.2048.best"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/minesweeper/"><span class="n">6</span><span class="name">minesweeper</span><span class="d">the Windows XP rules, beginner to expert</span><span class="best" data-k="arcade.minesweeper.best.beginner" data-min="1" data-label="beginner" data-suffix=" s"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/solitaire/"><span class="n">7</span><span class="name">solitaire</span><span class="d">klondike: draw 1 or 3, standard or vegas scoring</span><span class="best" data-k="arcade.solitaire.wins" data-label="won"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/flap/"><span class="n">8</span><span class="name">flap</span><span class="d">one button, endless pipes</span><span class="best" data-k="arcade.flap.best"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/glance/"><span class="n">9</span><span class="name">glance</span><span class="d">speed test: one flash, make it shorter</span><span class="best" data-k="arcade.glance.best" data-min="1" data-suffix=" ms"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/drift/"><span class="n">10</span><span class="name">drift</span><span class="d">steer and react at the same time</span><span class="best" data-k="arcade.drift.best" data-suffix=" s"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/loci/"><span class="n">11</span><span class="name">loci</span><span class="d">memory palace: place words, walk back, recall</span><span class="best" data-k="arcade.loci.best" data-label="best" data-suffix=" words"></span><span class="go">→</span></a></li>
-    <li><a href="/arcade/bricks/"><span class="n">12</span><span class="name">bricks</span><span class="d">bounce the ball, break the wall, 10 levels</span><span class="best" data-k="arcade.bricks.best"></span><span class="go">→</span></a></li>
+    <li class="h" id="action">// action</li>
+    <li><a href="/arcade/bricks/"><span class="n">1</span><span class="name">bricks</span><span class="d">bounce the ball, break the wall, 10 levels</span><span class="best" data-k="arcade.bricks.best"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/blocks/"><span class="n">2</span><span class="name">blocks</span><span class="d">falling-block puzzle: clear lines, go faster</span><span class="best" data-k="arcade.blocks.best"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/snake/"><span class="n">3</span><span class="name">snake</span><span class="d">eat, grow, don't bite yourself</span><span class="best" data-k="arcade.snake.best.walls,arcade.snake.best.wrap"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/flap/"><span class="n">4</span><span class="name">flap</span><span class="d">one button, endless pipes</span><span class="best" data-k="arcade.flap.best"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/feed/"><span class="n">5</span><span class="name">feed</span><span class="d">the 1980 maze chase: all 256 levels</span><span class="best" data-k="arcade.feed.best"></span><span class="go">→</span></a></li>
+    <li class="h" id="puzzle">// puzzle</li>
+    <li><a href="/arcade/2048/"><span class="n">6</span><span class="name">2048</span><span class="d">slide and merge tiles to reach 2048</span><span class="best" data-k="arcade.2048.best"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/minesweeper/"><span class="n">7</span><span class="name">minesweeper</span><span class="d">the Windows XP rules, beginner to expert</span><span class="best" data-k="arcade.minesweeper.best.beginner" data-min="1" data-label="beginner" data-suffix=" s"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/solitaire/"><span class="n">8</span><span class="name">solitaire</span><span class="d">klondike: draw 1 or 3, standard or vegas scoring</span><span class="best" data-k="arcade.solitaire.wins" data-label="won"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/hangman/"><span class="n">9</span><span class="name">hangman</span><span class="d">your word or a random one, kids or adult list</span><span class="best" data-k="arcade.hangman.won" data-label="won"></span><span class="go">→</span></a></li>
+    <li class="h" id="brain">// brain</li>
+    <li><a href="/arcade/glance/"><span class="n">10</span><span class="name">glance</span><span class="d">speed test: one flash, make it shorter</span><span class="best" data-k="arcade.glance.best" data-min="1" data-suffix=" ms"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/drift/"><span class="n">11</span><span class="name">drift</span><span class="d">steer and react at the same time</span><span class="best" data-k="arcade.drift.best" data-suffix=" s"></span><span class="go">→</span></a></li>
+    <li><a href="/arcade/loci/"><span class="n">12</span><span class="name">loci</span><span class="d">memory palace: place words, walk back, recall</span><span class="best" data-k="arcade.loci.best" data-label="best" data-suffix=" words"></span><span class="go">→</span></a></li>
   </ul>
   </nav>
 </main>

@@ -60,10 +60,25 @@
   @media print { nav.site, .src { display:none; } body { padding:0; } .cards { columns: 2; } }
   @media (max-width: 40rem) { .row { grid-template-columns: 1fr; } .row .d { padding-left:1ch; } }
 </style>
+<style id="navcss">
+  nav.site .grp { display:inline-flex; flex-wrap:wrap; gap:.25rem 1ch; align-items:baseline; }
+  nav.site .sep, nav.site .lbl { color: var(--dim); opacity:.7; }
+  nav.site a[aria-current="page"] { font-weight:600; }
+  nav.site a.g[aria-current] { color: var(--fg); }
+  @media (max-width: 40rem) {
+    /* phones: row 1 = 0c0 + the four groups, row 2 = the open group's pages */
+    body:not(.play) nav.site .grp { display: contents; }
+    body:not(.play) nav.site::after { content:""; order:1; flex-basis:100%; height:0; }
+    body:not(.play) nav.site .grp > :not(.g) { order:2; }
+    body:not(.play) nav.site .grp > .sep:first-of-type { display:none; }
+    /* game pages: just 0c0 play › arcade › game, so the board gets the screen */
+    body.play nav.site > a:not(.home), body.play nav.site .lbl, body.play nav.site .grp a:not([aria-current]) { display:none; }
+  }
+</style>
 </head>
 <body>
 <main>
-  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/news/">news</a> <a href="/links/">links</a> <a href="/osint/">osint</a> <a href="/bench/">bench</a> <a href="/scanner/">scanner</a> <a href="/microcontrollers/">boards</a> <a href="/arcade/">arcade</a> <a href="/rust/" aria-current="page">rust</a> <a href="/sisyphus/">sisyphus</a> <a href="/osrs/">osrs</a></nav>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/#read">read</a> <a href="/#tools">tools</a> <span class="grp"><a href="/#learn" class="g" aria-current="true">learn</a><span class="sep">›</span><a href="/rust/" aria-current="true">rust</a></span> <a href="/#play">play</a></nav>
   <h1>r<span>u</span>st cheat sheet</h1>
   <p class="tag">// one page, ctrl+f friendly, prints on two sheets</p>
   <p class="intro">The parts of Rust you look up most, plus a Pascal → Rust translation table. The examples behind it are on <a href="/rust/">the 50-program comparison page</a>.</p>

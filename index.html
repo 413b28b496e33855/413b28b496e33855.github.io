@@ -51,6 +51,10 @@
     .pages .d { grid-column: 2; grid-row: 2; font-size: .85rem; }
     .pages .go { grid-column: 3; grid-row: 1; }
   }
+  /* navlist */
+  .pages li.h { color: var(--dim); font-size:.8rem; letter-spacing:.06em; padding: 1.1rem 0 .3rem; border-bottom:1px solid var(--line); scroll-margin-top: 1rem; }
+  .pages li.h:first-child { padding-top:.6rem; }
+  .pages li.h:target { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -63,16 +67,20 @@
 
   <nav aria-label="pages">
   <ul class="pages">
+    <li class="h" id="read">// read</li>
     <li><a href="/news/"><span class="n">1</span><span class="name">news</span><span class="d">ten things worth reading, every day</span><span class="go">→</span></a></li>
     <li><a href="/links/"><span class="n">2</span><span class="name">links</span><span class="d">bookmarks by topic: pi, esp32, rust</span><span class="go">→</span></a></li>
+    <li class="h" id="tools">// tools</li>
     <li><a href="/osint/"><span class="n">3</span><span class="name">osint</span><span class="d">open-source intel tools you can pivot through</span><span class="go">→</span></a></li>
     <li><a href="/bench/"><span class="n">4</span><span class="name">bench</span><span class="d">serial terminal + plotter for microcontrollers</span><span class="go">→</span></a></li>
-    <li><a href="/sisyphus/"><span class="n">5</span><span class="name">sisyphus</span><span class="d">a boulder, a hill, forever</span><span class="go">→</span></a></li>
-    <li><a href="/osrs/"><span class="n">6</span><span class="name">osrs</span><span class="d">old school runescape</span><span class="go">→</span></a></li>
-    <li><a href="/scanner/"><span class="n">7</span><span class="name">scanner</span><span class="d">usb barcode scanner serial, straight to clipboard</span><span class="go">→</span></a></li>
-    <li><a href="/arcade/"><span class="n">8</span><span class="name">arcade</span><span class="d">small games: blocks, snake, feed, hangman, 2048, minesweeper, solitaire, flap, glance, drift, loci, bricks</span><span class="go">→</span></a></li>
-    <li><a href="/microcontrollers/"><span class="n">9</span><span class="name">boards</span><span class="d">microcontrollers and small computers, compared</span><span class="go">→</span></a></li>
-    <li><a href="/rust/"><span class="n">0</span><span class="name">rust</span><span class="d">learn rust next to pascal and javascript: 50 examples + cheat sheet</span><span class="go">→</span></a></li>
+    <li><a href="/scanner/"><span class="n">5</span><span class="name">scanner</span><span class="d">usb barcode scanner serial, straight to clipboard</span><span class="go">→</span></a></li>
+    <li><a href="/microcontrollers/"><span class="n">6</span><span class="name">boards</span><span class="d">microcontrollers and small computers, compared</span><span class="go">→</span></a></li>
+    <li class="h" id="learn">// learn</li>
+    <li><a href="/rust/"><span class="n">7</span><span class="name">rust</span><span class="d">learn rust next to pascal and javascript: 50 examples + cheat sheet</span><span class="go">→</span></a></li>
+    <li class="h" id="play">// play</li>
+    <li><a href="/arcade/"><span class="n">8</span><span class="name">arcade</span><span class="d">12 games: action, puzzle, brain</span><span class="go">→</span></a></li>
+    <li><a href="/sisyphus/"><span class="n">9</span><span class="name">sisyphus</span><span class="d">a boulder, a hill, forever</span><span class="go">→</span></a></li>
+    <li><a href="/osrs/"><span class="n">0</span><span class="name">osrs</span><span class="d">old school runescape</span><span class="go">→</span></a></li>
   </ul>
   </nav>
 

@@ -59,10 +59,25 @@
     .cell .pl { font-size:.68rem; } .cell .w { font-size:.85rem; } .cell.on .w { font-size:1rem; }
   }
 </style>
+<style id="navcss">
+  nav.site .grp { display:inline-flex; flex-wrap:wrap; gap:.25rem 1ch; align-items:baseline; }
+  nav.site .sep, nav.site .lbl { color: var(--dim); opacity:.7; }
+  nav.site a[aria-current="page"] { font-weight:600; }
+  nav.site a.g[aria-current] { color: var(--fg); }
+  @media (max-width: 40rem) {
+    /* phones: row 1 = 0c0 + the four groups, row 2 = the open group's pages */
+    body:not(.play) nav.site .grp { display: contents; }
+    body:not(.play) nav.site::after { content:""; order:1; flex-basis:100%; height:0; }
+    body:not(.play) nav.site .grp > :not(.g) { order:2; }
+    body:not(.play) nav.site .grp > .sep:first-of-type { display:none; }
+    /* game pages: just 0c0 play › arcade › game, so the board gets the screen */
+    body.play nav.site > a:not(.home), body.play nav.site .lbl, body.play nav.site .grp a:not([aria-current]) { display:none; }
+  }
+</style>
 </head>
 <body class="play">
 <main>
-  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a> <a href="/arcade/2048/">2048</a> <a href="/arcade/minesweeper/">minesweeper</a> <a href="/arcade/solitaire/">solitaire</a> <a href="/arcade/flap/">flap</a> <a href="/arcade/glance/">glance</a> <a href="/arcade/drift/">drift</a> <a href="/arcade/loci/" aria-current="page">loci</a> <a href="/arcade/bricks/">bricks</a></nav>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/#read">read</a> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <span class="grp"><a href="/#play" class="g" aria-current="true">play</a><span class="sep">›</span><a href="/arcade/" aria-current="true">arcade</a><span class="sep">›</span><span class="lbl">brain:</span><a href="/arcade/glance/">glance</a><a href="/arcade/drift/">drift</a><a href="/arcade/loci/" aria-current="page">loci</a></span></nav>
   <h1>lo<span>c</span>i</h1>
   <p class="tag">// put each word somewhere in the room. walk back and pick them up.</p>
 
