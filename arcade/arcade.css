@@ -62,3 +62,17 @@ label { color: var(--dim); }
   .side { flex-direction:row; flex-wrap:wrap; min-width:0; width:100%; gap:.6rem; }
   .side > * { flex: 1 1 8rem; }
 }
+
+/* phones: give the game the screen (no pinch-zoom needed). Game pages only (body has .game or a game root). */
+html { -webkit-text-size-adjust: 100%; }
+@media (pointer: coarse) {
+  html { touch-action: manipulation; }                 /* no double-tap zoom on fast taps */
+  input, select, textarea { font-size: 16px !important; } /* iOS zooms into inputs under 16px */
+}
+@media (max-width: 40rem) {
+  body.play { padding: .5rem .6rem calc(.5rem + env(safe-area-inset-bottom)); }
+  body.play nav.site { flex-wrap: nowrap; margin-bottom: .5rem !important; padding-bottom: .4rem; white-space: nowrap; overflow: hidden; }
+  body.play nav.site a:not(.home):not([href="/arcade/"]):not([aria-current]) { display: none; }
+  body.play nav.site a[aria-current] { font-weight: 600; }
+  body.play h1, body.play .tag { display: none; }
+}

@@ -55,7 +55,7 @@
   @media (max-width: 40rem) { nav.site { margin-bottom: 1rem; } h1 { font-size: 1.5rem; } .tag { font-size:.85rem; margin-bottom:.8rem; } .keys { display:none; } }
 </style>
 </head>
-<body>
+<body class="play">
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/arcade/">arcade</a> <a href="/arcade/blocks/">blocks</a> <a href="/arcade/snake/">snake</a> <a href="/arcade/feed/">feed</a> <a href="/arcade/hangman/">hangman</a> <a href="/arcade/2048/">2048</a> <a href="/arcade/minesweeper/" aria-current="page">minesweeper</a> <a href="/arcade/solitaire/">solitaire</a> <a href="/arcade/flap/">flap</a> <a href="/arcade/glance/">glance</a> <a href="/arcade/drift/">drift</a> <a href="/arcade/loci/">loci</a></nav>
   <h1>mines<span>w</span>eeper</h1>
@@ -200,7 +200,7 @@
     let cs = 24, cols = W, rows = H;
     transposed = false;
     if (cols * 25 > vw && rows < cols) { transposed = true; cols = H; rows = W; }   // tall phones: turn wide boards on their side
-    cs = Math.max(18, Math.min(30, Math.floor((vw - cols - 2) / cols)));
+    cs = Math.max(18, Math.min(matchMedia("(pointer: coarse)").matches ? 42 : 30, Math.floor((vw - cols - 2) / cols)));
     board.style.setProperty("--cs", cs + "px");
     board.style.gridTemplateColumns = `repeat(${cols}, ${cs}px)`;
     board.replaceChildren(); cells = new Array(W * H);
