@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->11 days, 110 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->12 days, 120 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-13">
+  <h2><a href="#2026-12-13">2026-12-13</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://developer.espressif.com/blog/2026/12/linux-on-esp32-s31/" rel="noopener noreferrer">Espressif demos Linux 6.18 and CPython running on the ESP32-S31 microcontroller</a></h3>
+      <p class="src">Espressif Developer Portal · 2026-12-10</p>
+      <p>Espressif says the ESP32-S31, a 32-bit RISC-V chip with two cores at 320 MHz and a memory management unit, can boot a Linux 6.18-based kernel and run POSIX software and CPython. The demo board has 16 MB of PSRAM and 16 MB of NOR flash, and the kernel reaches user space within two seconds. The post explains how to build the image for a board or the Espressif Emulator. Espressif stresses that the Linux, U-Boot and OpenSBI ports are on development branches and the images are previews rather than products.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/11/m5stack-stamp-s3-mini-module-shrinks-yet-adds-8mb-psram-thanks-to-esp32-s3-pico-1-n8r8-system-in-package/" rel="noopener noreferrer">M5Stack Stamp-S3 Mini shrinks the module and adds 8MB of PSRAM</a></h3>
+      <p class="src">CNX Software · 2026-12-11</p>
+      <p>CNX Software reports that M5Stack's Stamp-S3 Mini is a smaller version of the Stamp-S3A built around a 7x7mm ESP32-S3-PICO-1-N8R8 system-in-package with 8MB of PSRAM and 8MB of flash. It has 27 GPIOs instead of 29, no button, an external IPEX-1 antenna and a built-in battery charger. The module measures 19.1 x 17.6 x 3.3mm, and the listed deep-sleep draw is 9.18µA.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/12/raspberry-pi-zero-w-now-speaks-espnow/" rel="noopener noreferrer">Python library lets a Raspberry Pi Zero W send ESPNow packets to ESP32 boards</a></h3>
+      <p class="src">Hackaday · 2026-12-12</p>
+      <p>Hackaday describes the <code>RPINow</code> Python library by chrmlinux03, which builds ESPNow packets on a Raspberry Pi Zero W. ESPNow uses vendor-specific 802.11 action frames, so the Pi's radio can send them. The Zero W's radio cannot receive ESPNow broadcast frames, so the workaround is for the Pi to broadcast and for the ESP32 devices to reply with addressed unicast frames. Hackaday did not test it and says it may also work on other Pi models and Linux SBCs.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/10/the-cheap-yellow-display-becomes-a-frequency-generator/" rel="noopener noreferrer">Cheap Yellow Display ESP32 board turned into a 10 MHz to 15 GHz RF generator</a></h3>
+      <p class="src">Hackaday · 2026-12-10</p>
+      <p>Hackaday covers a project by Alain Fort (F1CJN) that uses the ESP32-based Cheap Yellow Display (CYD) to control an LMX2594 phase-locked-loop synthesiser. The chip covers 10 MHz to 15 GHz, and the frequency is set on the touchscreen. The design uses a 100MHz master oscillator and an Arduino sketch. The GitHub repository includes documentation, with a French-language PDF and, according to a commenter, an English user guide.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.helpnetsecurity.com/2026/12/11/grafana-labs-specialized-ai-models/" rel="noopener noreferrer">Grafana releases open-weight O11y-1 Flash observability model under Apache 2.0</a></h3>
+      <p class="src">Help Net Security · 2026-12-11</p>
+      <p>Grafana Labs introduced O11y-1 Flash, an open-weight model fine-tuned from Qwen3.8-27B on 11,976 assistant-turn examples. It builds dashboards, writes queries and investigates incidents on a team's own infrastructure, so telemetry need not go to a third-party API. Teams can adapt it under the Apache 2.0 license. Grafana also announced Gavel-1, a family of decision models that judge whether an AI agent did what the user asked.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://therecord.media/nestle-data-breach-two-groups-claim-hack" rel="noopener noreferrer">Nestlé confirms data breach as two extortion groups claim the attack</a></h3>
+      <p class="src">The Record · 2026-12-10</p>
+      <p>Nestlé confirmed that hackers accessed employee, consumer and business partner data, and says it has contained the incident and hired outside specialists. It did not say how many people are affected or how attackers got in. The groups Emperador and The Cabal claim responsibility: Emperador says it took 51 GB and demanded an $80 million ransom, and The Cabal says it obtained over 987,000 records from Nestlé's Microsoft Entra ID directory. The Record notes neither claim could be independently verified.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.nabucasa.com/news/2026-12-10-remote-access-security-update/" rel="noopener noreferrer">Home Assistant remote access cut off for old versions after urgent security patch</a></h3>
+      <p class="src">Nabu Casa · 2026-12-10</p>
+      <p>Nabu Casa says it disabled Home Assistant remote access for versions 2026.12.1 and older because of a vulnerability in a third-party library, and that version 2026.12.2 fixes it. The company says there is no evidence the flaw was exploited and that it acted as a precaution. It announced the cutoff about 45 minutes ahead, and the email went out in batches over several hours. Home Assistant continues to work locally, and users away from home could temporarily re-enable remote access to update. Nabu Casa also urges Music Assistant and ESPHome users to update.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://science.nasa.gov/missions/osiris-rex/asteroid-bennu-sample-phosphourous-critical-for-life/" rel="noopener noreferrer">Bennu asteroid samples yield phosphorus compounds tied to ATP and DNA</a></h3>
+      <p class="src">NASA Science · 2026-12-11</p>
+      <p>NASA reports that two Japan-led teams found building blocks of life in samples of asteroid Bennu returned by OSIRIS-REx. A Nature Astronomy paper reports triphosphate, the phosphate chain at the core of ATP, and a Nature paper from Dec. 2 reports organic compounds with carbon-oxygen-phosphorus bonds found in ATP, DNA and RNA. These are the first detections of these phosphorus compounds in extraterrestrial samples. NASA stresses the results do not indicate life was present on Bennu.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://sciencedaily.com/releases/2026/12/261210215145.htm" rel="noopener noreferrer">ALMA images show magnetic flares on red giant Mira, hinting at a new driver of stellar winds</a></h3>
+      <p class="src">ScienceDaily · 2026-12-11</p>
+      <p>Chalmers University of Technology researchers used the ALMA telescope to observe the red giant Mira, 330 light-years away, over nearly a decade. They report repeated magnetic storms and flares and a large loop of gas. The team says this suggests strong magnetic fields, and not only starlight pushing on dust, can power stellar winds that spread carbon, oxygen and nitrogen through the galaxy. The results appear in two Astronomy &amp; Astrophysics papers.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.theguardian.com/world/2026/dec/12/ukraine-war-briefing-putin-agrees-to-holiday-ceasefire-and-prisoner-swap-in-constructive-trump-call" rel="noopener noreferrer">Putin agrees to holiday ceasefires and large prisoner swap after call with Trump</a></h3>
+      <p class="src">The Guardian · 2026-12-12</p>
+      <p>Trump said Putin agreed to ceasefires from 31 December to 2 January and from 6 to 8 January, and Moscow later confirmed the agreement. Trump also said a prisoner exchange would return 3,404 prisoners, half to each side, which envoy Steve Witkoff called the largest of the war so far. Zelenskyy backed the truce as a chance to work toward lasting peace. The briefing also reports a Russian strike that killed 20 people on a bus in Zaporizhzhia and a car bomb in Kyiv that killed a senior Ukrainian officer.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-12">
   <h2><a href="#2026-12-12">2026-12-12</a></h2>
   <ol>
