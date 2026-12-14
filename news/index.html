@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->12 days, 120 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->13 days, 130 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-14">
+  <h2><a href="#2026-12-14">2026-12-14</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/13/esp32-helps-keep-ikea-air-quality-monitor-on-track/" rel="noopener noreferrer">XIAO ESP32-C3 on the I2C bus adds calibration and Home Assistant output to IKEA's ALPSTUGA air monitor</a></h3>
+      <p class="src">Hackaday · 2026-12-13</p>
+      <p>Tobias Stanzel found that the temperature reported by IKEA's ALPSTUGA air-quality monitor was off, but its EFR32MG24 SoC would not accept custom firmware. He instead tapped the I2C bus to the SEN63C sensor with a XIAO ESP32-C3, which can send a temperature correction offset. The same bus accepts commands for CO2 calibration and for cleaning the particle counter, and the ESP32 also forwards sensor readings to Home Assistant. Hackaday notes the mod is reversible, though opening the case is tricky enough that Stanzel destroyed one unit.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/13/a-close-approach-shines-light-on-nearby-asteroids/" rel="noopener noreferrer">"A Close Approach" art piece points a tight beam of light at passing near-Earth asteroids</a></h3>
+      <p class="src">Hackaday · 2026-12-13</p>
+      <p>Builder rootkid made a pan-and-tilt installation that projects an orange beam toward near-Earth objects as they pass. The scratch-built illuminator resembles a stage light with a tighter beam, and its aspheric lens alone cost about $1,000. A Raspberry Pi does the orbital calculations and drives a front display showing the targeted object. The Pi talks to closed-loop drivers for the NEMA 23 steppers through a pair of microcontrollers that handle real-time control.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/" rel="noopener noreferrer">Aleph Alpha releases Bienenelfe-Mini, an open-weight 11.9B MoE with 0.65B active parameters</a></h3>
+      <p class="src">MarkTechPost · 2026-12-13</p>
+      <p>Aleph Alpha has released Bienenelfe-Mini, a small English-German mixture-of-experts model under Apache 2.0 that activates 0.65B of its 11.9B parameters per token. The model card lists the final FP8 model, BF16 RL checkpoints, separate base and SFT repos, and a GGUF repo with four quantizations. It can be served with vLLM using <code>vllm serve Aleph-Alpha/Bienenelfe-Mini --kv-cache-dtype fp8</code>. The benchmark numbers are self-reported by Aleph Alpha, and the model card says it is for research use only.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://mlq.ai/news/developer-boots-qwen-from-a-usb-stick-on-an-rtx-3090-at-105-tokens-a-second/" rel="noopener noreferrer">Developer boots Qwen3.5-9B from a USB stick on an RTX 3090 with no operating system</a></h3>
+      <p class="src">MLQ.ai · 2026-12-14</p>
+      <p>Alexey Fateev says a 704 KB UEFI binary from his MIT-licensed llm.asm project booted Qwen3.5-9B (Q4_K_M) on an RTX 3090 at 105.4 tokens per second, with no Linux, Windows or CUDA. The project's README describes a bare-metal bootloader that brings up the GPU through Nvidia GSP firmware and serves an OpenAI-style API on port 8080. It currently targets Nvidia's Ampere generation. All speed figures come from the developer, and no independent benchmark has been published.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" rel="noopener noreferrer">Critical Vite dev-server flaw CVE-2026-140097 is exploited in the wild and added to CISA's KEV list</a></h3>
+      <p class="src">The Hacker News · 2026-12-11</p>
+      <p>Attackers are exploiting CVE-2026-140097 (CVSS 9.1), an escaping flaw in the Vite frontend dev server that allows file reads and remote code execution, according to Unit 42. It only affects apps that expose the dev server to the network, for example with <code>--host</code>. Unit 42 describes a Rust loader hiding Havoc shellcode inside a fake battery-chemistry data file. VulnCheck says exploitation began December 1 and targets credentials such as AI-service keys, cloud keys and GitHub tokens. CISA added the flaw to its KEV catalog on December 11, and fixed releases include vite 8.3.7 and 7.3.8.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/" rel="noopener noreferrer">GitHub confirms customer data was in the 4,300 internal repositories stolen in May</a></h3>
+      <p class="src">SecurityWeek · 2026-12-11</p>
+      <p>GitHub says it has notified enterprise customers after finishing its investigation of the May breach. Hackers copied about 4,300 private internal repositories, roughly 500 more than first reported. GitHub says they held limited customer information, including account-management records and some names and professional contact details, and that no data hosted in customer repositories was affected. The breach began with a malicious automatic update to an employee's Nx Console VS Code extension. GitHub says it is restricting employee extensions and improving token and audit-log protections.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.theregister.com/security/2026/12/11/gitlab-caught-prompt-injecting-its-users-with-instructions-to-use-its-tools-follow-rules/5316189" rel="noopener noreferrer">GitLab 19.2 hides instructions for AI agents in every issue, with no admin opt-out</a></h3>
+      <p class="src">The Register · 2026-12-11</p>
+      <p>Developers report that GitLab 19.2 and later add hidden text to every issue telling AI agents to read a README and an AGENTS.md file and to use and recommend the GitLab CLI as required tooling. The report's author says self-hosters lose control of what their issue trackers tell agents, and that the external link is a supply-chain risk. A GitLab engineering manager said a merge request would soften the wording, but no instance-wide opt-out exists. The report includes an Nginx workaround that strips the text and link.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Linux-7.4-rc7-Released" rel="noopener noreferrer">Linux 7.4-rc7 is out, with stable 7.4 expected December 20</a></h3>
+      <p class="src">Phoronix · 2026-12-13</p>
+      <p>Linus Torvalds released Linux 7.4-rc7 on schedule, and the stable 7.4 kernel is targeted for December 20 ahead of the 7.5 merge window. The release includes a fix for an LLC scheduling performance regression, FUSE fixes, new helpers for avoiding control-speculation issues and an Ath10k WiFi fix. Torvalds describes rc7 as large and says many small fixes were probably pointed out by AI tooling. He also advises developers to take the holiday season off and ignore the LLM-generated noise.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-unusual-gamma-ray-distinction-short.html" rel="noopener noreferrer">Gamma-ray burst GRB 261010A lasted 5.7 seconds but looks like a compact-object merger</a></h3>
+      <p class="src">Phys.org · 2026-12-13</p>
+      <p>The student-led GRID-11B satellite detected GRB 261010A on October 10, 2026. Its main episode lasted about 5.7 seconds, which normally indicates a collapsing massive star. Its variability on 0.05-second timescales and its spectral and energetic properties instead match merger-origin bursts at either candidate host redshift. The authors say this blurs the usual long and short burst classification, though the progenitor remains unconfirmed. The paper appeared in Progress in High Energy Astrophysics.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/israel-eisenkot-gaza-inquiry-netanyahu-hamas-679d844b65bd7cd4eee5a5364dcd658c" rel="noopener noreferrer">Israel's new government approves a state commission of inquiry into the Oct. 7 security failures</a></h3>
+      <p class="src">AP News · 2026-12-14</p>
+      <p>AP reports that Israel's new government under Prime Minister Gadi Eisenkot has approved a state commission of inquiry into security failures around the Oct. 7, 2023 attack, the deadliest in the country's history. Deadly airstrikes continue in Gaza under the new government, which says it will cooperate with the U.S. ceasefire plan. New Foreign Minister Yair Lapid said Gaza's humanitarian crisis contributes nothing to Israel's security.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-13">
   <h2><a href="#2026-12-13">2026-12-13</a></h2>
   <ol>
