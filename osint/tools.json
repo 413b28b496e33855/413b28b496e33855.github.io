@@ -348,6 +348,23 @@
      "caution": ""
     },
     {
+     "name": "UserSearch",
+     "url": "https://usersearch.com/",
+     "note": "Research usernames, email addresses and phone numbers across public sources and integrated premium data in one platform.",
+     "price": "freemium",
+     "form": "web",
+     "inp": [
+      "username",
+      "email",
+      "phone"
+     ],
+     "out": [
+      "social",
+      "url"
+     ],
+     "caution": "Some username searches need no account; full access requires an account and premium data is paid. Corroborate results against their sources."
+    },
+    {
      "name": "holehe",
      "url": "https://github.com/megadose/holehe",
      "note": "Checks which of 120+ sites an email is registered on, using password-recovery flows, without alerting the target.",
