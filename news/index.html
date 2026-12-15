@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->13 days, 130 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->14 days, 140 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-15">
+  <h2><a href="#2026-12-15">2026-12-15</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/15/orange-pi-4-pro-sbc-used-as-a-5w-network-connected-ai-accelerator/" rel="noopener noreferrer">Orange Pi 4 Pro used as a roughly 5W network-attached AI accelerator</a></h3>
+      <p class="src">CNX Software · 2026-12-15</p>
+      <p>Developer Jeremy Ray has turned an Orange Pi 4 Pro into a low-power, network-connected AI accelerator by using the 3 TOPS NPU in its Allwinner A733 SoC. The software, called TrapCompute v0.1, is written in Python and released under the MIT license on GitHub. It is a working single-device implementation. The stated goal is a distributed accelerator platform spanning multiple network-connected SBCs from different vendors.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/14/ronetix-osm-v1-2-carrier-board-with-lga662-socket-enables-module-switching-without-soldering/" rel="noopener noreferrer">Ronetix OSM v1.2 carrier board uses an LGA662 socket so modules can be swapped without soldering</a></h3>
+      <p class="src">CNX Software · 2026-12-14</p>
+      <p>Ronetix has introduced a carrier board with an LGA662 socket that accepts OSM v1.2 modules in sizes S, M and L, so modules can be exchanged without soldering. The board has two Gigabit Ethernet ports, an M.2 Key-E slot, HDMI, dual-channel LVDS and a microSD slot. Its MIPI-DSI and two 4-lane MIPI-CSI connectors follow the Raspberry Pi CM4 IO board pinout. A lid press plate can be made to fit a specific module from a 3D STEP model.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/" rel="noopener noreferrer">DeepSeek-V4.1-Flash-1214 adds desktop computer use and parallel tool calls</a></h3>
+      <p class="src">MarkTechPost · 2026-12-14</p>
+      <p>DeepSeek has released DeepSeek-V4.1-Flash-1214, an open-weight update to its V4.1-Flash model aimed at agent developers. It adds desktop computer use and parallel tool calls. Weights are published under the MIT License on Hugging Face and ModelScope, and the model is live on DeepSeek's web, app and API. It is also listed on OpenRouter through several hosting providers with a 1M-token context.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" rel="noopener noreferrer">Simon Willison tests OpenAI's GPT-6.3 Astra on animation and 3D modeling</a></h3>
+      <p class="src">Simon Willison&#x27;s Weblog · 2026-12-13</p>
+      <p>Developer Simon Willison reports hands-on results with OpenAI's GPT-6.3 Astra, which he says has been generally available for about 48 hours. He describes it producing 2D animation and 3D models by combining code with image generation. He ran the tests through the ChatGPT iOS app. This is a hosted model, so no open weights are involved.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html" rel="noopener noreferrer">Mitel releases revised MiCollab hardening script for actively exploited flaws before patches</a></h3>
+      <p class="src">The Hacker News · 2026-12-14</p>
+      <p>Mitel has released an updated hardening script for customers after disclosing security flaws in MiCollab and MiVoice Business Solution Virtual Instance that it says are being actively exploited. The company provides configuration hardening guidance and scripts for MiCollab v10.3 and R2.1.0.9 to reduce exposure. On December 10, 2026 it released an updated script with additional compatibility. The report describes the script as a mitigation ahead of patches.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://9to5linux.com/raspberry-pi-imager-2-1-released-no-longer-runs-as-root-or-administrator" rel="noopener noreferrer">Raspberry Pi Imager 2.1 no longer runs as root or administrator</a></h3>
+      <p class="src">9to5Linux · 2026-12-15</p>
+      <p>Raspberry Pi Imager 2.1 moves device writes into a small helper, <code>rpi-imager-writer</code>, so the GUI and CLI stay unprivileged. The helper refuses system disks and authenticates its clients. The release adds a WPA3-only Wi-Fi option and network-security detection on Linux, macOS and Windows. It is built with Qt 6.12.0 and adds the CLI options <code>--benchmark-write</code> and <code>--test-privileged-helper</code>.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Bcachefs-100p-Rust" rel="noopener noreferrer">Bcachefs is now 100% Rust after finishing its conversion from C</a></h3>
+      <p class="src">Phoronix · 2026-12-12</p>
+      <p>The Bcachefs 1.40 release completes the conversion of the file-system from C to Rust. Its changelog says no C remains apart from shim code in the vendored kernel Rust support. Developer Kent Overstreet says major refactoring converted manual C continuation passing to Rust async and removed unsafe code. The release also brings on-disk format updates, erasure coding improvements, a new <code>journal_replicas</code> option and fewer build dependencies.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Go-Guidelines-For-Ai-LLMs" rel="noopener noreferrer">Go project publishes guidelines for AI and LLM-assisted contributions</a></h3>
+      <p class="src">Phoronix · 2026-12-15</p>
+      <p>The Go project has published guidelines for contributions made with AI tools. Contributors must self-review their work and be able to explain every changed line before asking maintainers for review. AI tools must not be listed as co-authors, since only humans can accept accountability and sign the CLA. Maintainers say they may close non-compliant submissions without review and may ban users who repeatedly violate the policy.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-stone-amino-acids-titan.html" rel="noopener noreferrer">ALMA detects methanimine in Titan's atmosphere for the first time</a></h3>
+      <p class="src">Phys.org (NRAO) · 2026-12-15</p>
+      <p>Astronomers using the Atacama Large Millimeter/submillimeter Array report the first detection of methanimine in Titan's atmosphere through rotational spectroscopy. The results are published in The Astrophysical Journal Letters. Methanimine is a potential precursor to glycine and adenine, but the detection does not establish that either molecule has formed on Titan. Lead researcher Alexander Thelen says it improves assessment of Titan's chemical inventory and habitability.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://abcnews.com/International/wireStory/russia-escalate-attacks-ukraine-avoid-war-nato-uk-138898979" rel="noopener noreferrer">UK intelligence assessment: Russia likely to escalate attacks on Ukraine but avoid war with NATO</a></h3>
+      <p class="src">AP via ABC News · 2026-12-14</p>
+      <p>A declassified Joint Intelligence Committee assessment released by the UK Defense Ministry says Russia is likely to escalate its war in Ukraine and intensify hybrid attacks in Europe in 2027. Chief of the Defense Staff Richard Knighton says activity against NATO states will probably stay below the threshold of war. He says Russia fired 120 Zircon hypersonic missiles at Ukraine in 2026 and that short-range ballistic missile attacks are up 42%. British intelligence still judges that Moscow almost certainly does not want war with NATO.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-14">
   <h2><a href="#2026-12-14">2026-12-14</a></h2>
   <ol>
