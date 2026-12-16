@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>void — 0c0 arcade</title>
+<meta name="description" content="An endless tunnel runner: run through a square tunnel floating in space, step onto a wall to make it the floor, and jump the gaps. Every level is generated, and each one you clear makes the next harder, from 15% up to 100%.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/void/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/void/">
+<meta property="og:title" content="void — 0c0 arcade">
+<meta property="og:description" content="An endless tunnel runner: run through a square tunnel floating in space, step onto a wall to make it the floor, and jump the gaps. Every level is generated, and each one you clear makes the next harder, from 15% up to 100%.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<script src="/face.js" defer></script>
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+  :root { --v1:#7fd1b9; --v2:#82aaff; --v3:#ffb86b; --v4:#f78c6c; --space:#090b0d; }
+  @media (prefers-color-scheme: light) { :root { --v1:#1f7a63; --v2:#1d4ed8; --v3:#a35a00; --v4:#c2410c; --space:#f3f3ee; } }
+  .board { background: var(--space); }
+  .board canvas { cursor: grab; -webkit-tap-highlight-color: transparent; }
+  .pick { display:flex; align-items:center; gap:1ch; font-size:.9rem; color:var(--dim); margin:.3rem 0; cursor:default; }
+  .pick[hidden] { display:none; }
+  .pick input { accent-color: var(--accent); width: 11rem; }
+  .pick b { color: var(--fg); font-weight:600; min-width:4ch; text-align:right; }
+  .ctl { display:flex; gap:.5rem; }
+  .ctl button { flex:1; white-space:nowrap; }
+  .bar { height:4px; background:var(--line); margin-top:.35rem; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); transition: width .3s; }
+  @media (min-width: 40.01rem) { .game { flex-wrap: nowrap; } .side { flex: 0 0 12.5rem; width: 12.5rem; min-width: 0; } }
+  @media (max-width: 40rem) {
+    .game { flex-direction:column; align-items:center; }
+    .side { order:-1; flex-wrap:nowrap; gap:.5rem; }
+    .side > * { flex: 1 1 0; min-width:0; }
+    .side .keys { display:none; }
+    .side .ctl { flex: 0 0 auto; }
+    .ctl button { padding:.3rem .5rem; }
+    .ctl .lbl { display:none; }
+    .stat { font-size:.85rem; grid-template-columns: auto 1fr auto 1fr; gap:.1rem 1.2ch; }
+    .box { padding:.35rem .45rem; }
+    .bar { display:none; }
+  }
+</style>
+<style id="navcss">
+  nav.site .grp { display:inline-flex; flex-wrap:wrap; gap:.25rem 1ch; align-items:baseline; }
+  nav.site .sep, nav.site .lbl { color: var(--dim); opacity:.7; }
+  nav.site a[aria-current="page"] { font-weight:600; }
+  nav.site a.g[aria-current] { color: var(--fg); }
+  @media (max-width: 40rem) {
+    /* phones: row 1 = 0c0 + the four groups, row 2 = the open group's pages */
+    body:not(.play) nav.site .grp { display: contents; }
+    body:not(.play) nav.site::after { content:""; order:1; flex-basis:100%; height:0; }
+    body:not(.play) nav.site .grp > :not(.g) { order:2; }
+    body:not(.play) nav.site .grp > .sep:first-of-type { display:none; }
+    /* game pages: just 0c0 play › arcade › game, so the board gets the screen */
+    body.play nav.site > a:not(.home), body.play nav.site .lbl, body.play nav.site .grp a:not([aria-current]) { display:none; }
+  }
+</style>
+</head>
+<body class="play">
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/#read">read</a> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <span class="grp"><a href="/#play" class="g" aria-current="true">play</a><span class="sep">›</span><a href="/arcade/" aria-current="true">arcade</a><span class="sep">›</span><span class="lbl">action:</span><a href="/arcade/bricks/">bricks</a><a href="/arcade/blocks/">blocks</a><a href="/arcade/snake/">snake</a><a href="/arcade/flap/">flap</a><a href="/arcade/feed/">feed</a><a href="/arcade/void/" aria-current="page">void</a></span></nav>
+  <h1>v<span>o</span>id</h1>
+  <p class="tag">// an endless tunnel in space. any wall can be the floor.</p>
+
+  <div class="game">
+    <div class="board" id="board">
+      <canvas id="cv" aria-label="game board"></canvas>
+      <div class="overlay" id="ov">
+        <div class="big" id="ovT">void</div>
+        <div id="ovM">run the tunnel. move into a wall and it becomes the floor.<br>fall through a gap and the level restarts.</div>
+        <label class="pick" id="ovP" hidden>start at <input type="range" id="pk" min="15" max="15" step="1" value="15"> <b id="pkV">15%</b></label>
+        <div class="small" id="ovS"><span class="kb">← → move · space jump (hold = higher) · r new level</span><span class="tc">drag to move · flick up or tap to jump</span></div>
+      </div>
+    </div>
+    <aside class="side">
+      <dl class="stat box">
+        <dt>void</dt><dd id="sD">15%</dd>
+        <dt>level</dt><dd id="sL">1</dd>
+        <dt>falls</dt><dd id="sF">0</dd>
+        <dt>best</dt><dd id="sB">—</dd>
+      </dl>
+      <div class="ctl"><button id="bR" title="new level (r)">↻<span class="lbl"> new level</span></button><button id="bP" title="pause (p)">❚❚</button></div>
+      <div class="keys">
+        <kbd>←</kbd> <kbd>→</kbd> or <kbd>a</kbd> <kbd>d</kbd> move<br>
+        <kbd>space</kbd> <kbd>↑</kbd> <kbd>w</kbd> jump, hold = higher<br>
+        <kbd>r</kbd> new level (same %)<br>
+        <kbd>p</kbd> / <kbd>esc</kbd> pause<br>
+        clear a level without falling: +8%<br>
+        <div class="bar" aria-hidden="true"><i id="pr"></i></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(() => {
+"use strict";
+// Fixed 60 Hz simulation. The tunnel is a square ring of 4 faces x 5 lanes (20 cells) per row.
+// The player stands on face f = rotN mod 4. Moving into a wall that has a tile under the contact point
+// rotates gravity: that wall becomes the floor and the view rolls 90 degrees to match.
+const TICK = 1000 / 60, KEY = "arcade.void.best", KEY100 = "arcade.void.done";
+const LANES = 5, RING = 20, HALF = 2.5, R = 0.24, G = 36, JUMP = 10, LAT = 6, VIEW = 46, CAMD = 3.1, CAMY = -0.85;
+const PAD_IN = 7, PAD_OUT = 6, D0 = 15;
+const $ = id => document.getElementById(id), ov = $("ov"), cv = $("cv"), x = cv.getContext("2d"), board = $("board");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const coarse = matchMedia("(pointer: coarse)").matches;
+let C = {}, dpr = 1, W = 600, H = 420, F = 300, HZ = 200, UNIT = 100;
+let st = blank(), rows = new Map(), lv = null, paused = false, last = 0, acc = 0, manual = false;
+const keys = { l: false, r: false, j: false };
+let jumpBuf = 0, drag = 0, touchHold = 0, pal = new Map();
+const stars = Array.from({ length: 110 }, () => ({ a: Math.random() * 6.283, r: 0.08 + Math.random() * 1.1, s: Math.random() < 0.15 ? 1.6 : 1, o: 0.25 + Math.random() * 0.6 }));
+$("ovS").querySelector(coarse ? ".kb" : ".tc").remove();
+
+function blank() { return { phase: "ready", t: 0, z: 1.2, rotN: 0, x: 0, y: 0, vx: 0, vy: 0, ground: true, coyote: 0, fall: 0,
+  theta: 0, d: D0, n: 1, falls: 0, total: 0, msg: null, blink: 200, start: D0 }; }
+const best = () => +localStorage.getItem(KEY) || 0;
+const speed = d => 7 + 0.03 * (d - D0);                 // rows per second: 7 at 15%, ~9.5 at 100%
+const face = () => ((st.rotN % 4) + 4) % 4;
+
+// ---- level generator
+function rng(a) { return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// A guaranteed path ("spine") wanders around the ring one cell at a time, with a lookahead row so a
+// sideways step is always reachable; clustered value noise scatters the other tiles, thinning out as
+// difficulty rises; whole-ring gaps of 1-3 rows need a jump. Pads at both ends are solid rings.
+function makeLevel(d, start, seed, born, f0 = 0) {   // f0: the face the player is on, where the path starts
+  const t = (d - D0) / (100 - D0), rnd = rng(seed), out = [], spine = [];
+  const full = () => new Uint8Array(RING).fill(1);
+  for (let i = 0; i < PAD_IN; i++) { out.push(full()); spine.push(f0 * LANES + 2); }
+  const body = 34 + Math.round(44 * t), width = t < 0.3 ? 3 : t < 0.65 ? 2 : 1;
+  const ps = Math.max(0.03, 0.9 - 1.05 * t), pMove = 0.12 + 0.38 * t, pGap = 0.035 + 0.11 * t;
+  const NL = Math.ceil(body / 3) + 3, lat = Array.from({ length: NL * 5 }, rnd);
+  const sm = s => s * s * (3 - 2 * s), L = (i, j) => lat[j * 5 + ((i % 5) + 5) % 5];
+  const noise = (k, b) => { const u = k / 4, v = b / 3, i = Math.floor(u), j = Math.floor(v), fu = sm(u - i), fv = sm(v - j);
+    const a = L(i, j), q = L(i + 1, j), c = L(i, j + 1), e = L(i + 1, j + 1); return (a + (q - a) * fu) * (1 - fv) + (c + (e - c) * fu) * fv; };
+  const cells = s => { const lo = s - (width === 3 ? 1 : 0), a = []; for (let w = 0; w < width; w++) a.push(((lo + w) % RING + RING) % RING); return a; };
+  let sp = f0 * LANES + 2, dir = rnd() < 0.5 ? 1 : -1, cool = 3, gcool = 5, gaps = 0;
+  const air = Math.ceil(2 * JUMP / G * speed(d)) + 1;             // rows a full jump covers at this speed
+  for (let b = 0; b < body; b++) {
+    if (gcool <= 0 && b > 3 && b < body - air - 2 && (rnd() < pGap || (!gaps && b > body * 0.4))) {   // at least one gap per level
+      gaps++;
+      const g = 1 + Math.floor(rnd() * (1 + 2.3 * t));            // 1 row at 15%, up to 3 near 100%
+      for (let i = 0; i < g; i++) { out.push(new Uint8Array(RING)); spine.push(-1); }
+      // a full jump must land on a straight, solid spine: no sideways step or new gap until it's down
+      b += g - 1; gcool = Math.max(air - g + 3, 4 + Math.floor(rnd() * 4)); cool = Math.max(cool, air - g + 2); continue;
+    }
+    gcool--; cool--;
+    const row = new Uint8Array(RING);
+    for (let k = 0; k < RING; k++) if (0.75 * noise(k, b) + 0.25 * rnd() < ps) row[k] = 1;
+    let prev = null;
+    if (cool <= 0 && rnd() < pMove) {
+      if (rnd() < 0.3) dir = -dir;
+      prev = sp; sp = (sp + dir + RING) % RING; cool = 3; gcool = Math.max(gcool, 2);
+      for (const k of cells(sp)) out[out.length - 1][k] = 1;        // new cells show up one row early
+    }
+    for (const k of cells(sp)) row[k] = 1;
+    if (prev !== null) for (const k of cells(prev)) row[k] = 1;    // old cells last one row longer
+    out.push(row); spine.push(sp);
+  }
+  for (let i = 0; i < PAD_OUT; i++) { out.push(full()); spine.push(sp); }
+  const gate = start + out.length - PAD_OUT;
+  out.forEach((c, i) => rows.set(start + i, { c, sp: spine[i], d, born, k: i, gate: start + i === gate }));
+  return { d, start, gate, end: start + out.length, seed, face: f0, cleared: false };
+}
+const cellAt = (r, f, l) => { const row = rows.get(r); return row ? row.c[f * LANES + l] : 0; };
+function supported() {
+  if (Math.abs(st.x) > HALF) return false;
+  const r = Math.floor(st.z), f = face();
+  for (const dx of [-0.18, 0.18]) { const l = Math.floor(st.x + dx + HALF); if (l >= 0 && l < LANES && cellAt(r, f, l)) return true; }
+  return false;
+}
+
+// ---- game flow
+function newGame(d = D0) {
+  rows.clear(); st = blank(); st.d = st.start = d;
+  lv = makeLevel(d, 0, (Math.random() * 2 ** 31) | 0, -1e9);
+  st.phase = "play"; paused = false; ov.hidden = true; last = performance.now(); acc = 0; drag = 0; jumpBuf = 0;
+  st.msg = { text: d + "%", t: 80 }; hud();
+}
+function respawn() {
+  st.fall = 0; st.z = lv.start + 1.2; st.x = 0; st.y = 0; st.vx = 0; st.vy = 0; st.ground = true; st.coyote = 0;
+  const dl = ((lv.face - face()) % 4 + 4) % 4; st.rotN += dl === 3 ? -1 : dl; drag = 0; jumpBuf = 0;
+}
+function reroll() {
+  if (st.phase !== "play") return;
+  for (let r = lv.start; r < lv.end; r++) rows.delete(r);
+  lv = makeLevel(lv.d, lv.start, (Math.random() * 2 ** 31) | 0, st.t, lv.face);
+  respawn(); st.msg = { text: "new level · " + lv.d + "%", t: 70 }; hud();
+}
+function clearLevel() {
+  lv.cleared = true;
+  const d = lv.d, gain = st.falls === 0 ? 8 : Math.max(2, 6 - st.falls);
+  if (d > best()) localStorage.setItem(KEY, d);
+  let text;
+  if (d >= 100) { localStorage.setItem(KEY100, (+localStorage.getItem(KEY100) || 0) + 1); text = "100% cleared · the void"; }
+  const nd = Math.min(100, d + gain);
+  text = text || (nd > d ? "+" + (nd - d) + " → " + nd + "%" : nd + "%");
+  st.n++; st.falls = 0; st.d = nd;
+  lv = makeLevel(nd, lv.end, (Math.random() * 2 ** 31) | 0, st.t, face());
+  st.msg = { text, t: 110 }; hud();
+}
+
+function tick() {
+  if (st.phase !== "play") return;
+  st.t++;
+  const sp = speed(st.d) / 60, target = st.rotN * 90;
+  st.theta = reduce ? target : st.theta + (target - st.theta) * 0.24;
+  if (Math.abs(target - st.theta) < 0.05) st.theta = target;
+  if (st.msg && --st.msg.t <= 0) st.msg = null;
+  if (--st.blink < -8) st.blink = 150 + Math.random() * 300;
+  if (st.fall > 0) {                                             // tumbling into space, then back to the level start
+    st.fall++; st.vy -= G / 60; st.y += st.vy / 60; st.z += sp * 0.7; st.x += st.vx / 120;
+    if (st.fall > 48) respawn();
+    return;
+  }
+  // sideways: drag (touch/mouse) moves directly, keys accelerate
+  let lat;
+  if (drag) { lat = Math.max(-0.16, Math.min(0.16, drag)); drag -= lat; if (Math.abs(drag) < 1e-3) drag = 0; st.vx = lat * 60; }
+  else {
+    const want = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    st.vx += (want * LAT - st.vx) * (st.ground ? 0.35 : 0.22);
+    if (!want && Math.abs(st.vx) < 0.05) st.vx = 0;
+    lat = st.vx / 60;
+  }
+  let nx = st.x + lat;
+  const lim = HALF - R;
+  if (st.y >= -0.05 && Math.abs(nx) > lim && Math.abs(st.x) <= HALF) {   // touching a wall from inside
+    const dir = nx > 0 ? 1 : -1, nf = (face() + dir + 4) % 4, newX = -dir * (HALF - Math.max(st.y, R));
+    const l = Math.min(LANES - 1, Math.max(0, Math.floor(newX + HALF)));
+    if (cellAt(Math.floor(st.z), nf, l)) { st.rotN += dir; nx = newX; st.y = 0; st.vy = 0; st.ground = true; st.coyote = 0; }
+  }
+  st.x = nx;
+  // jump: buffered ~130 ms, with ~100 ms of coyote time after running off an edge
+  const held = keys.j || touchHold > 0;
+  if (touchHold > 0) touchHold--;
+  if (jumpBuf > 0) jumpBuf--;
+  if (jumpBuf > 0 && (st.ground || st.coyote > 0)) { st.vy = JUMP; st.ground = false; st.coyote = 0; jumpBuf = 0; }
+  const py = st.y;
+  if (!st.ground) {
+    st.vy -= (G / 60) * (st.vy > 0 && !held ? 2.4 : 1);         // let go early = short hop
+    st.y += st.vy / 60;
+    if (st.coyote > 0) st.coyote--;
+  }
+  st.z += sp;
+  const sup = supported();
+  if (st.ground) { if (!sup) { st.ground = false; st.vy = 0; st.coyote = 6; } }
+  else if (py >= 0 && st.y <= 0 && sup) { st.y = 0; st.vy = 0; st.ground = true; }
+  if (st.y < -0.55) { st.fall = 1; st.falls++; st.total++; hud(); return; }
+  if (!lv.cleared && st.z >= lv.gate) clearLevel();
+  if (st.t % 30 === 0) { const keep = Math.min(st.z - 8, lv.start - 1); for (const r of rows.keys()) if (r < keep) rows.delete(r); hud(); }
+}
+
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (st.phase === "play" && !paused && !manual) {
+    acc += Math.min(250, now - last);
+    while (acc >= TICK) { tick(); acc -= TICK; }
+  }
+  last = now;
+  draw();
+}
+
+function hud() {
+  $("sD").textContent = st.d + "%"; $("sL").textContent = st.n; $("sF").textContent = st.falls;
+  const b = best(); $("sB").textContent = b ? b + "%" : "—";
+  $("pr").style.width = Math.round((st.d - D0) / (100 - D0) * 100) + "%";
+}
+
+// ---- colors
+const hex = s => { s = s.replace("#", ""); if (s.length === 3) s = [...s].map(c => c + c).join(""); const n = parseInt(s, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+function colors() {
+  const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  C = { bg: v("--space"), fg: v("--fg"), dim: v("--dim"), acc: v("--accent"), panel: v("--panel"), line: v("--line"),
+        v: [v("--v1"), v("--v2"), v("--v3"), v("--v4")].map(hex) };
+  C.bgc = hex(C.bg); C.light = matchMedia("(prefers-color-scheme: light)").matches; pal.clear();
+}
+function levelRGB(d) {   // clean bands, no muddy blends: mint < 40% ≤ blue < 65% ≤ amber < 90% ≤ coral
+  return C.v[d < 40 ? 0 : d < 65 ? 1 : d < 90 ? 2 : 3];
+}
+function tileStyle(d, q, sh) {     // q = fog step 0..15, sh = face light 0..4 (4 = floor)
+  const key = d * 100 + q * 5 + sh; let s = pal.get(key); if (s) return s;
+  const base = levelRGB(d), k = 0.5 + 0.5 * sh / 4, f = Math.pow(q / 15, 1.35);
+  const c = base.map((v, i) => { const lit = v * k + C.bgc[i] * (1 - k); return Math.round(lit * (1 - f) + C.bgc[i] * f); });
+  s = `rgb(${c[0]},${c[1]},${c[2]})`; pal.set(key, s); return s;
+}
+
+// ---- drawing
+const EX = [new Float32Array(10), new Float32Array(10), new Float32Array(10), new Float32Array(10)];
+const EY = [new Float32Array(10), new Float32Array(10), new Float32Array(10), new Float32Array(10)];
+const SH = [0, 0, 0, 0];
+function draw() {
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+  const th = st.theta * Math.PI / 180, cx0 = W / 2;
+  // stars roll with the tunnel
+  x.fillStyle = C.fg; const SR = Math.max(W, H);
+  for (const s of stars) { x.globalAlpha = s.o * (C.light ? 0.35 : 0.55); x.fillRect(cx0 + Math.cos(s.a - th) * s.r * SR, HZ + Math.sin(s.a - th) * s.r * SR, s.s, s.s); }
+  x.globalAlpha = 1;
+  const camZ = st.z - CAMD;
+  const pa = (st.rotN * 90 - st.theta) * Math.PI / 180, pc = Math.cos(pa), ps = Math.sin(pa);
+  const pyw = -HALF + Math.min(0, st.y), pvx = pc * st.x - ps * pyw, pvy = ps * st.x + pc * pyw;
+  const cx = pvx * 0.35, cy = CAMY;
+  for (let f = 0; f < 4; f++) {
+    const a = (f * 90 - st.theta) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    for (let l = 0; l < LANES; l++) for (let e = 0; e < 2; e++) {
+      const u = l - HALF + (e ? 0.95 : 0.05);
+      EX[f][l * 2 + e] = c * u + s * HALF; EY[f][l * 2 + e] = s * u - c * HALF;
+    }
+    SH[f] = Math.max(0, Math.min(4, Math.round((c + 1) * 2)));   // floor-facing faces are brightest
+  }
+  const falling = st.y < -0.05;
+  let drawn = false;
+  const runner = () => { drawn = true; drawRunner(cx0 + F * (pvx - cx) / CAMD, HZ - F * (pvy - cy) / CAMD, pa); };
+  if (falling) runner();
+  const r0 = Math.floor(camZ), pr = Math.floor(st.z);
+  for (let r = r0 + VIEW; r >= r0; r--) {
+    if (!drawn && r < pr) runner();
+    const row = rows.get(r); if (!row) continue;
+    let z0 = r + 0.05, z1 = r + 0.95;
+    if (z1 < camZ + 0.25) continue;
+    if (z0 < camZ + 0.25) z0 = camZ + 0.25;
+    const Z0 = z0 - camZ, Z1 = z1 - camZ;
+    let sc = 1, al = 1;
+    if (!reduce && row.born > -1e8) {                              // new levels fly in from outside
+      const p = Math.max(0, Math.min(1, (st.t - row.born - row.k * 0.45) / 26)); const e = 1 - Math.pow(1 - p, 3);
+      if (e <= 0) continue; sc = 1 + 3.5 * (1 - e); al = e;
+    }
+    const q = Math.max(0, Math.min(15, Math.floor(((Z0 + Z1) / 2 - 1) / (VIEW - 4) * 16)));
+    const k0 = F / Z0, k1 = F / Z1;
+    if (al < 1) x.globalAlpha = al;
+    for (let f = 0; f < 4; f++) {
+      const ex = EX[f], ey = EY[f];
+      x.fillStyle = tileStyle(row.d, q, SH[f]);
+      x.beginPath();
+      for (let l = 0; l < LANES; l++) {
+        if (!row.c[f * LANES + l]) continue;
+        const ax = ex[l * 2] * sc - cx, ay = ey[l * 2] * sc - cy, bx = ex[l * 2 + 1] * sc - cx, by = ey[l * 2 + 1] * sc - cy;
+        x.moveTo(cx0 + ax * k0, HZ - ay * k0); x.lineTo(cx0 + bx * k0, HZ - by * k0);
+        x.lineTo(cx0 + bx * k1, HZ - by * k1); x.lineTo(cx0 + ax * k1, HZ - ay * k1); x.closePath();
+      }
+      x.fill();
+    }
+    if (row.gate) {                                                // finish line: a glowing square ring
+      const k = F / Math.max(0.3, r - camZ), c = Math.cos(-th), s = Math.sin(-th);
+      x.strokeStyle = C.acc; x.lineWidth = Math.max(1.5, 0.05 * k); x.globalAlpha = al * (1 - Math.pow(q / 15, 1.2));
+      x.beginPath();
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([u, v], i) => {
+        const X = (c * u - s * v) * HALF * sc - cx, Y = (s * u + c * v) * HALF * sc - cy;
+        i ? x.lineTo(cx0 + X * k, HZ - Y * k) : x.moveTo(cx0 + X * k, HZ - Y * k);
+      });
+      x.closePath(); x.stroke();
+    }
+    x.globalAlpha = 1;
+  }
+  if (!drawn) runner();
+  if (st.msg && st.phase === "play") {
+    x.globalAlpha = Math.min(1, st.msg.t / 25); x.fillStyle = C.acc; x.textAlign = "center";
+    x.font = "600 " + Math.round(Math.max(15, Math.min(22, W / 30))) + "px ui-monospace, 'SF Mono', Consolas, monospace";
+    x.fillText(st.msg.text, cx0, Math.max(28, H * 0.09)); x.globalAlpha = 1;
+  }
+}
+
+// 0c0 himself: the site's face (two 0 eyes, a mint c) on a little screen-shaped body with legs
+function drawRunner(sx, sy, ang) {
+  const u = UNIT * 0.86;
+  x.save(); x.translate(sx, sy); x.rotate(-ang);
+  const air = !st.ground || st.fall > 0, ph = Math.sin(st.z * Math.PI * 1.25);
+  const bw = 0.62 * u, bh = 0.52 * u, by = -0.27 * u - bh, lw = Math.max(1.5, 0.065 * u);
+  x.lineCap = "round"; x.lineJoin = "round"; x.strokeStyle = C.fg; x.lineWidth = lw;
+  // shadow on the floor
+  if (!st.fall) { x.globalAlpha = 0.25 * Math.max(0, 1 - st.y / 2); x.fillStyle = "#000"; x.beginPath(); x.ellipse(0, 0, 0.3 * u, 0.07 * u, 0, 0, 7); x.fill(); x.globalAlpha = 1; }
+  x.save(); x.translate(0, -Math.max(0, st.y) * UNIT);   // body rises with the jump; shadow stays on the floor
+  x.beginPath();
+  for (const s of [-1, 1]) {
+    const hx = s * 0.13 * u, lift = air ? 0.1 * u : Math.max(0, ph * s) * 0.15 * u, fx = air ? s * 0.2 * u : hx;
+    x.moveTo(hx, -0.28 * u); x.lineTo(fx, -lift);
+    const sw = air ? -0.18 * u : -ph * s * 0.09 * u;               // arms swing against the legs
+    x.moveTo(s * bw / 2, by + bh * 0.62); x.lineTo(s * (bw / 2 + 0.13 * u), by + bh * 0.62 + 0.1 * u + sw);
+  }
+  x.stroke();
+  x.fillStyle = C.panel; x.beginPath(); x.roundRect(-bw / 2, by, bw, bh, 0.12 * u); x.fill(); x.stroke();
+  // face, same geometry as the favicon (100x100 box)
+  const k = bw * 0.62 / 100;
+  x.translate(0, by + bh / 2); x.scale(k, k); x.translate(-50, -50);
+  x.lineWidth = 9; x.strokeStyle = C.fg; x.beginPath();
+  const scared = st.fall > 0;
+  if (st.blink < 0 && !scared) { x.moveTo(8, 50); x.lineTo(30, 50); x.moveTo(70, 50); x.lineTo(92, 50); }
+  else { const ry = scared ? 27 : 22; x.ellipse(19, 50, 12, ry, 0, 0, 7); x.moveTo(93, 50); x.ellipse(81, 50, 12, ry, 0, 0, 7); }
+  x.stroke();
+  x.strokeStyle = C.acc; x.lineWidth = 8; x.beginPath();
+  if (scared) x.arc(50, 60, 8, 0, 7); else x.arc(50, 58, 9, Math.PI * 0.25, Math.PI * 1.75);
+  x.stroke();
+  x.restore(); x.restore();
+}
+
+function layout() {
+  const S = Math.min(W, H * 1.15);
+  F = S * CAMD / 5; UNIT = F / CAMD;
+  HZ = H * 0.84 - (HALF + CAMY) * F / CAMD;
+}
+function resize() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  const narrow = matchMedia("(max-width: 40rem)").matches, cw = document.documentElement.clientWidth;
+  const top = board.getBoundingClientRect().top + scrollY;
+  const mainW = Math.min(cw - 40, 960);
+  let w = narrow ? cw - 22 : Math.min(mainW - 230, 820), h = innerHeight - top - 18;
+  if (!narrow) h = Math.min(h, w * 0.72);
+  W = Math.max(260, Math.round(w)); H = Math.max(320, Math.round(h));
+  cv.style.width = W + "px"; cv.style.height = H + "px";
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  layout(); draw();
+}
+
+// ---- input
+function pause(on) {
+  if (on && st.phase === "play" && !paused) {
+    paused = true; keys.l = keys.r = keys.j = false; drag = 0;
+    $("ovT").textContent = "paused"; $("ovM").textContent = coarse ? "tap to resume" : "click or press p to resume";
+    $("ovP").hidden = true; $("ovS").hidden = true; ov.hidden = false;
+  } else if (!on && paused) { paused = false; ov.hidden = true; last = performance.now(); acc = 0; }
+}
+function start() { if (paused) pause(false); else if (st.phase !== "play") newGame(+$("pk").value || D0); }
+function jump() { if (st.phase === "play" && !paused) { jumpBuf = 8; touchHold = 14; } }
+function showStart() {
+  const b = best(), pk = $("pk");
+  $("ovP").hidden = b < D0 + 8;
+  pk.max = Math.min(100, b); pk.value = Math.min(+pk.value || D0, b) || D0; $("pkV").textContent = pk.value + "%";
+}
+$("pk").addEventListener("input", e => { $("pkV").textContent = e.target.value + "%"; });
+$("ovP").addEventListener("click", e => e.stopPropagation());
+$("ovP").addEventListener("pointerdown", e => e.stopPropagation());
+const K = { ArrowLeft: "l", a: "l", A: "l", ArrowRight: "r", d: "r", D: "r" };
+addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (K[e.key]) { e.preventDefault(); keys[K[e.key]] = true; return; }
+  if (e.key === "p" || e.key === "P" || e.key === "Escape") { e.preventDefault(); if (st.phase === "play") pause(!paused); return; }
+  if (e.key === "r" || e.key === "R") { e.preventDefault(); if (!paused) reroll(); return; }
+  if (e.key === " " || e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === "Enter") {
+    e.preventDefault(); if (e.repeat) return;
+    if (!ov.hidden) { if (e.target === $("pk") && e.key !== " " && e.key !== "Enter") return; start(); }
+    else { keys.j = true; jumpBuf = 8; }
+  }
+});
+addEventListener("keyup", e => { if (K[e.key]) keys[K[e.key]] = false; if (e.key === " " || e.key === "ArrowUp" || e.key === "w" || e.key === "W") keys.j = false; });
+// pointer: drag sideways moves (relative), a flick up or a quick tap jumps, a second finger jumps
+const ptrs = new Map();
+cv.addEventListener("pointerdown", e => {
+  e.preventDefault(); cv.setPointerCapture(e.pointerId);
+  if (ptrs.size >= 1) jump();
+  ptrs.set(e.pointerId, { x: e.clientX, y0: e.clientY, t0: performance.now(), moved: 0, jumped: false });
+});
+cv.addEventListener("pointermove", e => {
+  const q = ptrs.get(e.pointerId); if (!q || st.phase !== "play" || paused) return;
+  const dx = e.clientX - q.x; q.x = e.clientX; q.moved += Math.abs(dx);
+  if (q === ptrs.values().next().value && st.fall === 0) drag += dx / UNIT * 1.2;
+  if (e.clientY > q.y0) q.y0 = e.clientY;                          // measure the flick from the lowest point
+  if (q.y0 - e.clientY > 22) { jump(); q.jumped = true; q.y0 = e.clientY; }
+});
+function up(e) {
+  const q = ptrs.get(e.pointerId); if (!q) return; ptrs.delete(e.pointerId);
+  if (!q.jumped && q.moved < 8 && performance.now() - q.t0 < 260) jump();
+}
+cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", e => ptrs.delete(e.pointerId));
+ov.addEventListener("click", start);
+$("bR").addEventListener("click", () => { if (!paused) reroll(); });
+$("bP").addEventListener("click", () => { if (st.phase === "play") pause(!paused); });
+addEventListener("blur", () => pause(true));
+document.addEventListener("visibilitychange", () => { if (document.hidden) pause(true); });
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { colors(); draw(); });
+addEventListener("resize", resize);
+
+colors(); lv = makeLevel(D0, 0, 12345, -1e9); showStart(); resize(); hud(); requestAnimationFrame(loop);
+window.__void = { get st() { return st; }, get lv() { return lv; }, rows, set manual(v) { manual = v; }, set paused(v) { paused = v; }, get paused() { return paused; },
+  tick, newGame, respawn, reroll, makeLevel, cellAt, face, keys, jump, speed, supported, draw, set drag(v) { drag = v; },
+  layout: () => ({ W, H, F, HZ, UNIT }), consts: { LANES, RING, HALF, R, G, JUMP, LAT, PAD_IN, PAD_OUT, D0 } };
+})();
+</script>
+</body>
+</html>
