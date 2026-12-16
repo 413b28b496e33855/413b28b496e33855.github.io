@@ -1,0 +1,2790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>castle — 0c0 arcade</title>
+<meta name="description" content="Defend Your Castle: grab, fling and splat stick figures before they break your walls. A 1:1 HTML5 rebuild of XGen Studios' 2003 Flash game from its flasm bytecode: the real 28-stage wave curve, unit upkeep, training, spells and cheats.">
+<!-- meta:begin -->
+<link rel="canonical" href="https://0c0.us/arcade/castle/">
+<meta property="og:site_name" content="0c0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://0c0.us/arcade/castle/">
+<meta property="og:title" content="castle — 0c0 arcade">
+<meta property="og:description" content="Defend Your Castle: grab, fling and splat stick figures before they break your walls. A 1:1 HTML5 rebuild of XGen Studios' 2003 Flash game from its flasm bytecode: the real 28-stage wave curve, unit upkeep, training, spells and cheats.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
+<!-- meta:end -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<script src="/face.js" defer></script>
+<link rel="stylesheet" href="/arcade/arcade.css">
+<style>
+.board { cursor: default; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.board canvas { touch-action: none; }
+.side { min-width: 13rem; max-width: 16rem; }
+.waveBox dd, .waveBox dt { font-size: .84rem; }
+.waveBox { padding-bottom: .45rem; }
+.infoBox .unitline { color: var(--dim); font-size: .76rem; line-height: 1.55; }
+.infoBox code { font: inherit; color: var(--fg); }
+.keys code { font: inherit; color: var(--fg); }
+@media (max-width: 40rem) {
+  .game { flex-direction: column; align-items: center; }
+  .side { order: 2; flex-wrap: nowrap; gap: .5rem; width: 100%; max-width: none; min-width: 0; }
+  .side > * { flex: 1 1 0; min-width: 0; }
+  .side .waveBox, .side .infoBox, .side .keys { display: none; }
+  .side .stat.box:first-child { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: .1rem 1ch; font-size: .82rem; }
+}
+
+</style>
+<style id="navcss">
+  nav.site .grp { display:inline-flex; flex-wrap:wrap; gap:.25rem 1ch; align-items:baseline; }
+  nav.site .sep, nav.site .lbl { color: var(--dim); opacity:.7; }
+  nav.site a[aria-current="page"] { font-weight:600; }
+  nav.site a.g[aria-current] { color: var(--fg); }
+  @media (max-width: 40rem) {
+    /* phones: row 1 = 0c0 + the four groups, row 2 = the open group's pages */
+    body:not(.play) nav.site .grp { display: contents; }
+    body:not(.play) nav.site::after { content:""; order:1; flex-basis:100%; height:0; }
+    body:not(.play) nav.site .grp > :not(.g) { order:2; }
+    body:not(.play) nav.site .grp > .sep:first-of-type { display:none; }
+    /* game pages: just 0c0 play › arcade › game, so the board gets the screen */
+    body.play nav.site > a:not(.home), body.play nav.site .lbl, body.play nav.site .grp a:not([aria-current]) { display:none; }
+  }
+</style>
+</head>
+<body class="play">
+<main>
+  <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <a href="/#read">read</a> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <span class="grp"><a href="/#play" class="g" aria-current="true">play</a><span class="sep">›</span><a href="/arcade/" aria-current="true">arcade</a><span class="sep">›</span><span class="lbl">action:</span><a href="/arcade/bricks/">bricks</a><a href="/arcade/blocks/">blocks</a><a href="/arcade/snake/">snake</a><a href="/arcade/flap/">flap</a><a href="/arcade/feed/">feed</a><a href="/arcade/castle/" aria-current="page">castle</a></span></nav>
+  <h1>c<span>a</span>stle</h1>
+  <p class="tag">// defend your castle. grab, fling, splat — the 2003 xgen swf rebuilt in html5.</p>
+
+  <div class="game">
+    <div class="board" id="board">
+      <canvas id="cv" width="550" height="400" aria-label="defend your castle game board"></canvas>
+    </div>
+
+    <aside class="side">
+      <dl class="stat box">
+        <dt>stage</dt><dd id="sideStage">—</dd>
+        <dt>score</dt><dd id="sideScore">0</dd>
+        <dt>best</dt><dd id="sideBest">0</dd>
+        <dt>casualties</dt><dd id="sideKills">0</dd>
+      </dl>
+      <dl class="stat box waveBox">
+        <dt>length</dt><dd id="wTicks">—</dd>
+        <dt>spawn every</dt><dd id="wRate">—</dd>
+        <dt>max sticks</dt><dd id="wMax">—</dd>
+        <dt>speed</dt><dd id="wSpeed">—</dd>
+        <dt>min slot</dt><dd id="wMin">—</dd>
+      </dl>
+      <div class="box infoBox">
+        <h2>from the swf</h2>
+        <div class="unitline">no wave table array: <code>advanceLevel()</code> shapes every stage, <code>stickA.move()</code> picks the 4 enemy variants. live values shown above. <span id="builtList">built: none</span></div>
+      </div>
+      <div class="keys">
+        drag a stick, then fling it down or right<br>
+        splat when down speed + right speed &gt; 22<br>
+        temple built? land it inside the walls<br>
+        <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> spells · <kbd>p</kbd> pause · <kbd>m</kbd> mute<br>
+        right-click or <kbd>esc</kbd> cancels a spell<br>
+        on a phone: touch and drag<br>
+        original cheat: type <code>splattery</code> on the title
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(() => {
+"use strict";
+
+// Defend Your Castle — HTML5 rebuild of XGen Studios' 2003 Flash game (102209_castle202c.swf).
+// Numbers below come from the flasm disassembly of the original SWF, not from a remake:
+//   advanceLevel()        dyc.flm 903–966      stageticks/stickmax/stickrate/stickmin/stickspeed
+//   stickA.prototype.move dyc.flm 1923–2850    enemy variant bands, walking, splat, conversion
+//   tick clip 465         dyc.flm 5968–6330    ticks, spawn window, archers, craftsmen, mana, spells
+//   stage summary 490     dyc.flm 6877–7340    killbonus = kills*20, upkeep sacrifices, banked spendable
+//   buttons 529–594       dyc.flm 7572–8049    repair / fortify / building prices and effects
+//   buttons 322/331       dyc.flm 5367–5573    tower training (converts -> units)
+//   checkCode/warp        dyc.flm 1451–1760    title cheat codes
+
+const W = 550, H = 400;
+const TICK_MS = 1000 / 15;          // clip 465 has 2 frames at 30 fps -> 15 ticks/sec
+const CASTLEGATE = 25;              // move(): y - x < CASTLEGATE triggers the gate
+const MAX_STICKS = 25;              // maxSticks (frame 0)
+const STAGE_CARD_TICKS = 65;        // clip 217, 130 frames at 30 fps
+const BEST_KEY = "arcade.castle.best";
+const SAVE_KEY = "arcade.castle.save";
+const SAVE_VERSION = 1;
+const SORE_URL = "https://archive.org/details/defendyourcastle_flash";
+
+const $ = id => document.getElementById(id);
+const cv = $("cv"), board = $("board"), ctx = cv.getContext("2d");
+const store = {
+  get(k) { try { return +localStorage.getItem(k) || 0; } catch { return 0; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  getRaw(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  setRaw(k, v) { try { localStorage.setItem(k, v); } catch {} }
+};
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const numOr = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+
+// ---- colours: same vars as /arcade/arcade.css, re-read when the theme flips ----
+let C = {};
+function readColors() {
+  const cs = getComputedStyle(document.documentElement);
+  const v = n => cs.getPropertyValue(n).trim();
+  C = { bg: v("--bg"), panel: v("--panel"), line: v("--line"), fg: v("--fg"), dim: v("--dim"),
+        accent: v("--accent"), warn: v("--warn") };
+  C.light = matchMedia("(prefers-color-scheme: light)").matches;
+  C.paper = C.light ? "#fffdf7" : "#e8e4da";
+  C.stone = mixHex(C.fg, C.bg, C.light ? 0.82 : 0.80);
+  C.stoneHi = mixHex(C.fg, C.bg, C.light ? 0.90 : 0.90);
+}
+readColors();
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", readColors);
+
+function mixHex(a, b, t) {
+  const pa = String(a || "").trim().replace("#", "");
+  const pb = String(b || "").trim().replace("#", "");
+  if (!/^[0-9a-fA-F]{6}$/.test(pa) || !/^[0-9a-fA-F]{6}$/.test(pb)) return "rgba(125,133,144,0.25)";
+  const na = parseInt(pa, 16), nb = parseInt(pb, 16);
+  const ch = s => Math.round(((na >> s) & 255) * (1 - t) + ((nb >> s) & 255) * t);
+  const hx = v => v.toString(16).padStart(2, "0");
+  return `#${hx(ch(16))}${hx(ch(8))}${hx(ch(0))}`;
+}
+
+function hexA(hex, a) {
+  let h = String(hex || "").trim().replace("#", "");
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return `rgba(125,133,144,${a})`;
+  const n = parseInt(h, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+// ---- sound: tiny WebAudio synth, on by default; mutes with M / speaker ----
+let audioCtx = null, soundOn = true;
+function unlockAudio() {
+  if (!soundOn) return null;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  } catch { return null; }
+}
+function tone(freq, dur, type = "square", vol = 0.03, slideTo = 0, delay = 0) {
+  const a = unlockAudio(); if (!a) return;
+  try {
+    const t0 = a.currentTime + delay;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(a.destination);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  } catch {}
+}
+function noise(dur = 0.1, vol = 0.03, freq = 700, delay = 0) {
+  const a = unlockAudio(); if (!a) return;
+  try {
+    const t0 = a.currentTime + delay;
+    const n = Math.max(1, Math.floor(a.sampleRate * dur));
+    const buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = a.createBufferSource(); src.buffer = buf;
+    const f = a.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = freq;
+    const g = a.createGain();
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f).connect(g).connect(a.destination);
+    src.start(t0);
+  } catch {}
+}
+function sfx(name) {
+  if (!soundOn) return;
+  switch (name) {
+    case "grab": tone(210, 0.04, "triangle", 0.03); break;
+    case "throw": tone(420, 0.07, "triangle", 0.025, 620); break;
+    case "land": noise(0.05, 0.025, 320); tone(120, 0.05, "sine", 0.02, 80); break;
+    case "splat": tone(90, 0.09, "square", 0.04, 45); noise(0.12, 0.04, 520); break;
+    case "convert": tone(523, 0.08, "sine", 0.035); tone(784, 0.1, "sine", 0.035, 0, 0.07); tone(1047, 0.14, "sine", 0.03, 0, 0.15); break;
+    case "spell": tone(760, 0.13, "sawtooth", 0.022, 180); break;
+    case "blast": tone(72, 0.3, "sawtooth", 0.05, 32); noise(0.35, 0.06, 300); break;
+    case "repair": tone(600, 0.05, "square", 0.03); tone(900, 0.06, "square", 0.025, 0, 0.05); break;
+    case "fortify": noise(0.16, 0.045, 1200); tone(150, 0.12, "square", 0.035, 110); break;
+    case "purchase": tone(523, 0.07, "triangle", 0.035); tone(659, 0.07, "triangle", 0.035, 0, 0.07); tone(784, 0.12, "triangle", 0.035, 0, 0.14); break;
+    case "train": tone(660, 0.07, "triangle", 0.035, 880); break;
+    case "archer": tone(300, 0.035, "triangle", 0.018, 180); break;
+    case "stage": tone(392, 0.11, "triangle", 0.035); tone(523, 0.15, "triangle", 0.035, 0, 0.11); break;
+    case "summary": tone(196, 0.11, "square", 0.028); tone(262, 0.13, "square", 0.028, 0, 0.11); tone(330, 0.18, "square", 0.028, 0, 0.24); break;
+    case "cash": tone(880, 0.06, "triangle", 0.03); tone(1320, 0.09, "triangle", 0.03, 0, 0.06); break;
+    case "over": tone(220, 0.25, "sawtooth", 0.035, 160); tone(130, 0.5, "sawtooth", 0.035, 70, 0.25); break;
+    case "deny": tone(130, 0.11, "square", 0.03, 100); break;
+    case "cheat": [440, 554, 659, 880].forEach((f, i) => tone(f, 0.09, "square", 0.027, 0, i * 0.07)); break;
+    case "saved": tone(880, 0.06, "sine", 0.03); tone(1175, 0.1, "sine", 0.03, 0, 0.06); break;
+  }
+}
+
+// ---- the four enemy variants from stickA.prototype.move (dyc.flm 1928–2110) ----
+// Each band is selected by the stick's fixed slot number (1..25), not by stage.
+function templateFor(num) {
+  if (num < 10)  return { kind: "grunt",    damage: 1,    points: 60,  xBase: 1.5, xRand: 1.0, yBase: 280, yRand: 40,  height: 32, width: 12, centerOff: 16 };
+  if (num < 15)  return { kind: "soldier",  damage: 3,    points: 160, xBase: 0.5, xRand: 1.0, yBase: 280, yRand: 40,  height: 36, width: 13, centerOff: 18 };
+  if (num < 20)  return { kind: "berserker",damage: 10,   points: 400, xBase: 1.5, xRand: 1.0, yBase: 260, yRand: 40,  height: 46, width: 20, centerOff: 23 };
+  return               { kind: "colossus",  damage: 1000, points: 250, xBase: 1.5, xRand: 1.0, yBase: 280, yRand: 40,  height: 58, width: 30, centerOff: 29 };
+}
+const ENEMY_LABEL = {
+  grunt: "STICK", soldier: "PLANK STICK", berserker: "CLUB STICK", colossus: "COLOSSUS"
+};
+
+function newEnemy(num) {
+  return { num, mode: -1, kind: "grunt", x: -30, y: 300, y0: 300, x0: -30, xwalk: 1, xvel: 0, yvel: 0,
+           xp: 0, yp: 0, damage: 1, points: 60, height: 32, width: 12, centerOff: 16,
+           counter: 0, animation: 0, held: false, grabFromX: 0, grabFromY: 0, deathKind: "", hitFlash: 0 };
+}
+function makeEnemies() { const a = []; for (let i = 0; i < MAX_STICKS; i++) a.push(newEnemy(i)); return a; }
+
+function makeState() {
+  return {
+    // frame 0 defaults (dyc.flm 1815–1903)
+    maxSticks: MAX_STICKS, passedStage: 0, ticks: 0, ticks2: 0, convertticks: -1,
+    converts: 0, archers: 0, craftsmen: 0, wizards: 0, kamikazee: 0,
+    temple: 0, archeryrange: 0, demolitionlab: 0, workshop: 0, manapool: 0,
+    mana: 0, manatotal: 0, spellmode: 0,
+    score: 0, totalscore: 0, kills: 0, totalkills: 0, spendable: 0, killbonus: 0,
+    armortotal: 1000, armor: 1000,
+    stage: 0, stageticks: 600, stickmax: 2, stickrate: 200, stickspeed: 1, stickmin: 0,
+    stagespassed: 0,
+    sacarchers: 0, saccraftsmen: 0, sacwizards: 0,
+    // runtime
+    enemies: makeEnemies(), kamikazees: [null, null, null, null, null],
+    summary: null, beam: false, cheatWarp: 0, warpSpendable: 0
+  };
+}
+
+// advanceLevel(num) — dyc.flm 903–966. There is no literal wave table in the SWF; this loop is the table.
+function advanceLevelOn(st, num) {
+  for (let i = 0; i < num; i++) {
+    st.stage++;
+    st.stageticks += 100;
+    st.stickmax++;
+    if (st.stickrate > 20) st.stickrate -= 20;
+    st.stickmin = Math.max(st.stickmax - 15, 0);
+    if (st.stage > 9) st.stickspeed = Math.round((st.stickspeed + 0.1) * 10) / 10;
+  }
+}
+function stageDuration(st) { return st.stageticks / 15; }
+
+// ---- mutable run state ----
+let G = makeState();
+let mode = "title";                 // title | help | stagecard | play | summary | shop | over | pause handled by paused
+let paused = false, manual = false;
+let cardTicks = 0, overAt = 0;
+let best = store.get(BEST_KEY);
+let drag = null, shopHover = null;
+let pointer = { x: -1, y: -1, inside: false, type: "mouse" };
+let cheatDigits = "";
+let lastCursor = "";
+
+// ---- clouds: frame 19 init, tick drift; 5 clouds, last two slower ----
+let clouds = [];
+function initClouds() {
+  clouds = [];
+  for (let i = 0; i < 5; i++) {
+    let v = Math.floor(Math.random() * 10) / 20 + 1;
+    if (i > 2) v /= 2;
+    clouds.push({ x: Math.random() * 620, y: Math.random() * 90 + 16, v, s: 0.65 + Math.random() * 0.65 });
+  }
+}
+function updateClouds() {
+  for (const c of clouds) {
+    c.x -= c.v;
+    if (c.x < -60) {
+      c.x = 620;
+      c.y = Math.random() * 90 + 16;
+      let v = Math.floor(Math.random() * 10) / 20 + 1;
+      if (clouds.indexOf(c) > 2) v /= 2;
+      c.v = v;
+    }
+  }
+}
+initClouds();
+
+// ---- effects / toasts / splats ----
+let fx = [], splats = [], toast = null, shake = 0;
+function addFx(o) {
+  if (reduced && !["text"].includes(o.type)) o.ttl = Math.min(o.ttl, 8);
+  o.max = o.ttl;
+  fx.push(o);
+}
+function addSplat(x, y) {
+  const parts = [];
+  for (let i = 0; i < 7; i++) {
+    const a = Math.random() * Math.PI * 2, r = 5 + Math.random() * 10;
+    parts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r * 0.45, r: 0.8 + Math.random() * 2.2 });
+  }
+  splats.push({ x, y: Math.min(H - 8, y + 2), parts, ttl: 150, max: 150, seed: Math.random() * 6 });
+  if (splats.length > 18) splats.shift();
+}
+function showToast(text, color = null, ttl = 100) {
+  toast = { text, color: color || C.fg, ttl, max: ttl };
+}
+
+// ---- addConverts: hide convert1..12, show 1..converts; converts can exceed 11 but the row shows 11 ----
+function addConverts(n) {
+  G.converts = Math.max(0, Math.floor(G.converts + n));
+  return G.converts;
+}
+
+// ---- upkeep summary — mirrors clip 490 frame 0 (dyc.flm 6879–7340) without its 1-unit-at-a-time animation ----
+function summarize() {
+  let a = G.archers, c = G.craftsmen, w = G.wizards, sacA = 0, sacC = 0, sacW = 0;
+  const stagePoints = G.score;
+  const killBonus = G.kills * 20;                      // frame 23: killbonus = kills * 20
+  const banked = G.spendable;
+  let upkeep = -(a * 200 + w * 200 + c * 50);          // frame 0: craftsmen start at 50...
+  while (-upkeep > banked) {
+    if (a > 0 && (a >= c || a >= w)) { a--; sacA++; }
+    else if (c > 0 && (c >= w || c >= a)) { c--; sacC++; }
+    else if (w > 0) { w--; sacW++; }
+    else break;
+    upkeep = -(a * 200 + w * 200 + c * 200);           // ...then 200 for everyone once a sacrifice happens
+  }
+  const upkeepCost = -upkeep;
+  return {
+    stagePoints, killBonus, banked, upkeepCost,
+    sacA, sacC, sacW, archers: a, craftsmen: c, wizards: w,
+    finalSpendable: Math.floor(banked + stagePoints + killBonus - upkeepCost),
+    finalTotal: Math.floor(G.totalscore + stagePoints + killBonus),
+    kills: G.kills
+  };
+}
+function applySummary(st, s) {
+  st.archers = s.archers; st.craftsmen = s.craftsmen; st.wizards = s.wizards;
+  st.sacarchers = s.sacA; st.saccraftsmen = s.sacC; st.sacwizards = s.sacW;
+  st.spendable = s.finalSpendable; st.totalscore = s.finalTotal;
+  st.score = 0; st.killbonus = 0; st.kills = 0;
+  st.manatotal = st.wizards * 100 + 400;
+}
+
+// ---- save slots: 16 numbers in the original order (saveGame dyc.flm 1087–1166) ----
+function saveArrayFrom(st) {
+  return [
+    st.converts, st.archers, st.craftsmen, st.wizards,
+    st.temple, st.archeryrange, st.demolitionlab, st.workshop, st.manapool,
+    st.spendable, st.totalscore, st.totalkills, st.armortotal,
+    st.stage, st.armor, st.mana
+  ];
+}
+function snapshotForSave() {
+  // Save is pressed on the summary screen, before OK. Bake the summary in (as the original's
+  // saveGame did at frame 27-ish), but keep stage = the stage just completed; loading returns
+  // to the shop and OK advances one stage, exactly like the live path.
+  const tmp = {
+    converts: G.converts, archers: G.archers, craftsmen: G.craftsmen, wizards: G.wizards,
+    temple: G.temple, archeryrange: G.archeryrange, demolitionlab: G.demolitionlab,
+    workshop: G.workshop, manapool: G.manapool, spendable: G.spendable,
+    totalscore: G.totalscore, totalkills: G.totalkills, armortotal: G.armortotal,
+    armor: G.armor, mana: G.mana, score: G.score, kills: G.kills,
+    killbonus: 0, stage: G.stage, sacarchers: 0, saccraftsmen: 0, sacwizards: 0
+  };
+  if (G.summary) applySummary(tmp, G.summary);
+  const obj = saveArrayFrom(tmp);
+  store.setRaw(SAVE_KEY, JSON.stringify({ v: SAVE_VERSION, objArray: obj }));
+  return obj;
+}
+function readSave() {
+  const raw = store.getRaw(SAVE_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    const obj = Array.isArray(parsed) ? parsed : parsed && parsed.objArray;
+    if (!Array.isArray(obj) || obj.length < 16) return null;
+    const a = obj.map(v => numOr(v, 0));
+    if (!Number.isFinite(a[13]) || a[13] < 1) return null;
+    return a;
+  } catch { return null; }
+}
+function hasSave() { return !!readSave(); }
+function loadSavedGame() {
+  const a = readSave();
+  if (!a) { sfx("deny"); showToast("NO SAVED GAME", C.dim, 80); return false; }
+  const st = makeState();
+  st.converts = Math.max(0, Math.floor(a[0]));
+  st.archers = Math.max(0, Math.floor(a[1]));
+  st.craftsmen = Math.max(0, Math.floor(a[2]));
+  st.wizards = Math.max(0, Math.floor(a[3]));
+  st.temple = a[4] ? 1 : 0; st.archeryrange = a[5] ? 1 : 0;
+  st.demolitionlab = a[6] ? 1 : 0; st.workshop = a[7] ? 1 : 0; st.manapool = a[8] ? 1 : 0;
+  st.spendable = Math.max(0, Math.floor(a[9]));
+  st.totalscore = Math.max(0, Math.floor(a[10]));
+  st.totalkills = Math.max(0, Math.floor(a[11]));
+  st.armortotal = Math.max(1000, Math.floor(a[12]));
+  st.armor = clamp(Math.floor(a[14]), 0, st.armortotal);
+  st.mana = Math.max(0, Math.floor(a[15]));
+  const completedStage = Math.max(1, Math.floor(a[13]));
+  // reset scaling bases then replay advanceLevel(completedStage) so the wave values match that stage
+  st.stage = 0; st.stageticks = 600; st.stickmax = 2; st.stickrate = 200; st.stickspeed = 1; st.stickmin = 0;
+  advanceLevelOn(st, completedStage);
+  st.ticks = 0; st.kills = 0; st.score = 0; st.killbonus = 0; st.convertticks = -1;
+  st.spellmode = 0; st.passedStage = 0; st.manatotal = st.wizards * 100 + 400;
+  st.mana = Math.min(st.mana, st.manatotal);
+  st.enemies = makeEnemies();
+  st.kamikazees = [null, null, null, null, null];
+  G = st; paused = false; drag = null; clearFx(); initClouds();
+  mode = "shop"; shopHover = null; toast = null;
+  showToast(`LOADED GAME · STAGE ${G.stage} SAVED`, C.accent, 150);
+  sfx("train");
+  updateSide();
+  return true;
+}
+
+function maybeBest(v) {
+  v = Math.max(0, Math.floor(v));
+  if (v > best) { best = v; store.set(BEST_KEY, best); return true; }
+  return false;
+}
+function clearFx() { fx = []; splats = []; shake = 0; }
+
+// ---- tower / building definitions (prices and effects from buttons 322, 331, 529–594) ----
+const TOWERS = {
+  wizard:    { building: "manapool",    field: "wizards",   label: "WIZARDS",   flagColorKey: "accent", buildLabel: "MANA POOL",     cost: 40000 },
+  archer:    { building: "archeryrange",field: "archers",   label: "ARCHERS",   flagColorKey: "warn",   buildLabel: "ARCHERY RANGE", cost: 8000 },
+  craftsman: { building: "workshop",    field: "craftsmen", label: "CRAFTSMEN", flagColorKey: "fg",     buildLabel: "WORK SHOP",     cost: 25000 }
+};
+const SPELLS = {
+  1: { cost: 300,  need: 1,  name: "SKULL",   desc: "kill one stick outright" },
+  2: { cost: 800,  need: 4,  name: "BLAST",   desc: "kill ground sticks within 100 px" },
+  3: { cost: 2000, need: 16, name: "CONVERT", desc: "turn one stick into a convert" }
+};
+const SPELL_TARGET_MODES = [0, 1, 3, 4, 5, 6, 8];
+const SUMMARY_MS = 750;
+const CARD_BACK = 0;                 // index of the back-to-title button on help
+let flagAnim = { wizard: 0, archer: 0, craftsman: 0 };
+
+function isEnemyVisible(e) { return e && e.mode !== -1 && e.mode !== 9 && e.mode !== 12; }
+function isSpellTarget(e) { return isEnemyVisible(e) && SPELL_TARGET_MODES.includes(e.mode); }
+
+// ---- spawning: initEnemy is the first thing stickA.move does when mode == -1 (dyc.flm 2118–...) ----
+function initEnemy(e) {
+  const t = templateFor(e.num);
+  e.kind = t.kind; e.damage = t.damage; e.points = t.points;
+  e.height = t.height; e.width = t.width; e.centerOff = t.centerOff;
+  e.x = -30; e.x0 = -30;
+  e.y0 = t.yBase + Math.floor(Math.random() * (t.yRand + 1));
+  e.y = e.y0;
+  // xwalk = (random(10)/10 + base) * stickspeed. Flash random(10) = 0..9, never 1.0.
+  e.xwalk = (Math.floor(Math.random() * 10) / 10 + t.xBase) * G.stickspeed;
+  e.mode = 0; e.counter = 0; e.animation = Math.floor(Math.random() * 8);
+  e.xp = e.x; e.yp = e.y; e.xvel = 0; e.yvel = 0; e.held = false;
+  e.killSrc = ""; e.deathKind = ""; e.hitFlash = 0;
+}
+
+// mode 12 from archers / spells / explosions: add points + casualty on the spot and hide the stick
+function resolveKill(e) {
+  if (!e || e.mode === -1 || e.mode === 9) return false;
+  G.kills += 1;
+  G.score += e.points;
+  e.mode = 9; e.counter = 0;
+  e.held = false; e.xvel = 0; e.yvel = 0;
+  if (drag && drag.e === e) drag = null;
+  return true;
+}
+
+// stickA.prototype.move — dyc.flm 1923–2850. One tick of one slot.
+function moveEnemy(e) {
+  if (e.mode === -1) { initEnemy(e); return; }
+
+  if (e.mode === 12) { resolveKill(e); return; }
+
+  if (e.mode === 9) {
+    e.counter++;
+    if (e.counter > 100) { e.mode = -1; e.counter = 0; }
+    return;
+  }
+
+  if (e.mode === 3) { e.xp = e.grabFromX; e.yp = e.grabFromY; e.mode = 8; return; }
+  if (e.mode === 8) return;             // position is updated by the drag pre-step in playTick
+
+  if (e.mode === 4) {
+    // button release: velocity is the last drag delta / 3, capped at -10 going up
+    e.xvel = (e.x - e.xp) / 3;
+    e.yvel = (e.y - e.yp) / 3;
+    if (e.yvel < -10) e.yvel = -10;
+    e.mode = 5;
+    return;
+  }
+
+  if (e.mode === 5) {
+    e.yvel += 1;
+    e.x += e.xvel; e.y += e.yvel;
+    if (e.x > W) e.x = W;
+    if (e.x < 0) { e.x = 0; e.xvel = e.xvel / -10; }
+    let landed = false;
+    if (e.y > e.y0) { e.y = e.y0; landed = true; }
+    if (landed) {
+      if (e.yvel + e.xvel > 22 && e.y > 200) {
+        // SPLAT: addSplat + kill while the stick is still at the landing spot
+        const lx = e.x, ly = e.y;
+        e.mode = 12; e.deathKind = "splat";
+        const pts = e.points;
+        if (resolveKill(e)) {
+          addSplat(lx, ly);
+          addFx({ type: "text", x: clamp(lx, 30, W - 30), y: ly - 36, text: "+" + pts, color: C.warn, ttl: 40 });
+        }
+        sfx("splat"); shake = Math.max(shake, e.kind === "colossus" ? 7 : 3);
+        return;
+      }
+      // non-lethal landing inside the convert zone with a temple: beam it up (+300, convert in 200 ticks)
+      if (G.temple && G.convertticks === -1 && e.x > 300 && e.x < 520) {
+        startConvert(e);
+        return;
+      }
+      e.mode = 6; e.counter = 0; e.xvel = 0; e.yvel = 0;
+      addFx({ type: "dust", x: e.x, y: e.y0, ttl: 14 });
+      sfx("land");
+    }
+    return;
+  }
+
+  if (e.mode === 6) {
+    e.animation++;
+    e.counter++;
+    if (e.counter > 20) { e.mode = 0; e.counter = 0; }
+    return;
+  }
+
+  if (e.mode === 1) {
+    // has reached the gate (num < 20): y was kicked up 26, now chews armor every tick
+    e.animation++;
+    G.armor -= e.damage;
+    return;
+  }
+
+  if (e.mode === 0) {
+    e.animation++;
+    e.x += e.xwalk;
+    if (e.y - e.x < CASTLEGATE) {       // hits the sloped gate line x = y - 25
+      if (e.num < 20) {
+        e.y -= 26; e.mode = 1; e.counter = 0;
+      } else {
+        // num >= 20: no gate chewing — explodes against the wall once for 1000 damage
+        G.armor -= e.damage;
+        e.mode = 9; e.counter = 0; e.deathKind = "boom";
+        addFx({ type: "explosion", x: e.x, y: e.y - 14, ttl: 28, small: true });
+        sfx("blast"); shake = Math.max(shake, 9);
+        addFx({ type: "text", x: clamp(e.x - 10, 30, W - 40), y: e.y - 50, text: "-" + e.damage, color: C.warn, ttl: 44 });
+      }
+    }
+    return;
+  }
+}
+
+// conversion landing (move mode 5 -> beam): score +300 now, convert completes at ticks == convertticks
+function startConvert(e) {
+  const lx = e.x, ly = e.y;
+  G.score += 300;
+  G.convertticks = G.ticks + 200;
+  G.beam = true;
+  e.mode = 9; e.counter = 0; e.x = -30; e.deathKind = "convert"; e.held = false;
+  if (drag && drag.e === e) drag = null;
+  addFx({ type: "convertSpark", x: lx, y: ly - 14, ttl: 34 });
+  addFx({ type: "text", x: clamp(lx, 30, W - 40), y: ly - 42, text: "+300", color: C.accent, ttl: 46 });
+  sfx("convert");
+}
+
+function playTick() {
+  G.ticks++;
+  const rawLoop = Math.min(G.stickmax, Math.floor(G.ticks / G.stickrate) + 1) + G.stickmin;
+  const loopMax = Math.min(MAX_STICKS, rawLoop);
+
+  // drag bookkeeping: mode 3 (just pressed) records the grab point, mode 8 follows the pointer.
+  // Releasing below the ground + 20 snaps to mode 4 with zero velocity.
+  if (drag && drag.e.held) {
+    const e = drag.e;
+    if (e.mode === 3) { e.xp = e.grabFromX; e.yp = e.grabFromY; e.mode = 8; }
+    else if (e.mode === 8) { e.xp = e.x; e.yp = e.y; }
+    e.x = drag.px; e.y = drag.py + drag.dy;
+    if (e.y > e.y0 + 20) { e.xp = e.x; e.yp = e.y; e.held = false; e.mode = 4; drag = null; }
+  }
+
+  for (let i = G.stickmin; i < loopMax; i++) moveEnemy(G.enemies[i]);
+
+  // kamikazee clips: x -= 2, free at x < -30
+  for (let i = 0; i < 5; i++) {
+    const k = G.kamikazees[i];
+    if (k) { k.x -= 2; k.anim++; if (k.x < -30) G.kamikazees[i] = null; }
+  }
+
+  // archers: for i=1..archers, 1/20 chance to animate, then 1/5 chance to shoot
+  // s = random(stickLoopMax)+1, targeting slots with mode 0 or 1. Net 1% per archer per tick.
+  if (G.archers > 0) {
+    for (let i = 1; i <= G.archers; i++) {
+      if (Math.floor(Math.random() * 20) === 0) {
+        flagAnim.archer = Math.max(flagAnim.archer, 12);
+        if (Math.floor(Math.random() * 5) === 0) {
+          const sMax = Math.min(loopMax, MAX_STICKS - 1);
+          if (sMax > 0) {
+            const s = 1 + Math.floor(Math.random() * sMax);
+            const target = G.enemies[s];
+            if (target && (target.mode === 0 || target.mode === 1)) {
+              const tx = target.x, ty = target.y - 14;
+              target.mode = 12; target.deathKind = "archer"; target.held = false;
+              if (drag && drag.e === target) drag = null;
+              resolveKill(target);
+              addFx({ type: "arrow", x1: 364, y1: 198, x2: clamp(tx, 2, W - 2), y2: ty, ttl: 9 });
+              addFx({ type: "burst", x: clamp(tx, 4, W - 4), y: ty, ttl: 12, color: C.fg, small: true });
+              sfx("archer");
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // craftsmen: +1 armor per craftsman per tick, clamped to armortotal
+  if (G.craftsmen > 0) G.armor = Math.min(G.armortotal, G.armor + G.craftsmen);
+
+  // wizards: +1 mana per wizard per tick, clamped to manatotal
+  if (G.wizards > 0) G.mana = Math.min(G.manatotal, G.mana + G.wizards);
+
+  // beam countdown
+  if (G.convertticks === G.ticks) {
+    G.convertticks = -1; G.beam = false;
+    addConverts(1);
+    addFx({ type: "convertDone", x: 362, y: 152, ttl: 36 });
+    addFx({ type: "text", x: 362, y: 136, text: "+1 CONVERT", color: C.accent, ttl: 48 });
+    sfx("convert");
+  }
+
+  for (const k of ["wizard", "archer", "craftsman"]) if (flagAnim[k] > 0) flagAnim[k]--;
+
+  // armor <= 0 sends the timeline to frame 55 in the SWF; checked after craftsmen heal
+  if (G.armor <= 0) { gameOver(); return; }
+
+  // end of tick: ticks == stageticks -> passedStage = 1 -> stage summary (frame 23/24)
+  if (G.ticks >= G.stageticks) { endStage(); return; }
+
+  updateSide();
+}
+
+function tick() {
+  updateClouds();
+  if (toast) { toast.ttl--; if (toast.ttl <= 0) toast = null; }
+  if (fx.length) { for (const f of fx) f.ttl--; fx = fx.filter(f => f.ttl > 0); }
+  if (splats.length) { for (const s of splats) s.ttl--; splats = splats.filter(s => s.ttl > 0); }
+  if (shake > 0.1) shake *= 0.82; else shake = 0;
+
+  if (mode === "stagecard") {
+    cardTicks++;
+    if (cardTicks >= STAGE_CARD_TICKS) beginPlay();
+    return;
+  }
+  if (mode === "play" && !paused) playTick();
+}
+
+// ---- transitions ----
+function clearTransientFlags() {
+  flagAnim = { wizard: 0, archer: 0, craftsman: 0 };
+}
+
+function prepareStageStart() {
+  // frame 14 counters + frame 19 init
+  G.ticks = 0; G.kills = 0; G.score = 0; G.killbonus = 0;
+  G.convertticks = -1; G.passedStage = 0; G.spellmode = 0; G.beam = false;
+  for (const e of G.enemies) { e.mode = -1; e.counter = 0; e.held = false; e.deathKind = ""; }
+  G.kamikazees = [null, null, null, null, null];
+  G.manatotal = G.wizards * 100 + 400;
+  G.mana = Math.min(G.mana, G.manatotal);
+  clearTransientFlags();
+  drag = null; clearFx(); initClouds(); toast = null;
+}
+
+function startNewGame() {
+  G = makeState();
+  advanceLevelOn(G, 1);
+  prepareStageStart();
+  paused = false; manual = false;
+  mode = "stagecard"; cardTicks = 0;
+  sfx("stage");
+  updateSide();
+  updateCursor();
+}
+
+function beginPlay() {
+  if (mode !== "stagecard") return;
+  mode = "play"; paused = false;
+  G.ticks = 0; G.kills = 0; G.score = 0; G.killbonus = 0;
+  G.convertticks = -1; G.spellmode = 0; G.passedStage = 0; G.beam = false;
+  G.mana = Math.min(G.mana, G.manatotal);
+  drag = null; toast = null; acc = 0;
+  updateSide(); updateCursor();
+}
+
+function endStage() {
+  G.passedStage = 1;
+  G.killbonus = G.kills * 20;
+  G.totalkills += G.kills;
+  G.summary = summarize();
+  G.summary.startedAt = performance.now();
+  G.summary.saved = false;
+  maybeBest(G.summary.finalTotal);
+  G.spellmode = 0; G.convertticks = -1; G.beam = false; drag = null;
+  clearFx();
+  mode = "summary"; paused = false;
+  sfx("summary");
+  updateSide(); updateCursor();
+}
+
+function summaryReady() {
+  return !!(G.summary && performance.now() - G.summary.startedAt >= SUMMARY_MS);
+}
+function summarySnap() {
+  if (G.summary) G.summary.startedAt = performance.now() - SUMMARY_MS;
+}
+function summarySave() {
+  if (mode !== "summary" || !G.summary) return;
+  if (!summaryReady()) summarySnap();
+  snapshotForSave();
+  G.summary.saved = true;
+  sfx("saved");
+  updateSide();
+}
+function summaryOK() {
+  if (mode !== "summary" || !G.summary) return;
+  if (!summaryReady()) { summarySnap(); return; }
+  applySummary(G, G.summary);
+  G.kills = 0; G.killbonus = 0; G.score = 0;
+  G.summary = null;
+  mode = "shop"; shopHover = null; toast = null;
+  sfx("cash");
+  updateSide(); updateCursor();
+}
+
+function shopOK() {
+  if (mode !== "shop") return;
+  advanceLevelOn(G, 1);                 // shop OK -> frame 14 -> advanceLevel(1)
+  prepareStageStart();
+  paused = false;
+  mode = "stagecard"; cardTicks = 0;
+  sfx("stage");
+  updateSide(); updateCursor();
+}
+
+function gameOver() {
+  const finalScore = Math.max(0, Math.floor(G.totalscore + G.score));
+  G.finalScore = finalScore;
+  G.finalCas = G.totalkills + G.kills;
+  maybeBest(finalScore);
+  G.armor = 0;
+  G.spellmode = 0; G.convertticks = -1; G.beam = false; drag = null;
+  clearFx();
+  mode = "over"; paused = false; overAt = performance.now();
+  sfx("over");
+  updateSide(); updateCursor();
+}
+
+function showTitle() {
+  mode = "title"; paused = false; drag = null;
+  G = makeState();
+  clearFx(); initClouds(); toast = null; cheatDigits = ""; shopHover = null;
+  clearTransientFlags();
+  updateSide(); updateCursor();
+}
+function showHelp() {
+  mode = "help"; paused = false; drag = null;
+  clearFx(); toast = null;
+  updateSide(); updateCursor();
+}
+function toggleSound() {
+  soundOn = !soundOn;
+  store.setRaw("arcade.castle.sound", soundOn ? "1" : "0");
+  if (soundOn) { unlockAudio(); sfx("train"); }
+  showToast(soundOn ? "SOUND ON" : "SOUND OFF", C.fg, 60);
+}
+function togglePause(force) {
+  if (mode !== "play") return;
+  const next = force === undefined ? !paused : !!force;
+  if (next === paused) return;
+  paused = next;
+  if (paused) {
+    if (drag) {
+      const e = drag.e;
+      if (e) {
+        e.x = clamp(drag.px, 0, W); e.y = drag.py + drag.dy;
+        e.xp = e.x; e.yp = e.y; e.held = false;
+        if (e.mode === 3 || e.mode === 8) e.mode = 4;
+      }
+      drag = null;
+    }
+    cancelSpell();
+  }
+  acc = 0; last = performance.now();
+  updateCursor();
+}
+
+// ---- training, kamikazees, spells, cheat ----
+function tryTrain(kind) {
+  const t = TOWERS[kind];
+  if (!t) return false;
+  if (!G[t.building]) {
+    sfx("deny"); showToast(`BUILD ${t.buildLabel} FIRST`, C.dim, 80);
+    return false;
+  }
+  if (G.converts <= 0) {
+    sfx("deny"); showToast("NO CONVERTS TO TRAIN", C.dim, 80);
+    return false;
+  }
+  addConverts(-1);
+  G[t.field]++;
+  flagAnim[kind] = 40;
+  if (kind === "wizard") G.manatotal = G.wizards * 100 + 400;   // button 322
+  sfx("train");
+  showToast(`${t.label} ${G[t.field]}`, C[t.flagColorKey], 70);
+  updateSide();
+  return true;
+}
+
+function deployFromClick() {
+  if (!G.demolitionlab) {
+    sfx("deny"); showToast("BUILD DEMOLITION LAB FIRST", C.dim, 80);
+    return false;
+  }
+  if (G.converts <= 0) {
+    sfx("deny"); showToast("NO CONVERTS TO DEPLOY", C.dim, 80);
+    return false;
+  }
+  const slot = G.kamikazees.findIndex(k => !k);
+  if (slot < 0) {
+    sfx("deny"); showToast("ALL 5 KAMIKAZEES ARE OUT", C.dim, 80);
+    return false;
+  }
+  addConverts(-1);
+  G.kamikazees[slot] = { x: 270, y: 300, anim: Math.floor(Math.random() * 6) };
+  sfx("train");
+  showToast("KAMIKAZEE OUT · CLICK IT TO DETONATE", C.warn, 85);
+  updateSide();
+  return true;
+}
+
+function explodeKamikazeeSlot(slot) {
+  const k = G.kamikazees[slot];
+  if (!k) return;
+  const bx = k.x;
+  G.kamikazees[slot] = null;
+  for (const e of G.enemies) {
+    if (e.mode >= 0 && e.mode <= 2 && Math.abs(e.x - bx) < 100) {
+      e.mode = 12; e.deathKind = "blast";
+      resolveKill(e);
+    }
+  }
+  addFx({ type: "explosion", x: bx, y: 300, ttl: 34 });
+  shake = 10;
+  sfx("blast");
+  updateSide();
+}
+
+function cancelSpell() {
+  if (G.spellmode) { G.spellmode = 0; updateCursor(); }
+}
+function selectSpell(n) {
+  if (mode !== "play" || paused) return false;
+  const info = SPELLS[n];
+  if (!info) return false;
+  if (G.spellmode === n) { cancelSpell(); return false; }
+  if (G.spellmode !== 0) return false;
+  if (G.wizards < info.need) return false;
+  if (G.mana < info.cost) {
+    sfx("deny"); showToast("NOT ENOUGH MANA", C.dim, 70);
+    return false;
+  }
+  G.spellmode = n;
+  tone(560, 0.05, "triangle", 0.03, 700);
+  updateCursor();
+  return true;
+}
+function castSpell(n, num) {
+  const info = SPELLS[n], e = G.enemies[num];
+  if (mode !== "play" || paused || G.spellmode !== n || !info) return false;
+  if (!isSpellTarget(e)) return false;
+  if (G.mana < info.cost) { sfx("deny"); cancelSpell(); return false; }
+  G.mana -= info.cost;
+  if (n === 1) {
+    e.mode = 12; e.deathKind = "spell";
+    resolveKill(e);
+    addFx({ type: "ring", x: clamp(e.x, 4, W - 4), y: clamp(e.y - 14, 4, H - 4), ttl: 18, color: C.fg });
+    sfx("spell");
+  } else if (n === 2) {
+    const cx = clamp(e.x, 0, W), cy = clamp(e.y - 14, 0, H);
+    for (const t of G.enemies) {
+      if (t.mode >= 0 && t.mode <= 2 && Math.abs(t.x - cx) < 100) {
+        t.mode = 12; t.deathKind = "blast";
+        resolveKill(t);
+      }
+    }
+    addFx({ type: "explosion", x: cx, y: cy, ttl: 34 });
+    shake = 10;
+    sfx("blast");
+  } else if (n === 3) {
+    const sx = e.x, sy = e.y - 14;
+    G.kills += 1; G.score += e.points;
+    e.mode = 9; e.counter = 0; e.deathKind = "convert"; e.held = false;
+    e.x = -100; e.y = e.y0;
+    if (drag && drag.e === e) drag = null;
+    addConverts(1);
+    addFx({ type: "convertSpark", x: clamp(sx, 6, W - 6), y: clamp(sy, 6, H - 6), ttl: 34 });
+    addFx({ type: "text", x: clamp(sx, 30, W - 40), y: clamp(sy - 20, 20, H - 30), text: "+1 CONVERT", color: C.accent, ttl: 46 });
+    sfx("convert");
+  }
+  G.spellmode = 0;
+  updateCursor(); updateSide();
+  return true;
+}
+
+function beginDrag(e, x, y, pointerId) {
+  if (!e || G.spellmode) return false;
+  if (!(e.mode === 0 || e.mode === 1 || e.mode === 6)) return false;
+  e.mode = 3; e.held = true; e.deathKind = "";
+  e.grabFromX = e.x; e.grabFromY = e.y; e.xp = e.x; e.yp = e.y;
+  e.x = x; e.y = y + e.centerOff;
+  drag = { e, px: x, py: y, dy: e.centerOff, pointerId };
+  sfx("grab");
+  return true;
+}
+function endDrag() {
+  if (!drag) return;
+  const e = drag.e;
+  if (e.held) { e.x = drag.px; e.y = drag.py + drag.dy; e.held = false; e.mode = 4; }
+  drag = null;
+  if (mode === "play" && !paused) sfx("throw");
+}
+
+// ---- title cheat input: same ASCII-code concatenation trick as checkCode() (dyc.flm 1451–1760) ----
+// codes[0..7] map to warpToLevel((i+1)*10); codes[10] maps to 110. The SWF's encoded literals decode
+// to extra trailing letters for most codes (fortifyo, convertsu...), so accept the plain words too.
+const CHEATS = [
+  { warp: 10,  words: ["splattery"] },
+  { warp: 20,  words: ["fortify", "fortifyo"] },
+  { warp: 30,  words: ["converts", "convertsu"] },
+  { warp: 40,  words: ["kamikazee", "kamikazeea"] },
+  { warp: 50,  words: ["demolition", "emolition"] },
+  { warp: 60,  words: ["wizards", "wizardse"] },
+  { warp: 70,  words: ["colossus", "colossusa"] },
+  { warp: 80,  words: ["ninja", "ninjag"] },
+  { warp: 110, words: ["conversion", "onversion"] }
+];
+function wordDigits(w) { let s = ""; for (const ch of w) s += String(ch.charCodeAt(0)); return s; }
+function feedCheat(ch) {
+  if (!/^[a-zA-Z]$/.test(ch)) return false;
+  cheatDigits = (cheatDigits + String(ch.toLowerCase().charCodeAt(0))).slice(-90);
+  for (const c of CHEATS) {
+    for (const w of c.words) {
+      if (cheatDigits.endsWith(wordDigits(w))) {
+        cheatDigits = "";
+        warpToLevel(c.warp);
+        return true;
+      }
+    }
+  }
+  return false;
+}
+function warpToLevel(levels) {
+  G = makeState();
+  advanceLevelOn(G, levels);
+  for (let i = 0; i < levels; i++) {
+    G.spendable += i * 1000;      // warpToLevel: spendable += i*1000; converts++; stagespassed++
+    G.converts++;
+  }
+  G.manatotal = G.wizards * 100 + 400;
+  G.cheatWarp = levels;
+  G.warpSpendable = levels * (levels - 1) / 2 * 1000;
+  clearFx(); initClouds(); toast = null; shopHover = null; drag = null; paused = false;
+  mode = "shop";
+  sfx("cheat");
+  showToast(`CHEAT ACCEPTED · WARP ${levels}`, C.warn, 180);
+  updateSide(); updateCursor();
+}
+
+// ---- sidebar DOM ----
+function fmt(n) { return Math.max(0, Math.floor(n)).toLocaleString("en-US"); }
+function updateSide() {
+  const titleish = mode === "title" || mode === "help";
+  $("sideStage").textContent = titleish ? "—" : String(G.stage);
+  $("sideScore").textContent = fmt(titleish ? 0 : G.totalscore + G.score);
+  $("sideKills").textContent = fmt(titleish ? 0 : (mode === "summary" ? G.totalkills : G.totalkills + G.kills));
+  let liveBest = best;
+  if (!titleish) {
+    let provisional = G.totalscore + G.score;
+    if (mode === "summary" && G.summary) provisional = G.summary.finalTotal;
+    else if (mode === "over") provisional = G.finalScore || 0;
+    liveBest = Math.max(best, provisional);
+  }
+  $("sideBest").textContent = fmt(liveBest);
+  if (titleish) {
+    for (const id of ["wTicks", "wRate", "wMax", "wSpeed", "wMin"]) $(id).textContent = "—";
+  } else {
+    $("wTicks").textContent = `${G.stageticks} · ${(G.stageticks / 15).toFixed(1)} s`;
+    $("wRate").textContent = `${G.stickrate} · ${(G.stickrate / 15).toFixed(2)} s`;
+    $("wMax").textContent = String(G.stickmax);
+    $("wSpeed").textContent = G.stickspeed.toFixed(1) + "×";
+    $("wMin").textContent = String(G.stickmin);
+  }
+  const built = [];
+  if (!titleish) {
+    if (G.temple) built.push("temple");
+    if (G.archeryrange) built.push("archery");
+    if (G.demolitionlab) built.push("demolition");
+    if (G.workshop) built.push("workshop");
+    if (G.manapool) built.push("mana pool");
+  }
+  $("builtList").textContent = "built: " + (titleish ? "none" : (built.length ? built.join(", ") : "none"));
+}
+
+// ===================== PART 3: layout, palette, drawing =====================
+const MONO = 'ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace';
+const TITLE_BUTTONS = [
+  { id: "new",  rect: [190, 278, 170, 24], label: "NEW GAME" },
+  { id: "load", rect: [190, 306, 170, 24], label: "LOAD GAME" },
+  { id: "help", rect: [190, 334, 170, 24], label: "HELP" }
+];
+const HELP_BACK = [446, 12, 88, 24];
+const HELP_BACK2 = [225, 356, 100, 28];
+const SUMMARY_SAVE = [104, 324, 160, 38];
+const SUMMARY_OK = [286, 324, 160, 38];
+const OVER_OK = [215, 324, 120, 38];
+const PAUSE_RESUME = [225, 198, 100, 32];
+const HUD = {
+  pause: [466, 364, 32, 28],
+  sound: [504, 364, 32, 28],
+  spells: [
+    { n: 1, cx: 216, cy: 65 },
+    { n: 2, cx: 238, cy: 65 },
+    { n: 3, cx: 260, cy: 65 }
+  ],
+  spellHit: 11
+};
+const CASTLE = {
+  wizard:    { cx: 244, top: 178, base: 360, w: 78, roofTop: 122, plaqueY: 232, hit: [198, 116, 92, 236] },
+  archer:    { cx: 354, top: 228, base: 360, w: 66, plaqueY: 270, hit: [317, 212, 74, 150] },
+  craftsman: { cx: 488, top: 224, base: 360, w: 78, plaqueY: 268, hit: [444, 208, 88, 154] }
+};
+const SHOP = {
+  repairs: [
+    { id: "rep50",   rect: [18, 66, 160, 40],  label: "REPAIR +50",   cost: 100,  amount: 50,   desc: "armor +50",       kind: "repair" },
+    { id: "rep250",  rect: [195, 66, 160, 40], label: "REPAIR +250",  cost: 500,  amount: 250,  desc: "armor +250",      kind: "repair" },
+    { id: "rep1000", rect: [372, 66, 160, 40], label: "REPAIR +1000", cost: 2000, amount: 1000, desc: "armor +1000",     kind: "repair" }
+  ],
+  fortify: [
+    { id: "fort100",  rect: [18, 110, 160, 34],  label: "FORTIFY +100",  cost: 750,  amount: 100,  desc: "wall +100",   kind: "fortify" },
+    { id: "fort1000", rect: [195, 110, 160, 34], label: "FORTIFY +1000", cost: 7500, amount: 1000, desc: "wall +1000",  kind: "fortify" }
+  ],
+  buildings: [
+    { id: "temple",        key: "temple",        name: "TEMPLE",         cost: 5000,  rect: [18, 154, 160, 68],  d1: "gentle landings inside",   d2: "the walls become converts" },
+    { id: "archeryrange",  key: "archeryrange",  name: "ARCHERY RANGE",  cost: 8000,  rect: [195, 154, 160, 68], d1: "archers shoot gate sticks", d2: "1% per archer per tick" },
+    { id: "demolitionlab", key: "demolitionlab", name: "DEMOLITION LAB", cost: 15000, rect: [372, 154, 160, 68], d1: "deploy kamikaze sticks",   d2: "click one to detonate" },
+    { id: "workshop",      key: "workshop",      name: "WORK SHOP",      cost: 25000, rect: [18, 230, 160, 68],  d1: "craftsmen repair armor",   d2: "+1 per craftsman per tick" },
+    { id: "manapool",      key: "manapool",      name: "MANA POOL",      cost: 40000, rect: [195, 230, 160, 68], d1: "wizards make +1 mana",     d2: "per tick · unlocks spells" }
+  ],
+  ok: [414, 352, 118, 34]
+};
+
+function inRect(x, y, r) { return x >= r[0] && y >= r[1] && x <= r[0] + r[2] && y <= r[1] + r[3]; }
+function hoverRect(r) { return pointer.inside && inRect(pointer.x, pointer.y, r); }
+function towerAt(x, y) {
+  for (const k of ["wizard", "archer", "craftsman"]) if (inRect(x, y, CASTLE[k].hit)) return k;
+  return null;
+}
+function spellHitAt(x, y) {
+  for (const s of HUD.spells) {
+    if (Math.abs(x - s.cx) <= HUD.spellHit && Math.abs(y - s.cy) <= HUD.spellHit) return s.n;
+  }
+  return 0;
+}
+function kamikazeeAt(x, y) {
+  for (let i = 0; i < 5; i++) {
+    const k = G.kamikazees[i];
+    if (k && Math.abs(x - k.x) <= 16 && Math.abs(y - 300) <= 20) return i;
+  }
+  return -1;
+}
+function shopHit(x, y) {
+  for (const d of SHOP.repairs) if (inRect(x, y, d.rect)) return { type: "repair", def: d };
+  for (const d of SHOP.fortify) if (inRect(x, y, d.rect)) return { type: "fortify", def: d };
+  for (const d of SHOP.buildings) if (inRect(x, y, d.rect)) return { type: "building", def: d };
+  if (inRect(x, y, SHOP.ok)) return { type: "ok" };
+  return null;
+}
+
+function rrect(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+function txt(s, x, y, size = 11, color = C.fg, align = "left", weight = "normal") {
+  ctx.font = `${weight} ${size}px ${MONO}`;
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.textBaseline = "alphabetic";
+  ctx.fillText(String(s), x, y);
+}
+function fitText(s, maxW, size = 10, weight = "normal") {
+  s = String(s);
+  ctx.font = `${weight} ${size}px ${MONO}`;
+  if (ctx.measureText(s).width <= maxW) return s;
+  let out = s;
+  while (out.length > 1 && ctx.measureText(out + "…").width > maxW) out = out.slice(0, -1);
+  return out + "…";
+}
+function line(x1, y1, x2, y2, color, lw = 1) {
+  ctx.beginPath();
+  ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.stroke();
+}
+function box(x, y, w, h, fill, stroke, lw = 1, r = 3) {
+  rrect(x, y, w, h, r);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function drawBtn(rect, label, opts = {}) {
+  const [x, y, w, h] = rect;
+  const hov = !opts.disabled && hoverRect(rect);
+  const fill = opts.active ? hexA(C.accent, 0.16) : hov ? hexA(C.accent, 0.16) : hexA(C.panel, 0.92);
+  const stroke = opts.disabled ? C.line : hov || opts.active ? C.accent : C.line;
+  box(x, y, w, h, fill, stroke, 1, 4);
+  txt(label, x + w / 2, y + h / 2 + 4, opts.size || 11, opts.disabled ? C.dim : hov || opts.active ? C.accent : C.fg, "center", "bold");
+}
+function bar(x, y, w, h, frac, color, opts = {}) {
+  frac = clamp(frac, 0, 1);
+  box(x, y, w, h, hexA(C.bg, 0.65), hexA(C.dim, 0.55), 1, Math.min(3, h / 2));
+  if (frac > 0) {
+    const fw = Math.max(1, Math.round((w - 2) * frac));
+    ctx.save();
+    rrect(x + 1, y + 1, w - 2, h - 2, Math.min(2, (h - 2) / 2));
+    ctx.clip();
+    ctx.fillStyle = color;
+    ctx.fillRect(x + 1, y + 1, fw, h - 2);
+    if (opts.ticks) {
+      ctx.strokeStyle = hexA(C.bg, 0.55); ctx.lineWidth = 1;
+      for (let i = 1; i < opts.ticks; i++) {
+        const tx = x + 1 + (w - 2) * i / opts.ticks;
+        ctx.beginPath(); ctx.moveTo(tx, y + 1); ctx.lineTo(tx, y + h - 1); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+}
+function drawTooltip(lines, x, y, color = C.fg) {
+  if (!pointer.inside) return;
+  const arr = Array.isArray(lines) ? lines : [lines];
+  const size = 9.5;
+  ctx.font = `${size}px ${MONO}`;
+  let w = 0;
+  for (const s of arr) w = Math.max(w, ctx.measureText(String(s)).width);
+  w += 14;
+  const lh = 12.5, h = arr.length * lh + 9;
+  let bx = clamp(x + 12, 6, W - w - 6);
+  let by = y - h - 8;
+  if (by < 6) by = y + 18;
+  box(bx, by, w, h, hexA(C.bg, 0.94), hexA(C.dim, 0.6), 1, 3);
+  for (let i = 0; i < arr.length; i++) txt(arr[i], bx + 7, by + 14 + i * lh, size, i === 0 ? color : C.dim);
+}
+
+// ---- backgrounds / clouds / hills ----
+function drawClouds() {
+  if (!clouds.length) initClouds();
+  for (const cl of clouds) {
+    ctx.save();
+    ctx.translate(cl.x, cl.y);
+    ctx.scale(cl.s, cl.s);
+    ctx.beginPath();
+    ctx.moveTo(-30, 10);
+    ctx.bezierCurveTo(-28, -6, -10, -8, -2, -2);
+    ctx.bezierCurveTo(4, -14, 26, -12, 28, 2);
+    ctx.bezierCurveTo(42, 2, 44, 14, 30, 16);
+    ctx.lineTo(-28, 16);
+    ctx.bezierCurveTo(-38, 16, -38, 10, -30, 10);
+    ctx.closePath();
+    ctx.fillStyle = hexA(C.fg, C.light ? 0.35 : 0.05);
+    ctx.fill();
+    ctx.strokeStyle = hexA(C.dim, 0.28);
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+function drawHills() {
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(-20, 262);
+  ctx.bezierCurveTo(50, 200, 120, 214, 184, 238);
+  ctx.bezierCurveTo(238, 258, 280, 246, 336, 230);
+  ctx.lineTo(336, 360);
+  ctx.lineTo(-20, 360);
+  ctx.closePath();
+  ctx.fillStyle = hexA(C.accent, C.light ? 0.10 : 0.06);
+  ctx.fill();
+  ctx.strokeStyle = hexA(C.dim, 0.34);
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(250, 276);
+  ctx.bezierCurveTo(320, 214, 420, 226, 570, 184);
+  ctx.lineTo(570, 340);
+  ctx.lineTo(250, 340);
+  ctx.closePath();
+  ctx.fillStyle = hexA(C.accent, C.light ? 0.07 : 0.04);
+  ctx.fill();
+  ctx.strokeStyle = hexA(C.dim, 0.22);
+  ctx.stroke();
+  ctx.restore();
+}
+function drawBackground() {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, C.bg);
+  g.addColorStop(0.62, C.panel);
+  g.addColorStop(1, C.bg);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(385, 300, 18, 385, 300, 270);
+  glow.addColorStop(0, hexA(C.accent, C.light ? 0.07 : 0.09));
+  glow.addColorStop(1, hexA(C.accent, 0));
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+  drawClouds();
+  drawHills();
+  // ground plane
+  ctx.fillStyle = hexA(C.accent, C.light ? 0.06 : 0.045);
+  ctx.fillRect(0, 330, W, H - 330);
+  line(0, 330, W, 330, hexA(C.dim, 0.5), 1);
+  ctx.strokeStyle = hexA(C.fg, 0.055);
+  ctx.lineWidth = 1;
+  for (let y = 348; y < H; y += 18) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  // little range ticks along the ground line
+  ctx.strokeStyle = hexA(C.dim, 0.35);
+  for (let x = 12; x < W; x += 38) {
+    ctx.beginPath(); ctx.moveTo(x, 334); ctx.lineTo(x, 338); ctx.stroke();
+  }
+}
+
+// ---- castle ----
+function drawFlag(px, py, color, anim = 0) {
+  line(px, py, px, py - 25, hexA(C.fg, 0.55), 1.5);
+  if (!color) return;
+  const t = performance.now() / 230 + px * 0.07;
+  const wave = Math.sin(t) * 2 + (anim > 0 ? Math.sin(t * 3) * 2.5 : 0);
+  const extra = anim > 0 ? 4 : 0;
+  ctx.beginPath();
+  ctx.moveTo(px, py - 25);
+  ctx.lineTo(px + 17 + extra + wave, py - 20 + Math.sin(t * 1.3) * 1.5);
+  ctx.lineTo(px, py - 14);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.strokeStyle = hexA(C.bg, 0.5);
+  ctx.lineWidth = 1;
+  ctx.stroke();
+}
+function drawUnitDots(cx, top, count, color) {
+  const n = Math.min(8, Math.max(0, count | 0));
+  for (let i = 0; i < n; i++) {
+    const x = cx - (n - 1) * 3.5 + i * 7;
+    const y = top - 15;
+    ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+    line(x, y + 2, x, y + 7, hexA(color, 0.7), 1.2);
+  }
+}
+function drawTower(kind, opts = {}) {
+  const g = CASTLE[kind], t = TOWERS[kind];
+  const built = !!G[t.building];
+  const count = G[t.field] || 0;
+  const x = g.cx - g.w / 2, y = g.top, w = g.w, h = g.base - y;
+  const outline = hexA(C.fg, 0.55);
+  const interactive = !!opts.interactive;
+  const hov = interactive && pointer.inside && towerAt(pointer.x, pointer.y) === kind;
+
+  // body — square base sitting flat on the ground line, rounded shoulders
+  ctx.beginPath();
+  ctx.moveTo(x, g.base);
+  ctx.lineTo(x, y + 7);
+  ctx.quadraticCurveTo(x, y, x + 7, y);
+  ctx.lineTo(x + w - 7, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + 7);
+  ctx.lineTo(x + w, g.base);
+  ctx.closePath();
+  ctx.fillStyle = C.stone;
+  ctx.fill();
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  // cylinder shading
+  ctx.fillStyle = hexA(C.bg, 0.38);
+  ctx.fillRect(x + 5, y + 8, 6, h - 14);
+  ctx.fillStyle = hexA(C.fg, 0.05);
+  ctx.fillRect(x + w - 13, y + 10, 7, h - 18);
+  // masonry bands
+  ctx.strokeStyle = hexA(C.fg, 0.16);
+  ctx.lineWidth = 1;
+  for (let yy = y + 26; yy < g.base - 8; yy += 26) {
+    ctx.beginPath(); ctx.moveTo(x + 3, yy); ctx.lineTo(x + w - 3, yy); ctx.stroke();
+  }
+  // top: conical roof for the wizard tower, merlons for the others
+  if (kind === "wizard") {
+    ctx.beginPath();
+    ctx.moveTo(g.cx, g.roofTop);
+    ctx.quadraticCurveTo(x + w * 0.22, y - 18, x - 8, y + 4);
+    ctx.lineTo(x + w + 8, y + 4);
+    ctx.quadraticCurveTo(x + w * 0.78, y - 18, g.cx, g.roofTop);
+    ctx.closePath();
+    ctx.fillStyle = hexA(C.accent, built ? 0.9 : 0.66);
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    // lit left slope
+    ctx.beginPath();
+    ctx.moveTo(g.cx, g.roofTop);
+    ctx.quadraticCurveTo(x + w * 0.22, y - 18, x - 8, y + 4);
+    ctx.lineTo(x + w * 0.42, y + 4);
+    ctx.closePath();
+    ctx.fillStyle = hexA(C.light ? "#ffffff" : C.bg, C.light ? 0.28 : 0.16);
+    ctx.fill();
+    // dark right slope
+    ctx.beginPath();
+    ctx.moveTo(g.cx, g.roofTop);
+    ctx.lineTo(x + w * 0.64, y + 4);
+    ctx.lineTo(x + w + 8, y + 4);
+    ctx.quadraticCurveTo(x + w * 0.78, y - 18, g.cx, g.roofTop);
+    ctx.closePath();
+    ctx.fillStyle = hexA(C.bg, 0.18);
+    ctx.fill();
+    ctx.restore();
+    ctx.beginPath();
+    ctx.moveTo(g.cx, g.roofTop);
+    ctx.quadraticCurveTo(x + w * 0.22, y - 18, x - 8, y + 4);
+    ctx.lineTo(x + w + 8, y + 4);
+    ctx.quadraticCurveTo(x + w * 0.78, y - 18, g.cx, g.roofTop);
+    ctx.closePath();
+    ctx.strokeStyle = hexA(C.accent, 0.95);
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    line(x - 8, y + 4, x + w + 8, y + 4, hexA(C.fg, 0.45), 1.6);
+    // roof finial
+    ctx.beginPath(); ctx.arc(g.cx, g.roofTop, 2.4, 0, Math.PI * 2);
+    ctx.fillStyle = hexA(C.accent, 0.95); ctx.fill();
+  } else {
+    const mh = 12, mw = w * 0.24;
+    for (let i = 0; i < 3; i++) {
+      const mx = x + 6 + i * (w - 12 - mw) / 2;
+      box(mx, y - mh + 1, mw, mh + 3, C.stone, outline, 1.3, 2);
+    }
+  }
+  // arrow slit, above the plaque on every tower
+  const slitY = g.top + 16;
+  box(g.cx - 3.5, slitY, 7, 18, hexA(C.bg, 0.88), hexA(C.fg, 0.38), 1, 3);
+  // plaque with live unit count
+  const pw = 36, ph = 18, px = g.cx - pw / 2, py = g.plaqueY;
+  box(px, py, pw, ph, hexA(C.bg, 0.86), built ? hexA(C.fg, 0.55) : C.line, 1, 3);
+  txt(String(count), g.cx, py + 13, 11, built ? C.fg : C.dim, "center", "bold");
+  // flag / pennant
+  let fx, fy;
+  if (kind === "wizard") { fx = g.cx; fy = g.roofTop - 2; }
+  else { fx = x + 12; fy = y - 11; }
+  if (built) drawFlag(fx, fy, C[t.flagColorKey], flagAnim[kind] || 0);
+  if (kind !== "wizard") drawUnitDots(g.cx + 3, y, built ? count : 0, C[t.flagColorKey]);
+  if (hov) {
+    ctx.save();
+    ctx.strokeStyle = hexA(C.accent, 0.75);
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([4, 4]);
+    rrect(g.hit[0] - 2, g.hit[1] - 2, g.hit[2] + 4, g.hit[3] + 4, 5);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+function drawGate() {
+  const gx = 302, base = 360, w = 30, top = 306, r = w / 2;
+  const path = () => {
+    ctx.beginPath();
+    ctx.moveTo(gx - w / 2, base);
+    ctx.lineTo(gx - w / 2, top + r);
+    ctx.arc(gx, top + r, r, Math.PI, 0);
+    ctx.lineTo(gx + w / 2, base);
+    ctx.closePath();
+  };
+  ctx.save();
+  // stone frame
+  path();
+  ctx.strokeStyle = hexA(C.fg, 0.35);
+  ctx.lineWidth = 5;
+  ctx.stroke();
+  // dark opening
+  path();
+  ctx.fillStyle = hexA(C.bg, 0.93);
+  ctx.fill();
+  // portcullis grid
+  ctx.save();
+  path();
+  ctx.clip();
+  ctx.strokeStyle = hexA(C.fg, 0.42);
+  ctx.lineWidth = 1;
+  for (let x = gx - w / 2 + 5; x < gx + w / 2; x += 5) {
+    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, base); ctx.stroke();
+  }
+  for (let y = top + 10; y < base; y += 7) {
+    ctx.beginPath(); ctx.moveTo(gx - w / 2, y); ctx.lineTo(gx + w / 2, y); ctx.stroke();
+  }
+  ctx.restore();
+  path();
+  ctx.strokeStyle = hexA(C.fg, 0.72);
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.restore();
+}
+function drawCastle(opts = {}) {
+  const outline = hexA(C.fg, 0.55);
+  // ground shadow
+  ctx.beginPath();
+  ctx.ellipse(368, 360, 162, 5.5, 0, 0, Math.PI * 2);
+  ctx.fillStyle = hexA(C.fg, 0.09);
+  ctx.fill();
+
+  // curtain wall running behind all three towers
+  ctx.fillStyle = C.stone;
+  ctx.fillRect(230, 290, 276, 70);
+  ctx.strokeStyle = outline;
+  ctx.lineWidth = 1.3;
+  ctx.strokeRect(230, 290, 276, 70);
+  for (let i = 0; i < 15; i++) {
+    box(235 + i * 18.4, 278, 11, 13, C.stone, outline, 1.2, 1.5);
+  }
+  ctx.strokeStyle = hexA(C.fg, 0.14);
+  ctx.lineWidth = 1;
+  for (let yy = 306; yy < 356; yy += 16) {
+    ctx.beginPath(); ctx.moveTo(232, yy); ctx.lineTo(504, yy); ctx.stroke();
+  }
+
+  // temple sign on the curtain wall
+  if (G.temple) {
+    ctx.beginPath();
+    ctx.moveTo(395, 336); ctx.lineTo(417, 320); ctx.lineTo(439, 336); ctx.closePath();
+    ctx.fillStyle = hexA(C.accent, 0.35); ctx.fill();
+    ctx.strokeStyle = C.accent; ctx.lineWidth = 1.3; ctx.stroke();
+    for (let x = 399; x <= 435; x += 9) line(x, 337, x, 354, hexA(C.accent, 0.85), 2);
+    txt("TEMPLE", 417, 316, 7.5, hexA(C.accent, 0.9), "center");
+  }
+
+  // tall keep (wizard tower) at the back-left
+  drawTower("wizard", opts);
+
+  // gate sits in the gap between keep and archery tower
+  drawGate();
+
+  // front towers
+  drawTower("archer", opts);
+  drawTower("craftsman", opts);
+
+  // demolition lab hut on the field, left of the castle
+  if (G.demolitionlab) {
+    box(174, 333, 42, 21, hexA(C.bg, 0.85), C.warn, 1.3, 3);
+    ctx.save();
+    rrect(174, 333, 42, 21, 3); ctx.clip();
+    ctx.strokeStyle = hexA(C.warn, 0.55); ctx.lineWidth = 3;
+    for (let x = 168; x < 224; x += 12) {
+      ctx.beginPath(); ctx.moveTo(x, 356); ctx.lineTo(x + 18, 331); ctx.stroke();
+    }
+    ctx.restore();
+    txt("DEMO", 195, 328, 7.5, hexA(C.warn, 0.9), "center");
+  }
+}
+
+// ---- enemies ----
+function pickEnemyAt(x, y) {
+  for (let i = G.enemies.length - 1; i >= 0; i--) {
+    const e = G.enemies[i];
+    if (!e || !(e.mode === 0 || e.mode === 1 || e.mode === 6)) continue;
+    if (Math.abs(x - e.x) <= e.width / 2 + 10 && Math.abs(y - e.y) <= e.height / 2 + 7) return e;
+  }
+  return null;
+}
+function pickSpellTargetAt(x, y) {
+  for (let i = G.enemies.length - 1; i >= 0; i--) {
+    const e = G.enemies[i];
+    if (!isSpellTarget(e)) continue;
+    if (Math.abs(x - e.x) <= e.width / 2 + 12 && Math.abs(y - e.y) <= e.height / 2 + 9) return e;
+  }
+  return null;
+}
+function drawStick(e) {
+  const h = e.height;
+  const held = e.held && drag;
+  let sx = held ? drag.px : e.x;
+  let sy = held ? drag.py + drag.dy : e.y;
+  const flying = e.mode === 4 || e.mode === 5;
+  const attacking = e.mode === 1;
+  const stunned = e.mode === 6;
+  let rot = 0;
+  if (flying) rot = clamp(e.xvel * 0.035, -0.65, 0.65);
+  else if (stunned) rot = Math.sin(e.counter * 0.42 + e.num) * 0.14;
+
+  // soft ground shadow under grounded sticks
+  if (!flying && !held) {
+    ctx.beginPath();
+    ctx.ellipse(sx, sy + h / 2 + 1, e.width * 0.55 + 4, 2.3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = hexA(C.fg, 0.08);
+    ctx.fill();
+  }
+
+  const main = held ? C.accent : C.fg;
+  const lw = e.kind === "grunt" ? 2.2 : e.kind === "soldier" ? 2.5 : e.kind === "berserker" ? 3.1 : 4.6;
+  const headR = h * 0.14;
+  const top = -h / 2, bottom = h / 2;
+  const headY = top + headR;
+  const neck = headY + headR;
+  const hip = h * 0.10;
+  const shoulder = -h * 0.10;
+
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.rotate(rot);
+
+  // head
+  ctx.beginPath();
+  ctx.arc(0, headY, headR, 0, Math.PI * 2);
+  ctx.fillStyle = main;
+  ctx.fill();
+  ctx.strokeStyle = C.bg;
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // body
+  ctx.strokeStyle = main;
+  ctx.lineWidth = lw;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(0, neck); ctx.lineTo(0, hip); ctx.stroke();
+
+  const walk = Math.sin(e.animation * 0.42 + e.num * 1.7);
+  // arms
+  let armL, armR;
+  if (flying) {
+    armL = [-h * 0.24, shoulder - h * 0.22];
+    armR = [h * 0.24, shoulder - h * 0.22];
+  } else if (attacking) {
+    const sw = Math.sin(e.animation * 0.85);
+    armL = [h * 0.34, shoulder + 8 + sw * 5];
+    armR = [h * 0.36, shoulder - 4 - sw * 5];
+  } else {
+    const sw = walk * h * 0.18;
+    armL = [-h * 0.22, shoulder + sw];
+    armR = [h * 0.25, shoulder - sw];
+  }
+  ctx.beginPath();
+  ctx.moveTo(0, shoulder); ctx.lineTo(armL[0], armL[1]);
+  ctx.moveTo(0, shoulder); ctx.lineTo(armR[0], armR[1]);
+  ctx.stroke();
+
+  // legs
+  let footL, footR;
+  if (flying) {
+    footL = [-h * 0.22, bottom];
+    footR = [h * 0.22, bottom];
+  } else if (attacking) {
+    footL = [-h * 0.12, bottom];
+    footR = [h * 0.12, bottom];
+  } else {
+    const step = walk * h * 0.20;
+    footL = [step, bottom];
+    footR = [-step, bottom];
+  }
+  ctx.beginPath();
+  ctx.moveTo(0, hip); ctx.lineTo(footL[0], footL[1]);
+  ctx.moveTo(0, hip); ctx.lineTo(footR[0], footR[1]);
+  ctx.stroke();
+
+  // variant accessories
+  if (e.kind === "soldier") {
+    ctx.save();
+    ctx.translate(h * 0.02, shoulder + h * 0.10);
+    ctx.rotate(-0.08);
+    box(-h * 0.18, -h * 0.16, h * 0.36, h * 0.30, hexA(C.accent, 0.30), C.accent, 1.2, 2);
+    ctx.restore();
+  } else if (e.kind === "berserker") {
+    const c = armR;
+    ctx.strokeStyle = C.warn;
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    ctx.moveTo(c[0], c[1]);
+    ctx.lineTo(c[0] + h * 0.22, c[1] - h * 0.20);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(c[0] + h * 0.26, c[1] - h * 0.24, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = C.warn;
+    ctx.fill();
+    ctx.strokeStyle = C.bg;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  } else if (e.kind === "colossus") {
+    ctx.strokeStyle = main;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-h * 0.22, shoulder); ctx.lineTo(h * 0.22, shoulder);
+    ctx.stroke();
+    box(-6, 0, 12, h * 0.24, hexA(C.warn, 0.25), C.warn, 1.3, 2);
+  }
+  ctx.restore();
+
+  // stun stars
+  if (stunned) {
+    const t = performance.now() / 180;
+    for (let i = 0; i < 3; i++) {
+      const a = t + i * 2.094;
+      ctx.beginPath();
+      ctx.arc(sx + Math.cos(a) * 10, (sy - h / 2 - 5) + Math.sin(a) * 2.5, 1.4, 0, Math.PI * 2);
+      ctx.fillStyle = C.warn;
+      ctx.fill();
+    }
+  }
+}
+
+function drawKamikazees() {
+  const t = performance.now() / 140;
+  for (let i = 0; i < 5; i++) {
+    const k = G.kamikazees[i];
+    if (!k) continue;
+    const x = k.x, y = 300;
+    const pulse = 0.5 + 0.5 * Math.sin(t + i * 1.7);
+    const hov = pointer.inside && kamikazeeAt(pointer.x, pointer.y) === i;
+    ctx.beginPath();
+    ctx.arc(x, y, 13 + 2 * pulse, 0, Math.PI * 2);
+    ctx.strokeStyle = hexA(C.warn, (hov ? 0.85 : 0.32) + 0.25 * pulse);
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(-0.18);
+    ctx.strokeStyle = C.fg;
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, -7); ctx.lineTo(0, 2);
+    ctx.moveTo(0, 2); ctx.lineTo(-5, 10);
+    ctx.moveTo(0, 2); ctx.lineTo(4, 10);
+    ctx.moveTo(0, -4); ctx.lineTo(-6, -8);
+    ctx.moveTo(0, -4); ctx.lineTo(5, -1);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -10.5, 3.5, 0, Math.PI * 2);
+    ctx.fillStyle = C.accent; ctx.fill();
+    ctx.strokeStyle = C.bg; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -1, 2.6 + pulse * 0.6, 0, Math.PI * 2);
+    ctx.fillStyle = hexA(C.warn, 0.65 + 0.35 * pulse); ctx.fill();
+    ctx.restore();
+  }
+}
+
+function drawSplats() {
+  for (const s of splats) {
+    const a = clamp(s.ttl / 45, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.fillStyle = hexA(C.warn, 0.55);
+    ctx.beginPath();
+    ctx.ellipse(s.x, s.y + 2, 8 + s.seed, 3.3 + s.seed * 0.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    for (const p of s.parts) {
+      ctx.beginPath();
+      ctx.arc(s.x + p.x, s.y + p.y + 2, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = hexA(C.warn, 0.5);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+// ---- FX ----
+function drawFx() {
+  for (const f of fx) {
+    const a = clamp(f.ttl / f.max, 0, 1);
+    const k = 1 - a;
+    ctx.save();
+    if (f.type === "text") {
+      ctx.globalAlpha = Math.min(1, a * 2.2);
+      const yy = f.y - k * 18;
+      ctx.font = `bold 12px ${MONO}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = hexA(C.bg, 0.85);
+      ctx.strokeText(f.text, f.x, yy);
+      ctx.fillStyle = f.color || C.fg;
+      ctx.fillText(f.text, f.x, yy);
+    } else if (f.type === "arrow") {
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = C.fg;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(f.x1, f.y1); ctx.lineTo(f.x2, f.y2); ctx.stroke();
+      const ang = Math.atan2(f.y2 - f.y1, f.x2 - f.x1);
+      ctx.beginPath();
+      ctx.moveTo(f.x2, f.y2);
+      ctx.lineTo(f.x2 - Math.cos(ang - 0.45) * 6, f.y2 - Math.sin(ang - 0.45) * 6);
+      ctx.lineTo(f.x2 - Math.cos(ang + 0.45) * 6, f.y2 - Math.sin(ang + 0.45) * 6);
+      ctx.closePath();
+      ctx.fillStyle = C.fg; ctx.fill();
+    } else if (f.type === "burst") {
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = f.color || C.fg;
+      ctx.lineWidth = 1.3;
+      for (let i = 0; i < 6; i++) {
+        const ang = i * Math.PI / 3 + f.x * 0.05;
+        const r0 = 3 + k * 3, r1 = 8 + k * 8;
+        ctx.beginPath();
+        ctx.moveTo(f.x + Math.cos(ang) * r0, f.y + Math.sin(ang) * r0);
+        ctx.lineTo(f.x + Math.cos(ang) * r1, f.y + Math.sin(ang) * r1);
+        ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(f.x, f.y, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = f.color || C.fg; ctx.fill();
+    } else if (f.type === "ring") {
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = f.color || C.accent;
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(f.x, f.y, 5 + k * 15, 0, Math.PI * 2); ctx.stroke();
+    } else if (f.type === "explosion") {
+      ctx.globalAlpha = a;
+      const R = f.small ? 10 + k * 18 : 18 + k * 52;
+      ctx.fillStyle = hexA(C.warn, 0.16 + 0.18 * a);
+      ctx.beginPath(); ctx.arc(f.x, f.y, R * 0.75, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = C.warn;
+      ctx.lineWidth = f.small ? 1.6 : 2.4;
+      ctx.beginPath(); ctx.arc(f.x, f.y, R, 0, Math.PI * 2); ctx.stroke();
+      for (let i = 0; i < 12; i++) {
+        const ang = i * Math.PI / 6 + 0.2;
+        const ra = R * 0.55, rb = R * (1.05 + 0.18 * Math.sin(i * 2.3));
+        ctx.beginPath();
+        ctx.moveTo(f.x + Math.cos(ang) * ra, f.y + Math.sin(ang) * ra);
+        ctx.lineTo(f.x + Math.cos(ang) * rb, f.y + Math.sin(ang) * rb);
+        ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(f.x, f.y, 4 + k * 5, 0, Math.PI * 2);
+      ctx.fillStyle = hexA(C.fg, 0.55 * a); ctx.fill();
+    } else if (f.type === "dust") {
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = hexA(C.dim, 0.6);
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < 4; i++) {
+        const dx = (i - 1.5) * (5 + k * 9);
+        ctx.beginPath();
+        ctx.arc(f.x + dx, f.y, 2.5 + k * 3, Math.PI, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (f.type === "convertSpark") {
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = C.accent;
+      ctx.lineWidth = 1.6;
+      for (let i = 0; i < 5; i++) {
+        const dx = (i - 2) * 4.5;
+        ctx.beginPath();
+        ctx.moveTo(f.x + dx, f.y - k * 26 - i * 2);
+        ctx.lineTo(f.x + dx, f.y - 3 - k * 10);
+        ctx.stroke();
+      }
+      ctx.beginPath(); ctx.arc(f.x, f.y, 4 + k * 8, 0, Math.PI * 2);
+      ctx.stroke();
+    } else if (f.type === "convertDone") {
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = C.accent;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(f.x, f.y, 6 + k * 26, 0, Math.PI * 2); ctx.stroke();
+      for (let i = 0; i < 8; i++) {
+        const ang = i * Math.PI / 4;
+        ctx.beginPath();
+        ctx.moveTo(f.x + Math.cos(ang) * (10 + k * 18), f.y + Math.sin(ang) * (10 + k * 18));
+        ctx.lineTo(f.x + Math.cos(ang) * (16 + k * 26), f.y + Math.sin(ang) * (16 + k * 26));
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+}
+
+// ---- conversion beam ----
+function drawConversion() {
+  if (!G.beam || G.convertticks < 0 || G.convertticks <= G.ticks) return;
+  const rem = G.convertticks - G.ticks;
+  const t = performance.now() / 120;
+  const bx = 362;
+  const grad = ctx.createLinearGradient(0, 0, 0, 334);
+  grad.addColorStop(0, hexA(C.accent, 0));
+  grad.addColorStop(0.55, hexA(C.accent, 0.16));
+  grad.addColorStop(1, hexA(C.accent, 0.55));
+  ctx.save();
+  ctx.fillStyle = grad;
+  const bw = 16 + Math.sin(t) * 4;
+  ctx.fillRect(bx - bw / 2, 0, bw, 334);
+  ctx.fillStyle = hexA(C.accent, 0.65);
+  ctx.fillRect(bx - 2, 0, 4, 334);
+  ctx.beginPath();
+  ctx.ellipse(bx, 335, 18 + 4 * Math.sin(t), 4, 0, 0, Math.PI * 2);
+  ctx.fillStyle = hexA(C.accent, 0.35);
+  ctx.fill();
+  ctx.restore();
+  txt(`BEAM ACTIVE · ${(rem / 15).toFixed(1)}s`, bx, 92, 9.5, C.accent, "center", "bold");
+  box(bx - 36, 97, 72, 4, hexA(C.bg, 0.7), hexA(C.accent, 0.35), 1, 2);
+  const frac = clamp(1 - rem / 200, 0, 1);
+  ctx.fillStyle = C.accent;
+  ctx.fillRect(bx - 35, 98, Math.max(1, 70 * frac), 2);
+}
+
+// ---- HUD ----
+function drawHudCastle(x, y) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = hexA(C.fg, 0.18);
+  ctx.strokeStyle = hexA(C.fg, 0.7);
+  ctx.lineWidth = 1;
+  // towers + wall
+  ctx.fillRect(0, 6, 6, 12); ctx.strokeRect(0, 6, 6, 12);
+  ctx.fillRect(8, 4, 7, 14); ctx.strokeRect(8, 4, 7, 14);
+  ctx.fillRect(15, 10, 5, 8); ctx.strokeRect(15, 10, 5, 8);
+  // merlons
+  ctx.fillRect(0, 4, 2, 2); ctx.fillRect(4, 4, 2, 2);
+  ctx.fillRect(8, 2, 2, 2); ctx.fillRect(13, 2, 2, 2);
+  // roof / flag hint
+  line(11.5, 4, 11.5, 0, hexA(C.accent, 0.9), 1.2);
+  ctx.beginPath(); ctx.moveTo(11.5, 0); ctx.lineTo(16.5, 2); ctx.lineTo(11.5, 3.5); ctx.closePath();
+  ctx.fillStyle = C.accent; ctx.fill();
+  // gate
+  ctx.fillStyle = hexA(C.bg, 0.9);
+  ctx.fillRect(10.5, 12, 2.5, 6);
+  ctx.restore();
+}
+function drawConvertIcon(x, y, alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  // blue-headed little stick figure: head, body, legs, arms
+  ctx.beginPath();
+  ctx.arc(x, y - 4, 2.6, 0, Math.PI * 2);
+  ctx.fillStyle = C.accent;
+  ctx.fill();
+  ctx.strokeStyle = C.bg;
+  ctx.lineWidth = 0.9;
+  ctx.stroke();
+  ctx.strokeStyle = hexA(C.fg, 0.82);
+  ctx.lineWidth = 1.15;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(x, y - 1.4); ctx.lineTo(x, y + 2.4);
+  ctx.moveTo(x, y + 2.4); ctx.lineTo(x - 2.4, y + 6);
+  ctx.moveTo(x, y + 2.4); ctx.lineTo(x + 2.4, y + 6);
+  ctx.moveTo(x, y + 0.4); ctx.lineTo(x - 3, y + 1.6);
+  ctx.moveTo(x, y + 0.4); ctx.lineTo(x + 3, y + 1.6);
+  ctx.stroke();
+  ctx.restore();
+}
+function spellHint(n) {
+  const info = SPELLS[n];
+  if (!info) return "";
+  if (G.wizards < info.need) return `${info.name} · NEEDS ${info.need} WIZARD${info.need > 1 ? "S" : ""} (HAVE ${G.wizards})`;
+  if (G.mana < info.cost) return `${info.name} · ${info.cost} MANA · HAVE ${fmt(G.mana)}`;
+  if (G.spellmode === n) return `${info.name} SELECTED · CLICK A STICK TO CAST · ESC / RIGHT-CLICK CANCELS`;
+  return `${info.name} · ${info.cost} MANA · ${info.desc} · CLICK TO AIM`;
+}
+function towerHint(kind) {
+  const t = TOWERS[kind];
+  if (!G[t.building]) return `${t.buildLabel} · BUY IN SHOP (${fmt(t.cost)})`;
+  if (G.converts <= 0) return `${t.label} ${G[t.field]} · NEED 1 CONVERT · BUILD TEMPLE TO GET THEM`;
+  const effect = kind === "wizard" ? "WIZARD +1 MANA/TICK"
+    : kind === "archer" ? "ARCHER 1% SHOT/TICK"
+    : "CRAFTSMAN +1 ARMOR/TICK";
+  return `CLICK: TRAIN ${t.label.replace(/S$/, "")} · 1 CONVERT · ${effect}`;
+}
+function drawSpellIcon(s) {
+  const info = SPELLS[s.n];
+  const unlocked = G.wizards >= info.need;
+  const afford = G.mana >= info.cost;
+  const selected = G.spellmode === s.n;
+  const hov = pointer.inside && Math.abs(pointer.x - s.cx) <= HUD.spellHit && Math.abs(pointer.y - s.cy) <= HUD.spellHit;
+  const r = 10;
+  ctx.beginPath();
+  ctx.arc(s.cx, s.cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = selected ? hexA(C.accent, 0.28) : unlocked ? hexA(C.panel, 0.92) : hexA(C.bg, 0.65);
+  ctx.fill();
+  ctx.strokeStyle = selected ? C.warn : hov ? C.accent : unlocked ? hexA(C.accent, afford ? 0.85 : 0.42) : C.line;
+  ctx.lineWidth = selected || hov ? 1.8 : 1.3;
+  ctx.stroke();
+  const col = selected ? C.warn : unlocked ? (afford ? C.fg : C.dim) : hexA(C.dim, 0.5);
+  ctx.strokeStyle = col;
+  ctx.fillStyle = col;
+  ctx.lineWidth = 1.4;
+  ctx.lineCap = "round";
+  if (s.n === 1) {
+    ctx.beginPath(); ctx.arc(s.cx, s.cy - 1, 3.3, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s.cx - 1.2, s.cy - 1.2, 0.7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(s.cx + 1.2, s.cy - 1.2, 0.7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(s.cx - 1.6, s.cy + 4.2); ctx.lineTo(s.cx + 1.6, s.cy + 4.2); ctx.stroke();
+  } else if (s.n === 2) {
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 + 0.25;
+      ctx.beginPath();
+      ctx.moveTo(s.cx + Math.cos(a) * 2.2, s.cy + Math.sin(a) * 2.2);
+      ctx.lineTo(s.cx + Math.cos(a) * 5.4, s.cy + Math.sin(a) * 5.4);
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(s.cx, s.cy, 1.6, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.beginPath(); ctx.moveTo(s.cx, s.cy + 4.6); ctx.lineTo(s.cx, s.cy - 4.2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s.cx - 3.2, s.cy - 1.2); ctx.lineTo(s.cx, s.cy - 4.8); ctx.lineTo(s.cx + 3.2, s.cy - 1.2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s.cx, s.cy + 4.8, 1.3, 0, Math.PI * 2); ctx.fill();
+  }
+  txt(String(s.n), s.cx, s.cy + 20, 7.5, selected ? C.warn : C.dim, "center");
+}
+function drawIconButton(rect, kind, active) {
+  const [x, y, w, h] = rect;
+  const hov = hoverRect(rect);
+  box(x, y, w, h, hov ? hexA(C.accent, 0.16) : hexA(C.bg, 0.55), hov ? C.accent : hexA(C.dim, 0.5), 1, 4);
+  ctx.strokeStyle = hov ? C.accent : C.fg;
+  ctx.fillStyle = hov ? C.accent : C.fg;
+  ctx.lineWidth = 1.7;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  const cx = x + w / 2, cy = y + h / 2;
+  if (kind === "pause" || kind === "play") {
+    if (active) {
+      ctx.beginPath();
+      ctx.moveTo(cx - 4, cy - 6);
+      ctx.lineTo(cx + 6, cy);
+      ctx.lineTo(cx - 4, cy + 6);
+      ctx.closePath();
+      ctx.fill();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(cx - 4, cy - 6); ctx.lineTo(cx - 4, cy + 6);
+      ctx.moveTo(cx + 3, cy - 6); ctx.lineTo(cx + 3, cy + 6);
+      ctx.stroke();
+    }
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(cx - 8, cy - 3); ctx.lineTo(cx - 4, cy - 3);
+    ctx.lineTo(cx + 1, cy - 7);
+    ctx.lineTo(cx + 1, cy + 7);
+    ctx.lineTo(cx - 4, cy + 3);
+    ctx.lineTo(cx - 8, cy + 3);
+    ctx.closePath();
+    ctx.stroke();
+    if (soundOn) {
+      ctx.beginPath(); ctx.arc(cx + 2, cy, 5, -0.8, 0.8); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + 2, cy, 9, -0.7, 0.7); ctx.stroke();
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(cx + 4, cy - 4); ctx.lineTo(cx + 9, cy + 4);
+      ctx.moveTo(cx + 9, cy - 4); ctx.lineTo(cx + 4, cy + 4);
+      ctx.stroke();
+    }
+  }
+}
+function drawHud() {
+  const hovE = pointer.inside ? pickEnemyAt(pointer.x, pointer.y) : null;
+  const hovT = pointer.inside && !hovE ? towerAt(pointer.x, pointer.y) : null;
+  const hovK = pointer.inside ? kamikazeeAt(pointer.x, pointer.y) : -1;
+  const hovS = pointer.inside ? spellHitAt(pointer.x, pointer.y) : 0;
+
+  txt(`CASUALTIES: ${fmt(G.totalkills + G.kills)}`, 14, 21, 11, C.fg, "left", "bold");
+  txt(fmt(G.totalscore + G.score), 262, 27, 21, C.warn, "right", "bold");
+  drawHudCastle(270, 10);
+  const armorFrac = G.armortotal > 0 ? G.armor / G.armortotal : 0;
+  bar(302, 10, 232, 12, armorFrac, C.warn, { ticks: 10 });
+  txt(`ARMOR ${fmt(Math.max(0, G.armor))} / ${fmt(G.armortotal)}`, 534, 35, 9, C.dim, "right");
+  const manaFrac = G.manatotal > 0 ? G.mana / G.manatotal : 0;
+  bar(206, 31, 84, 7, manaFrac, C.accent, { ticks: 4 });
+  txt(`MANA ${fmt(Math.floor(G.mana))} / ${fmt(G.manatotal)}`, 206, 51, 8.5, C.accent, "left");
+  txt(`CONVERTS ${G.converts}`, 302, 49, 9, C.dim, "left");
+  const n = Math.min(11, Math.max(0, Math.floor(G.converts)));
+  for (let i = 0; i < n; i++) drawConvertIcon(389 + i * 13.5, 59, 1);
+  for (const s of HUD.spells) drawSpellIcon(s);
+
+  // bottom strip: contextual hint + pause/sound buttons
+  const remaining = Math.max(0, (G.stageticks - G.ticks) / 15);
+  let hint = `STAGE ${G.stage} · ${remaining.toFixed(1)}s LEFT · ${G.kills} KILLED THIS STAGE`;
+  let hintColor = hexA(C.fg, 0.78);
+  if (hovS) { hint = spellHint(hovS); hintColor = C.accent; }
+  else if (hovE) { hint = `${ENEMY_LABEL[hovE.kind]} · ${hovE.damage} DMG · ${hovE.points} PTS · DRAG TO FLING`; hintColor = hexA(C.fg, 0.9); }
+  else if (hovT) { hint = towerHint(hovT); hintColor = C.accent; }
+  else if (hovK >= 0) { hint = "KAMIKAZEE · CLICK TO DETONATE"; hintColor = C.warn; }
+  else if (G.spellmode) { hint = spellHint(G.spellmode); hintColor = C.warn; }
+  else if (G.converts > 0 && (G.manapool || G.archeryrange || G.workshop)) { hint = `CONVERTS ${G.converts} READY · CLICK A TOWER TO TRAIN`; hintColor = C.accent; }
+  txt(fitText(hint, 438, 9.5), 16, 383, 9.5, hintColor);
+  drawIconButton(HUD.pause, "pause", paused);
+  drawIconButton(HUD.sound, "sound", false);
+
+  // near-cursor tooltips for spells and towers
+  if (hovS) {
+    const info = SPELLS[hovS];
+    drawTooltip([`${hovS} · ${info.name} · ${info.cost} MANA`, info.desc,
+      G.wizards < info.need ? `needs ${info.need} wizards (have ${G.wizards})` : ""].filter(Boolean),
+      pointer.x, pointer.y, C.accent);
+  } else if (hovT) {
+    const t = TOWERS[hovT];
+    const line2 = G[t.building] ? `plaque ${G[t.field]} · click to train (1 convert)` : `plaque 0 · buy ${t.buildLabel} in shop`;
+    drawTooltip([t.label, line2], pointer.x, pointer.y, C.accent);
+  }
+}
+function drawReticle() {
+  if (mode !== "play" || paused || !G.spellmode || !pointer.inside) return;
+  const n = G.spellmode;
+  const info = SPELLS[n];
+  if (!info) return;
+  const col = n === 2 ? C.warn : C.accent;
+  const r = n === 2 ? 100 : 15;
+  ctx.save();
+  ctx.strokeStyle = hexA(col, 0.7);
+  ctx.lineWidth = 1.3;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath(); ctx.arc(pointer.x, pointer.y, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+  line(pointer.x - 7, pointer.y, pointer.x + 7, pointer.y, hexA(col, 0.9), 1.2);
+  line(pointer.x, pointer.y - 7, pointer.x, pointer.y + 7, hexA(col, 0.9), 1.2);
+  ctx.restore();
+  const label = `${info.name} · ${info.cost} MANA · ESC CANCELS`;
+  ctx.font = `9px ${MONO}`;
+  const w = ctx.measureText(label).width + 12;
+  const bx = clamp(pointer.x - w / 2, 6, W - w - 6);
+  const by = pointer.y > 52 ? pointer.y - 36 : pointer.y + 20;
+  box(bx, by, w, 17, hexA(C.bg, 0.92), hexA(col, 0.6), 1, 3);
+  txt(label, bx + 6, by + 12, 9, col, "left", "bold");
+}
+function drawPlay() {
+  ctx.save();
+  if (shake > 0.2) {
+    ctx.translate((Math.random() * 2 - 1) * shake, (Math.random() * 2 - 1) * shake);
+  }
+  drawBackground();
+  drawCastle({ interactive: true });
+  if (G.temple) {
+    ctx.save();
+    ctx.setLineDash([3, 5]);
+    line(304, 350, 518, 350, hexA(C.accent, 0.28), 1);
+    ctx.restore();
+    line(300, 344, 300, 355, hexA(C.accent, 0.45), 1.2);
+    line(522, 344, 522, 355, hexA(C.accent, 0.45), 1.2);
+  }
+  drawConversion();
+  drawSplats();
+  const vis = G.enemies.filter(e => e.mode !== -1 && e.mode !== 9 && e.mode !== 12);
+  vis.sort((a, b) => a.y - b.y);
+  for (const e of vis) if (!(e.held && drag)) drawStick(e);
+  for (const e of vis) if (e.held && drag) drawStick(e);
+  drawKamikazees();
+  drawFx();
+  ctx.restore();
+
+  drawHud();
+  if (paused) drawPauseOverlay();
+  if (!paused) drawReticle();
+  drawToast();
+}
+function drawPauseOverlay() {
+  ctx.fillStyle = hexA(C.bg, 0.72);
+  ctx.fillRect(0, 0, W, H);
+  txt("PAUSED", 275, 166, 28, C.accent, "center", "bold");
+  txt("timeline stopped · armor holds", 275, 184, 10, C.dim, "center");
+  drawBtn(PAUSE_RESUME, "RESUME", { active: true });
+  txt("P toggles pause · M toggles sound · ESC cancels a spell", 275, 252, 9.5, C.dim, "center");
+}
+
+// ---- toast ----
+function drawToast() {
+  if (!toast) return;
+  let ty = 100;
+  if (mode === "shop") ty = 346;
+  else if (mode === "stagecard") ty = 372;
+  else if (mode === "summary") ty = 304;
+  else if (mode === "title") ty = 112;
+  else if (mode === "over") ty = 304;
+  else if (mode === "help") ty = 340;
+  const a = toast.ttl < 18 ? toast.ttl / 18 : 1;
+  ctx.save();
+  ctx.globalAlpha = a;
+  ctx.font = `bold 11px ${MONO}`;
+  const w = ctx.measureText(toast.text).width + 22;
+  const bx = clamp(275 - w / 2, 8, W - w - 8);
+  box(bx, ty - 17, w, 25, hexA(C.bg, 0.94), hexA(toast.color || C.fg, 0.55), 1, 4);
+  txt(toast.text, 275, ty, 11, toast.color || C.fg, "center", "bold");
+  ctx.restore();
+}
+
+// ---- title ----
+function drawTitle() {
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  // sparse dot grid
+  ctx.fillStyle = hexA(C.fg, 0.08);
+  for (let y = 26; y < H; y += 32) {
+    for (let x = 26; x < W; x += 32) ctx.fillRect(x, y, 1.2, 1.2);
+  }
+  const g = ctx.createRadialGradient(275, 210, 10, 275, 210, 270);
+  g.addColorStop(0, hexA(C.accent, 0.13));
+  g.addColorStop(1, hexA(C.accent, 0));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  txt("0c0 arcade", 16, 22, 10, C.dim, "left");
+  txt(`BEST ${fmt(best)}`, 534, 22, 10, C.dim, "right");
+
+  txt("DEFEND YOUR CASTLE", 275, 54, 30, C.fg, "center", "bold");
+  line(190, 64, 360, 64, hexA(C.accent, 0.65), 1.5);
+  txt("1:1 html5 rebuild · numbers from the flash bytecode", 275, 80, 9.5, C.dim, "center");
+
+  // castle centred and scaled down behind the menu
+  ctx.save();
+  ctx.translate(W / 2 - 372 * 0.70, 15);
+  ctx.scale(0.70, 0.70);
+  drawCastle({ interactive: false, title: true });
+  ctx.restore();
+
+  box(174, 270, 202, 98, hexA(C.bg, 0.80), hexA(C.dim, 0.35), 1, 5);
+  const canLoad = hasSave();
+  for (const b of TITLE_BUTTONS) {
+    const disabled = b.id === "load" && !canLoad;
+    const hov = !disabled && hoverRect(b.rect);
+    if (disabled) {
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      box(b.rect[0], b.rect[1], b.rect[2], b.rect[3],
+        hexA(C.bg, 0.55), hexA(C.dim, 0.35), 1, 3);
+      ctx.restore();
+    } else {
+      box(b.rect[0], b.rect[1], b.rect[2], b.rect[3],
+        hov ? hexA(C.accent, 0.18) : hexA(C.panel, 0.86),
+        hov ? C.accent : C.line, 1, 3);
+    }
+    txt(b.label, 275, b.rect[1] + 17, 11,
+      disabled ? hexA(C.dim, 0.55) : hov ? C.accent : C.fg, "center", "bold");
+  }
+  txt("drag · fling · splat — after xgen studios (2003)", 275, 384, 9, C.dim, "center");
+  if (cheatDigits) txt("...", 16, 384, 9, hexA(C.accent, 0.5));
+  drawToast();
+}
+
+// ---- help ----
+function drawHelp() {
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  txt("HELP", 18, 34, 22, C.accent, "left", "bold");
+  txt("DEFEND YOUR CASTLE", 96, 32, 10, C.dim, "left");
+  drawBtn(HELP_BACK, "BACK", { size: 10 });
+  line(18, 44, 532, 44, C.line, 1);
+  line(276, 56, 276, 340, hexA(C.line, 0.9), 1);
+
+  const maxL = 252, maxR = 246;
+  const L = (s, y, col = C.fg, weight = "normal") => txt(fitText(s, maxL, 9.5, weight), 18, y, 9.5, col, "left", weight);
+  const R = (s, y, col = C.fg, weight = "normal") => txt(fitText(s, maxR, 9.5, weight), 286, y, 9.5, col, "left", weight);
+
+  L("HOW TO PLAY", 64, C.accent, "bold");
+  L("drag a stick to grab it · release to throw", 82);
+  L("fling down or right · splat when down", 96);
+  L("speed + right speed > 22 (landing y > 200)", 110);
+  L("splat = casualty + points · +20 kill bonus", 124);
+  L("sticks at the gate chew armor every tick", 138);
+  L("colossus: big stick · 1 wall hit = 1000 dmg", 152);
+  L("clear the stage before armor reaches 0", 166);
+  L("CONVERTS & UNITS", 188, C.accent, "bold");
+  L("temple: gentle landing inside walls (+300)", 206);
+  L("the beam turns it into a convert in 200 ticks", 220);
+  L("click a tower to train 1 convert:", 234);
+  L("archer 1% shot/tick · craftsman +1 armor/tick", 248);
+  L("wizard +1 mana/tick · spells spend mana", 262);
+  L("upkeep each stage: archers/wizards 200,", 276);
+  L("craftsmen 50 then 200 · unpaid units lost", 290);
+  L("save in the summary screen before OK", 304);
+  L("on a phone: touch and drag", 326, C.dim);
+
+  R("SHOP & BUILDINGS", 64, C.accent, "bold");
+  R("SPENDABLE buys repair, fortify, buildings:", 82);
+  R("TEMPLE 5,000 · ARCHERY RANGE 8,000", 96);
+  R("DEMOLITION LAB 15,000 · WORKSHOP 25,000", 110);
+  R("MANA POOL 40,000", 124);
+  R("repair: +50 100 · +250 500 · +1000 2000", 138);
+  R("fortify: +100 wall 750 · +1000 wall 7500", 152);
+  R("demolition lab: deploy kamikaze sticks;", 166);
+  R("click one to blast sticks within 100 px", 180);
+  R("SPELLS", 202, C.accent, "bold");
+  R("1 SKULL 300 mana · kill one stick", 220);
+  R("2 BLAST 800 · ground sticks within 100 px", 234);
+  R("3 CONVERT 2000 · +1 convert", 248);
+  R("pick icon, click target · esc / right-click cancels", 262);
+  R("need wizards: 1 · 4 · 16", 276);
+  R("KEYS", 298, C.accent, "bold");
+  R("P pause · M sound · 1/2/3 spells · Enter ok", 314);
+  R("title warps: type splattery, fortify, converts...", 328);
+
+  drawBtn(HELP_BACK2, "BACK", { size: 10 });
+  drawToast();
+}
+
+// ---- stage card ----
+function drawStageCard() {
+  drawBackground();
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  drawCastle({ interactive: false });
+  ctx.restore();
+  ctx.fillStyle = hexA(C.bg, 0.6);
+  ctx.fillRect(0, 0, W, H);
+  box(115, 64, 320, 256, hexA(C.bg, 0.76), hexA(C.line, 0.95), 1, 6);
+  txt("STAGE", 275, 104, 12, C.dim, "center", "bold");
+  txt(String(G.stage), 275, 176, 68, C.accent, "center", "bold");
+  line(170, 192, 380, 192, hexA(C.accent, 0.5), 1);
+  txt(`LENGTH ${G.stageticks} ticks · ${(G.stageticks / 15).toFixed(1)} s`, 275, 216, 10, C.fg, "center");
+  txt(`SPAWN EVERY ${G.stickrate} · MAX ${G.stickmax} STICKS`, 275, 234, 10, C.fg, "center");
+  txt(`SPEED ${G.stickspeed.toFixed(1)}× · FIRST SLOT ${G.stickmin}`, 275, 252, 10, C.fg, "center");
+  txt(G.stage === 1 ? "grab a stick and fling it down or right" : `armor ${fmt(Math.max(0, G.armor))} / ${fmt(G.armortotal)} · good luck`, 275, 288, 10, C.dim, "center");
+  bar(175, 332, 200, 6, cardTicks / STAGE_CARD_TICKS, C.accent);
+  txt("click / enter to start", 275, 358, 9, C.dim, "center");
+  drawToast();
+}
+
+// ---- summary / game over ----
+function drawCastleWatermark() {
+  ctx.save();
+  ctx.globalAlpha = C.light ? 0.10 : 0.13;
+  ctx.translate(W / 2 - 372 * 0.90, 10);
+  ctx.scale(0.90, 0.90);
+  drawCastle({ interactive: false });
+  ctx.restore();
+}
+function drawSummary() {
+  const s = G.summary;
+  if (!s) return;
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  drawCastleWatermark();
+  txt(`STAGE ${G.stage} COMPLETE !`, 275, 46, 22, C.accent, "center", "bold");
+  line(135, 58, 415, 58, hexA(C.accent, 0.5), 1);
+
+  const p = s.startedAt ? clamp((performance.now() - s.startedAt) / SUMMARY_MS, 0, 1) : 1;
+  const cv = v => p >= 1 ? v : Math.floor(v * p);
+  const rows = [
+    ["STAGE POINTS", fmt(cv(s.stagePoints)), C.fg],
+    ["KILL BONUS", fmt(cv(s.killBonus)), C.warn],
+    ["UNIT UPKEEP", s.upkeepCost ? "-" + fmt(cv(s.upkeepCost)) : "0", C.dim],
+    ["SPENDABLE POINTS", fmt(cv(s.finalSpendable)), C.accent],
+    ["TOTAL SCORE", fmt(cv(s.finalTotal)), C.warn]
+  ];
+  let y = 94;
+  for (const [label, value, col] of rows) {
+    txt(label, 118, y, 10, label === "TOTAL SCORE" ? C.fg : C.dim, "left", label === "TOTAL SCORE" ? "bold" : "normal");
+    txt(value, 432, y, label === "TOTAL SCORE" ? 17 : 15, col, "right", "bold");
+    line(110, y + 9, 440, y + 9, hexA(C.line, 0.75), 1);
+    y += 31;
+  }
+  const sac = (s.sacA || 0) + (s.sacC || 0) + (s.sacW || 0);
+  if (sac > 0) {
+    txt(fitText(`UNITS LOST TO UPKEEP · ${s.sacA} archers · ${s.sacC} craftsmen · ${s.sacW} wizards`, 340, 9), 275, 246, 9, C.warn, "center", "bold");
+  } else {
+    txt(fitText(`BANKED ${fmt(s.banked)} + STAGE ${fmt(s.stagePoints)} + KILLS ${fmt(s.killBonus)} - UPKEEP ${fmt(s.upkeepCost)}`, 340, 9), 275, 246, 9, C.dim, "center");
+  }
+  txt("kill bonus = kills × 20 · upkeep is charged on every unit you still have", 275, 276, 9.5, C.dim, "center");
+  txt("SAVE stores this stage · OK banks the points and opens the shop", 275, 290, 9.5, C.dim, "center");
+  const ready = p >= 1;
+  drawBtn(SUMMARY_SAVE, s.saved ? "SAVED" : "SAVE", { active: s.saved, disabled: !ready, size: 11 });
+  drawBtn(SUMMARY_OK, "OK", { disabled: !ready, size: 11 });
+  txt(`TOTAL SCORE ${fmt(s.finalTotal)} · BEST ${fmt(Math.max(best, s.finalTotal))}`, 275, 386, 9, C.dim, "center");
+  drawToast();
+}
+function drawGameOver() {
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  drawCastleWatermark();
+  txt("YOU WERE DEFEATED!", 275, 120, 27, C.fg, "center", "bold");
+  line(160, 136, 390, 136, hexA(C.accent, 0.55), 1.2);
+  txt("CASUALTIES:", 194, 188, 11, C.fg, "left", "bold");
+  txt(fmt(G.finalCas || 0), 356, 189, 14, C.warn, "right", "bold");
+  txt("FINAL SCORE:", 194, 216, 11, C.fg, "left", "bold");
+  txt(fmt(G.finalScore || 0), 356, 217, 14, C.warn, "right", "bold");
+  txt(`BEST ${fmt(Math.max(best, G.finalScore || 0))}`, 275, 248, 9.5, C.dim, "center");
+  txt("the castle fell — the sticks take the field", 275, 278, 10, C.dim, "center");
+  drawBtn(OVER_OK, "OK", { active: true });
+  txt("click OK to return to the title", 275, 382, 9, C.dim, "center");
+  drawToast();
+}
+
+// ---- shop ----
+function drawShopTile(def) {
+  const [x, y, w, h] = def.rect;
+  const isB = def.key !== undefined;
+  const built = isB && !!G[def.key];
+  const afford = G.spendable >= def.cost;
+  const active = (isB ? !built : true) && afford;
+  const hov = pointer.inside && inRect(pointer.x, pointer.y, def.rect);
+  box(x, y, w, h, hov && active ? hexA(C.accent, 0.12) : hexA(C.panel, 0.55),
+    built ? hexA(C.accent, 0.45) : hov ? C.accent : C.line, 1, 4);
+  const name = isB ? def.name : def.label;
+  const compact = h <= 36;
+  const labelY = compact ? y + 14 : y + 18;
+  txt(name, x + 10, labelY, compact ? 9.5 : 10,
+    built ? hexA(C.accent, 0.85) : active ? C.fg : C.dim, "left", "bold");
+  if (built) txt("BUILT", x + w - 10, labelY, 8.5, C.accent, "right", "bold");
+  else txt(fmt(def.cost), x + w - 10, labelY, compact ? 9.5 : 10, active ? C.warn : C.dim, "right", "bold");
+  if (isB) {
+    txt(fitText(def.d1, w - 20, 8.5), x + 10, y + 38, 8.5, C.dim);
+    txt(fitText(def.d2, w - 20, 8.5), x + 10, y + 52, 8.5, C.dim);
+  } else {
+    txt(def.desc, x + 10, compact ? y + 27 : y + 32, 8.5, active ? C.dim : hexA(C.dim, 0.65));
+  }
+}
+function drawShopUnits() {
+  const x = 372, y = 230, w = 160, h = 68;
+  box(x, y, w, h, hexA(C.panel, 0.55), C.line, 1, 4);
+  txt("UNITS", x + 10, y + 16, 9, C.dim, "left", "bold");
+  txt(`CONVERTS ${G.converts}`, x + w - 10, y + 16, 8.5, C.accent, "right", "bold");
+  txt(`ARCHERS ${G.archers} · upkeep 200`, x + 10, y + 29, 8.5, C.fg);
+  txt(`CRAFTSMEN ${G.craftsmen} · upkeep 50`, x + 10, y + 41, 8.5, C.fg);
+  txt(`WIZARDS ${G.wizards} · upkeep 200`, x + 10, y + 53, 8.5, C.fg);
+  txt(fitText("craftsmen 50, then 200 after a sacrifice", w - 20, 7.5), x + 10, y + 64, 7.5, C.dim);
+}
+function drawShop() {
+  ctx.fillStyle = C.bg;
+  ctx.fillRect(0, 0, W, H);
+  // faint dot grid
+  ctx.fillStyle = hexA(C.fg, 0.045);
+  for (let y = 12; y < H; y += 28) {
+    for (let x = 12; x < W; x += 28) ctx.fillRect(x, y, 1, 1);
+  }
+  txt("SHOP", 18, 31, 22, C.accent, "left", "bold");
+  txt(`STAGE ${G.stage}`, 112, 30, 11, C.dim, "left", "bold");
+  txt("SPENDABLE", 532, 15, 8.5, C.dim, "right");
+  txt(fmt(G.spendable), 532, 36, 22, C.accent, "right", "bold");
+  bar(18, 42, 272, 7, G.armortotal > 0 ? G.armor / G.armortotal : 0, C.warn, { ticks: 10 });
+  txt(`ARMOR ${fmt(Math.max(0, G.armor))} / ${fmt(G.armortotal)}`, 298, 49, 9, C.fg);
+  txt(`A ${G.archers} · C ${G.craftsmen} · W ${G.wizards} · CONVERTS ${G.converts}`, 532, 49, 9, C.dim, "right");
+  line(18, 58, 532, 58, C.line, 1);
+
+  for (const d of SHOP.repairs) drawShopTile(d);
+  for (const d of SHOP.fortify) drawShopTile(d);
+  box(372, 110, 160, 34, hexA(C.panel, 0.5), C.line, 1, 3);
+  txt("WALL", 382, 125, 8.5, C.dim, "left", "bold");
+  txt(`${fmt(G.armortotal)} cap · armor ${fmt(Math.max(0, G.armor))}`, 382, 137, 9, C.fg);
+  for (const d of SHOP.buildings) drawShopTile(d);
+  drawShopUnits();
+
+  line(18, 306, 532, 306, hexA(C.line, 0.8), 1);
+  line(18, 344, 532, 344, hexA(C.line, 0.8), 1);
+  const hit = pointer.inside ? shopHit(pointer.x, pointer.y) : null;
+  shopHover = hit ? hit.def.id : null;
+  let desc = "repair armor · fortify the wall · buy buildings · upkeep is charged each stage";
+  let activeHover = false;
+  if (hit) {
+    if (hit.type === "ok") {
+      desc = `start stage ${G.stage + 1} · advances the wave curve (stage +1)`;
+      activeHover = true;
+    } else if (hit.type === "building") {
+      const d = hit.def;
+      if (G[d.key]) desc = `${d.name} is already built`;
+      else { desc = `${d.name} · ${d.d1} · ${d.d2}`; activeHover = G.spendable >= d.cost; }
+    } else {
+      const d = hit.def;
+      desc = `${d.label} · ${d.desc} · ${fmt(d.cost)} spendable`;
+      activeHover = G.spendable >= d.cost;
+    }
+  }
+  txt(fitText(desc, 514, 9.5), 18, 326, 9.5, activeHover ? C.accent : C.dim);
+  const okHov = hoverRect(SHOP.ok);
+  box(SHOP.ok[0], SHOP.ok[1], SHOP.ok[2], SHOP.ok[3],
+    okHov ? hexA(C.accent, 0.18) : hexA(C.panel, 0.92),
+    okHov ? C.accent : C.line, 1, 4);
+  txt("OK · NEXT STAGE", SHOP.ok[0] + SHOP.ok[2] / 2, SHOP.ok[1] + 22, 10.5,
+    okHov ? C.accent : C.fg, "center", "bold");
+  txt("click a tile to buy · click OK when done", 18, 374, 9, C.dim);
+  if (G.cheatWarp) txt(`warp ${G.cheatWarp} · +${fmt(G.warpSpendable)} cheat spendable`, 18, 388, 8.5, hexA(C.accent, 0.6));
+  drawToast();
+}
+function doShopAction(hit) {
+  if (!hit) return false;
+  if (hit.type === "ok") { shopOK(); return true; }
+  const d = hit.def;
+  if (hit.type === "building") {
+    if (G[d.key]) { sfx("deny"); showToast("ALREADY BUILT", C.dim, 70); return false; }
+    if (G.spendable < d.cost) { sfx("deny"); showToast("NOT ENOUGH SPENDABLE", C.dim, 80); return false; }
+    G.spendable -= d.cost;
+    G[d.key] = 1;
+    if (d.key === "manapool") flagAnim.wizard = 40;
+    else if (d.key === "archeryrange") flagAnim.archer = 40;
+    else if (d.key === "workshop") flagAnim.craftsman = 40;
+    sfx("purchase");
+    showToast(`${d.name} BUILT`, C.accent, 90);
+    updateSide();
+    return true;
+  }
+  if (G.spendable < d.cost) { sfx("deny"); showToast("NOT ENOUGH SPENDABLE", C.dim, 80); return false; }
+  G.spendable -= d.cost;
+  if (hit.type === "repair") {
+    G.armor = Math.min(G.armortotal, G.armor + d.amount);
+    sfx("repair");
+    showToast(`${d.label} · ARMOR ${fmt(G.armor)}`, C.warn, 80);
+  } else {
+    G.armortotal += d.amount;
+    G.armor += d.amount;
+    sfx("fortify");
+    showToast(`${d.label} · WALL ${fmt(G.armortotal)}`, C.accent, 80);
+  }
+  updateSide();
+  return true;
+}
+
+// ---- master draw ----
+function draw() {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  switch (mode) {
+    case "title": drawTitle(); break;
+    case "help": drawHelp(); break;
+    case "stagecard": drawStageCard(); break;
+    case "play": drawPlay(); break;
+    case "summary": drawSummary(); break;
+    case "shop": drawShop(); break;
+    case "over": drawGameOver(); break;
+    default: drawTitle();
+  }
+  ctx.restore();
+}
+
+// ===================== PART 4: input, cursor, main loop =====================
+let acc = 0, last = performance.now();
+const activePointers = new Set();
+
+function updateCursor() {
+  let cur = "default";
+  if (mode === "title") {
+    for (const b of TITLE_BUTTONS) {
+      if (b.id === "load" && !hasSave()) continue;
+      if (hoverRect(b.rect)) { cur = "pointer"; break; }
+    }
+    if (cur === "default" && pointer.inside && inRect(pointer.x, pointer.y, [466, 364, 70, 28])) cur = "pointer";
+  } else if (mode === "help") {
+    if (hoverRect(HELP_BACK) || hoverRect(HELP_BACK2)) cur = "pointer";
+  } else if (mode === "stagecard") {
+    cur = "pointer";
+  } else if (mode === "play") {
+    if (paused) {
+      if (hoverRect(PAUSE_RESUME)) cur = "pointer";
+    } else if (hoverRect(HUD.pause) || hoverRect(HUD.sound)) {
+      cur = "pointer";
+    } else if (pointer.inside && spellHitAt(pointer.x, pointer.y)) {
+      cur = "pointer";
+    } else if (G.spellmode) {
+      cur = "crosshair";
+    } else if (drag) {
+      cur = "grabbing";
+    } else if (pointer.inside && (pickEnemyAt(pointer.x, pointer.y) || kamikazeeAt(pointer.x, pointer.y) >= 0)) {
+      cur = "grab";
+    } else if (pointer.inside && towerAt(pointer.x, pointer.y)) {
+      cur = "pointer";
+    }
+  } else if (mode === "summary") {
+    if (hoverRect(SUMMARY_SAVE) || hoverRect(SUMMARY_OK)) cur = "pointer";
+  } else if (mode === "shop") {
+    if (pointer.inside && (shopHit(pointer.x, pointer.y) || (pointer.y >= 364 && pointer.y <= 392 && pointer.x >= 466 && pointer.x <= 536))) cur = "pointer";
+  } else if (mode === "over") {
+    if (hoverRect(OVER_OK) && performance.now() - overAt > 300) cur = "pointer";
+  }
+  if (cur !== lastCursor) {
+    lastCursor = cur;
+    cv.style.cursor = cur;
+  }
+}
+
+function setPointFromEvent(ev) {
+  const r = cv.getBoundingClientRect();
+  const sx = W / (r.width || W), sy = H / (r.height || H);
+  pointer.x = (ev.clientX - r.left) * sx;
+  pointer.y = (ev.clientY - r.top) * sy;
+  pointer.inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+}
+
+function moveDragToPointer() {
+  if (!drag || !drag.e || !drag.e.held) return;
+  drag.px = clamp(pointer.x, 0, W);
+  drag.py = clamp(pointer.y, 0, H);
+  drag.e.x = drag.px;
+  drag.e.y = drag.py + drag.dy;
+}
+
+function dropDrag() {
+  if (!drag) return;
+  const e = drag.e;
+  if (e) {
+    e.x = clamp(drag.px, 0, W); e.y = drag.py + drag.dy;
+    e.xp = e.x; e.yp = e.y;
+    e.held = false;
+    if (e.mode === 3 || e.mode === 8) e.mode = 4;
+  }
+  drag = null;
+}
+
+function playDown(x, y, pointerId) {
+  if (paused) {
+    if (inRect(x, y, PAUSE_RESUME)) { togglePause(false); sfx("train"); }
+    return;
+  }
+  // HUD buttons
+  if (inRect(x, y, HUD.pause)) { togglePause(); return; }
+  if (inRect(x, y, HUD.sound)) { toggleSound(); return; }
+
+  // spell icons
+  const sh = spellHitAt(x, y);
+  if (sh) {
+    const info = SPELLS[sh];
+    if (G.spellmode === sh) { cancelSpell(); sfx("land"); return; }
+    if (G.spellmode !== 0) { sfx("deny"); showToast("CANCEL CURRENT SPELL FIRST", C.dim, 70); return; }
+    if (G.wizards < info.need) {
+      sfx("deny");
+      showToast(`NEEDS ${info.need} WIZARD${info.need > 1 ? "S" : ""} (HAVE ${G.wizards})`, C.dim, 90);
+      return;
+    }
+    selectSpell(sh);
+    return;
+  }
+  // spell targeting
+  if (G.spellmode) {
+    const target = pickSpellTargetAt(x, y);
+    if (!target) { sfx("deny"); showToast("NO STICK THERE", C.dim, 55); return; }
+    castSpell(G.spellmode, target.num);
+    return;
+  }
+  // kamikazee
+  const k = kamikazeeAt(x, y);
+  if (k >= 0) { explodeKamikazeeSlot(k); return; }
+  // grab a stick (sticks are drawn in front of towers, so they get the click first)
+  const e = pickEnemyAt(x, y);
+  if (e) {
+    beginDrag(e, x, y, pointerId);
+    if (drag) { drag.px = x; drag.py = y; drag.e.x = x; drag.e.y = y + drag.dy; }
+    updateCursor();
+    return;
+  }
+  // tower training
+  const t = towerAt(x, y);
+  if (t) { tryTrain(t); updateCursor(); return; }
+}
+
+function handleDown(pointerId) {
+  if (!pointer.inside) return;
+  const x = pointer.x, y = pointer.y;
+  if (mode === "title") {
+    for (const b of TITLE_BUTTONS) {
+      if (!inRect(x, y, b.rect)) continue;
+      if (b.id === "new") { startNewGame(); }
+      else if (b.id === "help") { sfx("train"); showHelp(); }
+      else if (b.id === "load") { loadSavedGame(); }
+      return;
+    }
+  } else if (mode === "help") {
+    if (inRect(x, y, HELP_BACK) || inRect(x, y, HELP_BACK2)) { sfx("train"); showTitle(); }
+  } else if (mode === "stagecard") {
+    beginPlay();
+  } else if (mode === "play") {
+    playDown(x, y, pointerId);
+  } else if (mode === "summary") {
+    if (!summaryReady()) { summarySnap(); return; }
+    if (inRect(x, y, SUMMARY_SAVE)) { summarySave(); return; }
+    if (inRect(x, y, SUMMARY_OK)) { summaryOK(); return; }
+  } else if (mode === "shop") {
+    const hit = shopHit(x, y);
+    if (hit) doShopAction(hit);
+  } else if (mode === "over") {
+    if (inRect(x, y, OVER_OK) && performance.now() - overAt > 300) { sfx("train"); showTitle(); }
+  }
+  updateCursor();
+}
+
+// ---- pointer events ----
+cv.addEventListener("pointerdown", ev => {
+  if (ev.pointerType === "mouse" && ev.button !== 0) return;
+  if (ev.pointerType !== "mouse" && activePointers.size > 0) return;
+  if (ev.cancelable) ev.preventDefault();
+  unlockAudio();
+  setPointFromEvent(ev);
+  activePointers.add(ev.pointerId);
+  try { cv.setPointerCapture(ev.pointerId); } catch {}
+  handleDown(ev.pointerId);
+  updateCursor();
+}, { passive: false });
+
+cv.addEventListener("pointermove", ev => {
+  const wasInside = pointer.inside;
+  setPointFromEvent(ev);
+  pointer.type = ev.pointerType;
+  if (drag && drag.pointerId === ev.pointerId && activePointers.has(ev.pointerId)) {
+    moveDragToPointer();
+  }
+  if (pointer.inside !== wasInside || drag) updateCursor();
+});
+
+function finishPointer(ev) {
+  if (!activePointers.has(ev.pointerId)) return;
+  activePointers.delete(ev.pointerId);
+  setPointFromEvent(ev);
+  if (drag && drag.pointerId === ev.pointerId) {
+    drag.px = clamp(pointer.x, 0, W);
+    drag.py = clamp(pointer.y, 0, H);
+    if (drag.e && drag.e.held) { drag.e.x = drag.px; drag.e.y = drag.py + drag.dy; }
+    endDrag();
+    updateCursor();
+  }
+  try { cv.releasePointerCapture(ev.pointerId); } catch {}
+}
+cv.addEventListener("pointerup", finishPointer);
+cv.addEventListener("pointercancel", finishPointer);
+
+cv.addEventListener("pointerleave", ev => {
+  if (activePointers.has(ev.pointerId)) return;
+  pointer.inside = false;
+  updateCursor();
+});
+
+cv.addEventListener("contextmenu", ev => {
+  ev.preventDefault();
+  if (mode === "play" && !paused && G.spellmode) { cancelSpell(); sfx("land"); updateCursor(); }
+});
+
+window.addEventListener("blur", () => {
+  if (drag) { moveDragToPointer(); endDrag(); }
+  activePointers.clear();
+  pointer.inside = false;
+  updateCursor();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && mode === "play" && !paused) togglePause(true);
+});
+
+// ---- keyboard ----
+window.addEventListener("keydown", ev => {
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const k = ev.key;
+  if (k === "m" || k === "M") { toggleSound(); return; }
+
+  if (mode === "title") {
+    if (k.length === 1) {
+      feedCheat(k);
+      if (mode === "title") updateCursor();
+      return;
+    }
+    if (k === "Enter") { ev.preventDefault(); startNewGame(); }
+    return;
+  }
+  if (mode === "help") {
+    if (k === "Escape" || k === "Enter" || k === "Backspace") {
+      ev.preventDefault(); sfx("train"); showTitle();
+    }
+    return;
+  }
+  if (mode === "stagecard") {
+    if (k === "Enter" || k === " ") { ev.preventDefault(); beginPlay(); }
+    return;
+  }
+  if (mode === "summary") {
+    if (k === "s" || k === "S") {
+      ev.preventDefault();
+      if (!summaryReady()) summarySnap(); else summarySave();
+      return;
+    }
+    if (k === "Enter" || k === " ") {
+      ev.preventDefault();
+      if (!summaryReady()) summarySnap(); else summaryOK();
+    }
+    return;
+  }
+  if (mode === "shop") {
+    if (k === "Enter") { ev.preventDefault(); shopOK(); }
+    return;
+  }
+  if (mode === "over") {
+    if ((k === "Enter" || k === " " || k === "Escape") && performance.now() - overAt > 300) {
+      ev.preventDefault(); sfx("train"); showTitle();
+    }
+    return;
+  }
+  if (mode === "play") {
+    if (k === "p" || k === "P") { ev.preventDefault(); togglePause(); return; }
+    if (k === "Escape") {
+      ev.preventDefault();
+      if (paused) { togglePause(false); return; }
+      if (drag) { dropDrag(); updateCursor(); return; }
+      if (G.spellmode) { cancelSpell(); updateCursor(); return; }
+      return;
+    }
+    if (paused) {
+      if (k === "Enter" || k === " ") { ev.preventDefault(); togglePause(false); }
+      return;
+    }
+    if (k === "1" || k === "2" || k === "3") {
+      ev.preventDefault();
+      const n = +k, info = SPELLS[n];
+      if (G.spellmode === n) { cancelSpell(); return; }
+      if (G.spellmode !== 0) { sfx("deny"); showToast("CANCEL CURRENT SPELL FIRST", C.dim, 70); return; }
+      if (G.wizards < info.need) {
+        sfx("deny");
+        showToast(`NEEDS ${info.need} WIZARD${info.need > 1 ? "S" : ""} (HAVE ${G.wizards})`, C.dim, 90);
+        return;
+      }
+      selectSpell(n);
+      return;
+    }
+    if (k === " ") { ev.preventDefault(); togglePause(); return; }
+    if (k === "Enter") {
+      if (G.spellmode) { cancelSpell(); updateCursor(); }
+      return;
+    }
+  }
+});
+
+// ---- main loop ----
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (mode === "play" && paused) {
+    last = now;
+    acc = 0;
+  } else {
+    let dt = now - last;
+    last = now;
+    if (!Number.isFinite(dt) || dt < 0) dt = 0;
+    if (dt > 250) dt = 250;
+    acc += dt;
+    let guard = 0;
+    while (acc >= TICK_MS && guard < 8) {
+      acc -= TICK_MS;
+      tick();
+      guard++;
+    }
+    if (acc > TICK_MS * 8) acc = 0;
+  }
+  draw();
+}
+
+// ---- boot ----
+soundOn = store.getRaw("arcade.castle.sound") !== "0";
+showTitle();
+requestAnimationFrame(frame);
+
+})();
+
+</script>
+</body>
+</html>
