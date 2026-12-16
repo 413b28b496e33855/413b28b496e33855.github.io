@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->14 days, 140 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->15 days, 150 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-16">
+  <h2><a href="#2026-12-16">2026-12-16</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/15/agm-micro-ag32-a-248-mhz-risc-v-mcu-with-cpld-programmable-logic-optional-8mb-psram/" rel="noopener noreferrer">AGM Micro AG32 pairs a 248 MHz RISC-V MCU with a 2K CPLD</a></h3>
+      <p class="src">CNX Software · 2026-12-15</p>
+      <p>AGM Micro's AG32 is a family of 32-bit RISC-V (RV32IMAFC) microcontrollers clocked at up to 248 MHz, each with an embedded 2K CPLD. The parts offer 128 KB of SRAM, 256 KB or 1 MB of flash, a 10/100 Ethernet MAC, USB full-speed OTG, CAN 2.0 and up to 78 I/Os. Two SKUs add 8 MB of PSRAM. Firmware tooling is a PlatformIO-based SDK on GitHub, with C samples for the RISC-V core and Verilog for the CPLD. CNX Software lists pricing from about $0.97 per unit in 1K quantities.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/15/engine-tuning-and-digital-dash-on-the-game-boy/" rel="noopener noreferrer">Game Boy turned into a digital dash and tuning tool for MegaSquirt engine controllers</a></h3>
+      <p class="src">Hackaday · 2026-12-15</p>
+      <p>The megaboy project by developer reynico turns a Game Boy into a dashboard and tuning tool for MegaSquirt fuel-injection controllers. The Game Boy link port is a synchronous shift register with no UART, and MegaSquirt uses RS-232 at up to 12 V, so a Raspberry Pi Pico bridge sits between them. The bridge includes a MAX3232, level shifters, a real-time clock and an SD card logger. The handheld software runs from a flash cart, shows RPM, temperature, boost and ignition advance, and lets tuning tables be edited on the device. The code is on GitHub.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/diffusersjs" rel="noopener noreferrer">Hugging Face releases Diffusers.js for local image, video and music generation in the browser</a></h3>
+      <p class="src">Hugging Face Blog · 2026-12-15</p>
+      <p>Hugging Face has released Diffusers.js, a JavaScript library that runs diffusion models locally in the browser on WebGPU kernels, with no server or API key. It supports eight model families, including Qwen-Image 2.1 and FLUX.3 Klein for images, Wan 2.1 for video and ACE-Step 1.5 for music. Models load directly from the Hub in published formats such as safetensors and GGUF, without conversion. The preview installs with <code>npm install @huggingface/diffusers@preview</code>. The post notes first runs download several gigabytes and the largest models need a high-end GPU.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/phonon-small" rel="noopener noreferrer">Gradium open-sources three Phonon text-to-speech models as small as 11.5 MB</a></h3>
+      <p class="src">Hugging Face Blog (Gradium) · 2026-12-15</p>
+      <p>Gradium has open-sourced three smaller English text-to-speech models in its Phonon line, with downloads down to 11.5 MB. Phonon 4.5M ships with nine built-in voices, while the 6.8M and 13M versions support custom cloned and generated voices. The company says users found the earlier 31M-parameter model too large for microcontrollers, wearables, toys and older phones. Gradium says the models run with no server and no network. It also describes a design partnership with FORVIA for fully in-vehicle voice.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/" rel="noopener noreferrer">SAP NetWeaver max-severity authentication flaw CVE-2026-120017 exploited in the wild</a></h3>
+      <p class="src">SecurityWeek · 2026-12-16</p>
+      <p>Onapsis reports that attackers have begun exploiting CVE-2026-120017, a max-severity missing-authentication flaw in SAP NetWeaver AS ABAP patched in November 2026. The bug is a missing signature check on SAML 2.0 responses, letting unauthenticated attackers forge responses and impersonate users, including privileged ones, if they know a username. Onapsis says it saw automated exploitation last week, with forged unsigned responses naming accounts such as SAP* and DDIC, but reports no successful logons. SAP advises applying the latest patches and not exposing SAML endpoints if SAML SSO is unused.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/cisa-urges-immediate-patching-of-onlyoffice-flaw-exploited-as-zero-day/" rel="noopener noreferrer">CISA flags OnlyOffice Workspace RCE CVE-2026-142119 exploited as a zero-day</a></h3>
+      <p class="src">SecurityWeek · 2026-12-16</p>
+      <p>CISA added CVE-2026-142119 (CVSS 9.8) in OnlyOffice Workspace to its Known Exploited Vulnerabilities list and set a December 18 patch deadline for federal agencies. The flaw is insufficient ViewState validation on the authentication page, allowing unauthenticated command execution on Linux deployments running on Mono. Barricade Cyber Solutions says it found the bug during an October intrusion and disclosed zero-day exploitation on December 10. OnlyOffice fixed it in version 12.9.0 on November 18, and Barricade urges exposed servers to upgrade and be checked for compromise.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/heimdallos-is-a-new-kubernetes-focused-linux-distro-forked-from-talos/" rel="noopener noreferrer">HeimdallOS launches as a community-governed fork of Talos Linux for Kubernetes</a></h3>
+      <p class="src">Linuxiac · 2026-12-15</p>
+      <p>HeimdallOS is a new immutable Linux distribution for Kubernetes forked from Talos Linux after Yardi acquired Sidero Labs in September 2026. Linuxiac reports the developers cite concerns over corporate control and proprietary ecosystem components such as Omni. Maintainers from one employer hold at most one-third of the votes, with no contributor license agreement and no commercial-only features. It stays compatible with the Talos API and <code>talosctl</code>, and external node discovery is disabled by default. New code uses Apache 2.0, while inherited Talos code stays MPL-2.0 for now.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/qemu-11-2-released-with-intel-apx-emulation-new-security-controls/" rel="noopener noreferrer">QEMU 11.2 adds Intel APX emulation and defines its security boundaries</a></h3>
+      <p class="src">Linuxiac · 2026-12-16</p>
+      <p>QEMU 11.2 can emulate Intel APX instructions in its Tiny Code Generator and adds AMD SEV debug-swap and secure TSC support. The release explicitly identifies the machine types, accelerators and devices that protect against untrusted guests, which affects CVE assignment, and adds an insecure-input option for <code>-compat</code>. Arm gains a Cortex-M85 model and separate <code>max-v8</code> and <code>max-v9</code> CPUs, while RISC-V adds the Milk-V Duo. It also fixes a 9p race condition, WebSocket vulnerabilities and a USB MTP use-after-free, and Rust integration remains experimental.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-hubble-reveals-darker-side-star.html" rel="noopener noreferrer">Hubble image shows evaporating gas globules in the Northern Coalsack Nebula</a></h3>
+      <p class="src">Phys.org (ESA/Hubble) · 2026-12-15</p>
+      <p>A new Hubble image shows a rarely seen star-forming site in the Northern Coalsack Nebula in Cygnus. An O-type star and a more massive B-type supergiant are wearing away the surrounding gas with winds and ultraviolet radiation. That radiation ionizes two dense dark globules so their hydrogen glows red and drifts away. Astronomers call such clumps free-floating evaporating gaseous globules, or frEGGs. ESA/Hubble says new stars are forming inside the clumps, and a Hubble program is studying two dozen of them.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap" rel="noopener noreferrer">Russia and Ukraine begin their largest prisoner swap, exchanging 500 each</a></h3>
+      <p class="src">NPR (AP) · 2026-12-16</p>
+      <p>Ukraine and Russia exchanged 500 prisoners of war each on Tuesday in Belarus's Homel region, the first stage of what is expected to be the largest such swap of the nearly five-year war. The exchange is expected to finish Wednesday, and a US official says envoys Steve Witkoff and Jared Kushner will travel to Belarus. Zelenskyy thanked the United States for its mediation. Kyiv authorities said a Russian strike on the capital killed five people a few hours after the exchange.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-15">
   <h2><a href="#2026-12-15">2026-12-15</a></h2>
   <ol>
