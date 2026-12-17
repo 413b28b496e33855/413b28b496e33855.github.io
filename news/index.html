@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->15 days, 150 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->16 days, 160 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-17">
+  <h2><a href="#2026-12-17">2026-12-17</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/17/astronav-nano-a-tiny-rp2350a-powered-open-source-flight-computer-for-model-rockets/" rel="noopener noreferrer">AstroNav Nano is a 16 x 13.6 mm RP2350A flight computer for model rockets</a></h3>
+      <p class="src">CNX Software · 2026-12-17</p>
+      <p>YoupSpace's AstroNav Nano is an open-source hardware flight computer and data logger for model rockets, built around a Raspberry Pi RP2350A, a TDK ICM-45686 IMU and a Bosch BMP581 barometer. CNX Software reports 4MB of flash, a single parachute deployment channel, two RGB status LEDs and GPIO pads with UART, I2C and PWM. It logs 20 samples per second as CSV and supports 1S or 2S LiPo batteries. The full flight-ready assembly with battery and 3D-printed holder weighs about 10 grams.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/15/sonocotta-hifi-esp32-input-board-analog-audio-input-home-assistant-sendspin/" rel="noopener noreferrer">Sonocotta HiFi-ESP32-Input streams analog audio into Home Assistant</a></h3>
+      <p class="src">CNX Software · 2026-12-15</p>
+      <p>The Sonocotta HiFi-ESP32-Input board captures analog audio from sources such as a turntable or CD player and streams it over the network as a Sendspin source for Home Assistant. It pairs a TI PCM1863 ADC with an ESP32-S3-WROOM-1U module and offers a 3.5 mm jack and two RCA inputs selectable from the Home Assistant device page. An optional W5500 Ethernet module is available. CNX Software notes that earlier Sonocotta boards only played network audio, and that schematics and the ESPHome driver are published on GitHub.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.marktechpost.com/2026/12/16/nvidia-nemotron-3-5-decision-open-8b-model/" rel="noopener noreferrer">NVIDIA releases Nemotron 3.5 Decision, an open 8B model that scores options instead of writing text</a></h3>
+      <p class="src">MarkTechPost · 2026-12-16</p>
+      <p>NVIDIA has released Nemotron 3.5 Decision, an open 8.49B-parameter dense model for AI agents. It reads evidence, a question and a list of options and returns a probability for each option without writing text. MarkTechPost reports it runs on one NVIDIA GPU, needing about 7.09 GB in NVFP4 on Blackwell or about 17 GB in BF16 on Ampere or newer. It scores 66 on the Artificial Analysis Decision Index, tied for first among open-weights decision models under 10B, and 95 on the When2Call tool-calling test.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.tngtech.com/en/about-us/news/new-model-inkling-2-mini-locally-on-a-single-gpu/" rel="noopener noreferrer">TNG packages Thinking Machines' Inkling 2 Mini as a 17.6 GB GGUF for one GPU</a></h3>
+      <p class="src">TNG Technology Consulting · 2026-12-15</p>
+      <p>TNG's AI research team has released Inkling-2-Mini-NVFP4-GGUF on Hugging Face, a GGUF repackaging of Thinking Machines Lab's Apache-2.0 Inkling 2 Mini for local inference with <code>llama.cpp</code>. The company says the 17.6 GB file suits a single Blackwell GPU with 24 GB of VRAM or more and keeps the original NVFP4 expert weights. TNG reports 125 tokens per second on an RTX 5090 and a successful 600,000-token context test at Q8. It says its benchmarks show quality comparable to the original model.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/" rel="noopener noreferrer">US Justice Department confirms breach of emergency notification system via NemesIIS IIS flaw</a></h3>
+      <p class="src">BleepingComputer · 2026-12-16</p>
+      <p>The US Justice Department is investigating a breach of its emergency communications system, reportedly carried out with an AI-powered attack framework exploiting the NemesIIS flaw (CVE-2026-142748) in Microsoft IIS. Gambit Security says it found the intrusion after the attackers exposed logs from the ARTEX pentesting tool, which indicate access to databases believed to hold employees' phone numbers and text communications. The DOJ told Reuters the affected legacy system was being decommissioned and has been taken offline. Microsoft patched the flaw on December 8, and SOCRadar reports exploitation at 96 organizations, mostly government entities.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Linux-Faster-Program-Loading" rel="noopener noreferrer">Researchers report 2.7x to 11x faster Linux program loading through linker, loader and kernel changes</a></h3>
+      <p class="src">Phoronix · 2026-12-17</p>
+      <p>Mold linker lead Rui Ueyama and University of Tokyo researcher Takahiro Shinagawa describe changes to how the linker, loader and kernel share work at program startup. Their prototype records which library defines each symbol, lets the kernel apply relocations when pages are first touched, and uses multiple threads for the rest. Twelve programs, including FFmpeg, Clang and LibreOffice, load 2.7x to 11x faster, with FFmpeg reaching main in 20 ms instead of 104 ms. The ELF extensions are compatible with unmodified Linux systems and, unlike prelinking, with ASLR.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/X.Org-Server-26.1" rel="noopener noreferrer">X.Org Server 26.1 released, the first major xorg-server version in five years</a></h3>
+      <p class="src">Phoronix · 2026-12-16</p>
+      <p>X.Org Server 26.1 has been released as the first major xorg-server version in five years, led by Alan Coopersmith. It moves fully to the Meson build system, retiring Autoconf/Automake, and drops byte-swapped client support as part of security hardening. New features include the DPMSInfoNotify event, a DRM platform for BSD, Xvfb support for multiple CRTCs and up to 13 mouse buttons, and default non-root log files under <code>$XDG_STATE_HOME/xorg</code>. It follows the XWayland 26.1 release.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-pristine-galaxy-insights-star-formation.html" rel="noopener noreferrer">Astronomers find UMP-DLA-1, the most chemically pristine early-universe galaxy yet observed</a></h3>
+      <p class="src">Phys.org (Max Planck Society) · 2026-12-16</p>
+      <p>A team led by Sarah Bosman and Frederick Davies of the Max Planck Institute for Astronomy reports the most pristine galaxy yet seen in the early universe, published in Nature. The galaxy, UMP-DLA-1, is seen about 1 billion years after the Big Bang, and its light took 12.6 billion years to arrive. Its heavy-element abundance is about 1/11,000 of the Sun's, leaving too little carbon and oxygen for efficient gas cooling. The team says this suggests conditions like those of first-star formation persisted there.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/" rel="noopener noreferrer">Reflected glint from Earth's oceans, seen by OSIRIS-APEX, tests a method for finding exoplanet oceans</a></h3>
+      <p class="src">NASA Science · 2026-12-16</p>
+      <p>NASA says scientists may be able to find extraterrestrial oceans by spotting sunlight reflected off liquid surfaces, and tested the idea by pointing the OSIRIS-APEX spacecraft at Earth. The data was gathered from about 10 million miles away as the spacecraft approached Earth for a gravity assist toward the asteroid Apophis. Project scientist Amy Simon said she was surprised by how clear the signal was, even though Earth filled about a percent of the field of view. The results were published on December 16, 2026 in Nature.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.bbc.com/news/articles/c6j9mkke711no" rel="noopener noreferrer">Two UN peacekeepers killed by Israeli artillery fire in southern Syria, Guterres says</a></h3>
+      <p class="src">BBC News · 2026-12-16</p>
+      <p>UN Secretary General Antonio Guterres says two Nepalese peacekeepers were killed and 12 others wounded when their position in the Golan Heights was struck by Israeli artillery near Mount Hermon. Israel's government says it apologised to Nepal, and its military described the strike as inadvertent. Syria's government called it a blatant attack and condemned it in the strongest terms. The peacekeepers belong to the UN Disengagement Observer Force, which has patrolled the buffer zone since 1974.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-16">
   <h2><a href="#2026-12-16">2026-12-16</a></h2>
   <ol>
