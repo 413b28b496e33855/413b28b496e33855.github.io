@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->16 days, 160 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->17 days, 170 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-18">
+  <h2><a href="#2026-12-18">2026-12-18</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/18/36-arduino-uno-uwb-shield-adds-indoor-positioning-to-the-uno-q-sbc/" rel="noopener noreferrer">Arduino UNO UWB Shield adds ultra-wideband indoor positioning to the UNO Q for $36</a></h3>
+      <p class="src">CNX Software · 2026-12-18</p>
+      <p>Arduino's UNO UWB shield plugs into the UNO Q through the standard UNO headers and uses a Truesense DCU150 module built on the NXP Trimension SR150 (IEEE 802.15.4z, 6.24-8.24 GHz, two-way ranging and UL-TDoA). It is supported by Arduino Zephyr core 1.1.0 or later and the <code>UnoQUWBShield</code> library. Real-time tracking of Arduino Stella tags needs at least four shields, and CNX Software puts a full five-board RTLS kit at roughly $700-$800. The shield itself costs about $36.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/17/odroid-r1-sbc-features-realtek-rtd1501-quad-core-cortex-a78-4k-multimedia-soc-up-to-4gb-lpddr5/" rel="noopener noreferrer">Hardkernel ODROID-R1 SBC pairs a Realtek RTD1501 Cortex-A78 SoC with LPDDR5, NVMe and 2.5GbE</a></h3>
+      <p class="src">CNX Software · 2026-12-17</p>
+      <p>The ODROID-R1 uses a Realtek RTD1501 with four Cortex-A78 cores at up to 2.0 GHz (2.3 GHz with overclock), a Mali-G310 GPU and a 4K VPU with AV1 decode. It has 2GB or 4GB of LPDDR5, an eMMC socket, an M.2 NVMe slot, HDMI 2.0, 2.5GbE, four USB ports and 40-pin and 14-pin GPIO headers. There is no microSD slot and no WiFi. The article reports about 3.1 W idle and 10.3 W under a stress test, and says the board should outperform Raspberry Pi 5 and Rockchip RK3588 boards in most workloads.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0" rel="noopener noreferrer">llama.cpp v1.2.0 adds a llama-server service mode, built-in MCP in Llama Chat and faster MoE caching</a></h3>
+      <p class="src">GitHub (ggml-org/llama.cpp) · 2026-12-16</p>
+      <p>The v1.2.0 release notes list a <code>llama-server</code> service mode with a <code>--service-sock</code> control endpoint and <code>llama service</code> commands. The MoE cache gains in-graph expert lookup, pipelined direct I/O reads and reuse of the prefill scratch space during decode. New model support includes Cohere Transcribe 2.0, NVIDIA Nemotron 3.5 Decision 8B and DSpark drafts for Spark 2.5. Llama Chat now has MCP as a built-in extension, and <code>ggml</code> is updated to v1.3.0.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/litert-community/qwen4-16gb-24gb-litertlm" rel="noopener noreferrer">Qwen4-35B-A3B gets 3.4-bit and 2.4-bit single-file builds for 24 GB and 16 GB laptops</a></h3>
+      <p class="src">Hugging Face Blog (LiteRT community) · 2026-12-15</p>
+      <p>The LiteRT-LM team added two smaller <code>.litertlm</code> variants of Qwen4-35B-A3B: Q3 (about 3.4 bits per weight) and Q2 (about 2.4 bits). The team says Q3 handles a full 256K context within 24 GB, while Q2 runs on a 16 GB Mac mini with a filled 128K context. It reports 92.1% on HumanEval for Q3 against 88.4% for the Day-0 build, and up to 10,092 tok/s prefill on an RTX 4090 for the Day-0 Q4 build. Each file bundles the weights, vision encoder, tokenizer and chat templates.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html" rel="noopener noreferrer">Critical FortiWeb auth-bypass CVE-2026-142383 exploited to plant admin backdoors</a></h3>
+      <p class="src">The Hacker News · 2026-12-17</p>
+      <p>CVE-2026-142383 (CVSS 9.8) is a path traversal flaw in the FortiWeb GUI that lets a remote unauthenticated attacker act as an administrator. Lava Security says exploitation began on December 15, with attackers creating backdoor admin accounts. In one case an intruder stole the device configuration, recovered stored passwords and signed in to an internal application within about two hours. Fixed versions include 8.0.6, 7.6.10, 7.4.14 and 7.2.13.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/systemd-263-released-with-its-first-rust-written-component/" rel="noopener noreferrer">systemd 263 ships its first Rust component, systemd-keyring-setup</a></h3>
+      <p class="src">Linuxiac · 2026-12-17</p>
+      <p>systemd 263 introduces <code>systemd-keyring-setup</code>, an experimental Rust service that loads X.509 certificates into the kernel's dm-verity, fs-verity and BPF keyrings during early boot. Rust remains an optional build dependency behind a Meson option and requires Rust 1.85 or newer. The release also lets <code>systemctl disable</code> turn off vendor-enabled services without touching <code>/usr</code>, adds a <code>Tags=</code> unit directive, and fixes a writable <code>/run</code> under <code>ProtectSystem=strict</code>.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://9to5linux.com/linux-mint-27-adrien-is-now-available-for-download-heres-whats-new" rel="noopener noreferrer">Linux Mint 27 "Adrien" released on Ubuntu 26.04 LTS with Cinnamon 6.8 and full Wayland support</a></h3>
+      <p class="src">9to5Linux · 2026-12-17</p>
+      <p>Linux Mint 27 is based on Ubuntu 26.04 LTS with Linux kernel 7.0 and comes in Cinnamon 6.8, Xfce 4.20 and MATE 1.28 editions. Cinnamon 6.8 adds full Wayland support and hibernation from the main menu. The release replaces Ubiquity with the Live Installer already used in LMDE and adds several new apps. It is a long-term support release maintained until 2031, and upgrades from 22.3 run through <code>mintupgrade</code>.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-unexpected-radio-nearest-planet-hosting.html" rel="noopener noreferrer">LOFAR detects an unexpected 45 MHz radio signal from nearby red dwarf GJ 725A</a></h3>
+      <p class="src">Phys.org (ASTRON) · 2026-12-16</p>
+      <p>Astronomers led by ASTRON report coherent, circularly polarized radio emission at 42-50 MHz from GJ 725A, a red dwarf 11.5 light-years away. The researchers say it is the lowest-frequency confirmed coherent radio emission from a stellar system beyond the Solar System, and attribute it to a maser in a Jupiter-like magnetic field. They say the cause is unresolved and could be a planet orbiting the star or a rare stellar burst. Follow-up observations with LOFAR 2.0 and NenuFAR are planned.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-ligo-virgo-kagra-gravitational.html" rel="noopener noreferrer">LIGO, Virgo and KAGRA release a catalog bringing gravitational-wave detections to 490</a></h3>
+      <p class="src">Phys.org (Caltech) · 2026-12-17</p>
+      <p>The LIGO-Virgo-KAGRA Collaboration released results from its latest observing run, adding 100 events, mostly black hole mergers, for a total of 490 detections. The catalog includes eight remnants of roughly 100 solar masses or more, which the collaboration says cannot form from the collapse of a single star. Two signals, GW250813 and GW250818, show negative effective spin, suggesting the merging black holes formed separately in dense regions such as star clusters. The papers have been submitted to The Astrophysical Journal Letters.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.theguardian.com/world/2026/dec/17/gaza-police-egypt-trump" rel="noopener noreferrer">Egypt to train a new civilian police force for Gaza under deal with Board of Peace</a></h3>
+      <p class="src">The Guardian (with Reuters) · 2026-12-17</p>
+      <p>The Board of Peace and the US-backed National Committee for the Administration of Gaza signed an agreement with Egypt to train a new civilian police force for Gaza, the board said on Thursday. Two Egyptian security sources told Reuters that Egypt is expected to train about 3,000 Palestinians, and no deployment date has been set. Hamas has demanded that the new administration keep Hamas-appointed public employees, including police officers, which has complicated the plan.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-17">
   <h2><a href="#2026-12-17">2026-12-17</a></h2>
   <ol>
