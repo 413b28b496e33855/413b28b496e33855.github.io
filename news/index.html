@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->17 days, 170 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->18 days, 180 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-19">
+  <h2><a href="#2026-12-19">2026-12-19</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/17/esp32-sdr-breaks-into-lte-just-beware-the-fcc/" rel="noopener noreferrer">ESP32-S3 shown working as an LTE modem in shielded-lab tests</a></h3>
+      <p class="src">Hackaday · 2026-12-17</p>
+      <p>Developer jonathan muller has built a functional LTE cellular modem on an ESP32-S3, building on recent work that uses the chip's radio as a software-defined radio. He says the hardest parts are the millisecond-exact timing LTE requires and frequency accuracy, since the onboard crystal is not stable enough and the modem syncs to the cell signal itself. Testing was done only in a shielded lab against test equipment, not a public cell tower, because LTE bands are tightly regulated. A SoftSIM based on <code>onomondo-uicc</code> provides DNS, UDP and TCP, though uplink takes about two seconds per packet.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/18/m5stamp-stamp-c6-a-tiny-esp32-c6-usb-c-iot-board-with-8mb-flash-up-to-18x-gpio-pins-battery-support/" rel="noopener noreferrer">M5Stack Stamp-C6 packs an ESP32-C6 with 8MB flash into an 18 x 17.6 mm board</a></h3>
+      <p class="src">CNX Software · 2026-12-18</p>
+      <p>M5Stack's Stamp-C6 is a USB-C board built on the ESP32-C6FH8, offering 2.4 GHz WiFi 6, Bluetooth 5.3 and 802.15.4 for Thread and Zigbee. It has 8MB of flash, two 7-pin headers, a 12-pin FPC connector with up to 8 GPIOs, an IPEX antenna connector and 3.7V battery support. CNX Software lists deep-sleep consumption of 13.25µA on battery power. A DIP variant adds a pre-soldered FPC connector and unpopulated headers.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/qwen4-harness-adapters" rel="noopener noreferrer">Qwen4-35B-A3B harness adapter cuts coding-agent token use at the same solve rate</a></h3>
+      <p class="src">Hugging Face Blog · 2026-12-18</p>
+      <p>Hugging Face researchers released a single LoRA adapter for Qwen4-35B-A3B aimed at agentic coding at low, high and xhigh reasoning effort. On SWE-bench Pro Hard, they say the adapter at <code>high</code> effort uses 21% fewer output tokens per solved attempt than the base model at <code>low</code>, with both reaching a 69.3% solve rate. Across effort levels the authors report an average accuracy change of -0.3 points and roughly 25% fewer output tokens. A model card with results is published on the Hugging Face hub.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/allenai/molmo3-vllm" rel="noopener noreferrer">Ai2 ports Molmo 3 pointing and segmentation heads to vLLM</a></h3>
+      <p class="src">Hugging Face Blog (Ai2) · 2026-12-17</p>
+      <p>Ai2 researcher Christopher Clark describes a vLLM plugin that adds support for the attention-based pointing and segmentation heads in the Molmo 3 vision-language model. Because vLLM is not designed for these kinds of architectural changes, the post says the port required several hacks to fit the components into its model pipeline. The author also discusses how inference-code infrastructure can shape AI model design. The plugin is published at <code>allenai/molmo3-vllm</code> on GitHub.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/" rel="noopener noreferrer">Redis discloses breach of development infrastructure and theft of customer backups</a></h3>
+      <p class="src">BleepingComputer · 2026-12-17</p>
+      <p>Redis says attackers accessed its development and release infrastructure starting December 13, then used compromised GitHub tokens to add malicious workflows to repositories, including nine public ones. The company says the attacker retrieved 8.4 MB of backup data from 26 entry-level customer databases. StepSecurity reports that two workflows targeted a build environment holding the private signing key for Redis's APT repository, and Redis has replaced that key. Redis says it has found no tampering with packages or container images so far and advises users who installed or updated after December 14 to follow its incident guidance.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html" rel="noopener noreferrer">Acronis Backup plugin for cPanel: two more privilege-escalation flaws exploited</a></h3>
+      <p class="src">The Hacker News · 2026-12-18</p>
+      <p>Acronis says attackers have used two more flaws in its Backup plugin for cPanel &amp; WHM in limited, targeted attacks. CVE-2026-152070 is an improper-authorization bug and CVE-2026-152079 is an OS command injection, both rated 8.8 and requiring local low-privileged access. Build <code>1.9.3.1039</code> fixes them; users on the newer 1.9.4 branch are told to downgrade to 1.9.3 until a fix ships. Acronis advises checking protection plans for unexpected pre- or post-commands and replacing the plugin's API client credentials if compromise is suspected.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/immich-4-0-self-hosted-photo-manager-adds-passkeys-hdr-previews/" rel="noopener noreferrer">Immich 4.0 adds passkeys, HDR previews and a Rust-based library scanner</a></h3>
+      <p class="src">Linuxiac · 2026-12-18</p>
+      <p>The self-hosted photo manager Immich has reached version 4.0, adding passkey sign-in, HDR previews for Ultra HDR JPEG and RAW sources, and Apprise integration for more than 200 notification services. Its developers measured up to a 14-fold speedup when rescanning unchanged external libraries with a new Rust file scanner. PostgreSQL 19 becomes the default database, with an optional migration image for Docker Compose installs. The release has breaking changes, including the end of support for version 2 mobile clients, so Linuxiac advises reading the migration guide first.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://blog.rust-lang.org/2026/12/18/crates-io-api-crate-versions/" rel="noopener noreferrer">crates.io will paginate crate version lists and trim default API responses from 2027-02-01</a></h3>
+      <p class="src">Rust Blog · 2026-12-18</p>
+      <p>The crates.io team says that on 2027-02-01 <code>GET /api/v1/crates/{name}</code> will stop returning versions, keywords and categories by default, and the <code>/versions</code> endpoint will return only 10 versions per page unless <code>per_page</code> is set. The team warns that clients ignoring <code>meta.next_page</code> will silently miss versions. It points to the sparse index, which has no rate limits, as the first option for version lists, and says <code>cargo</code> is unaffected. The stated reason is load: the crate endpoint handles about 62 million requests per week and responses for some crates run to several megabytes.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-closes-in-on-worldlet-in-motion" rel="noopener noreferrer">ESA's Hera begins close-up survey of the Didymos and Dimorphos asteroids</a></h3>
+      <p class="src">ESA · 2026-12-17</p>
+      <p>ESA says its Hera planetary-defence spacecraft has entered a detailed characterisation phase, flying 13 to 25 km from the Didymos system and returning its most detailed images yet. Didymos, about 730 m across, rotates every 2.2 hours, and ESA says material appears to be flowing toward a ridge around its equator. Hera cannot orbit in the usual sense because of the low gravity and instead follows hyperbolic arcs at about 12 cm/s. In January it is due to deploy two shoebox-sized CubeSats to fly closer.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.theguardian.com/world/2026/dec/18/india-coal-mine-blast-explosion-dozens-killed-toxic-gases-rescue-mission" rel="noopener noreferrer">India coalmine blast death toll reaches 42 as rescuers battle toxic gases</a></h3>
+      <p class="src">The Guardian · 2026-12-18</p>
+      <p>Rescuers on the sixth day of operations at the Chinakuri No. 3 underground coalmine in eastern India face carbon monoxide, methane and the risk of further explosions, according to Indian authorities. The explosion has killed 42 people, and about 60 contract workers were reported missing after it. Officials say reaching the far end of the mine could take up to five more days. Three employees of the operator, Innovative Mining Projects, have been arrested, and the coal minister says safety across all mines will be scrutinised.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-18">
   <h2><a href="#2026-12-18">2026-12-18</a></h2>
   <ol>
