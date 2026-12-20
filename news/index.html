@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->18 days, 180 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->19 days, 190 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-20">
+  <h2><a href="#2026-12-20">2026-12-20</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/18/spotpear-rpi-cm0-to-pi3b-a-raspberry-pi-cm0-based-sbc-in-raspberry-pi-3b-form-factor/" rel="noopener noreferrer">SpotPear puts a Raspberry Pi Compute Module Zero on a Pi 3B-format board</a></h3>
+      <p class="src">CNX Software · 2026-12-18</p>
+      <p>SpotPear's RPi CM0 to PI3B is a single-board computer in the Raspberry Pi 3B/3B+ form factor built around the Compute Module Zero, which uses the same RP3A0 system-in-package as the Pi Zero 2 W. It has 512MB of LPDDR2 RAM, four USB 2.0 ports, full-size HDMI, 10/100 Ethernet, a microSD slot, MIPI CSI and DSI connectors and a 40-pin GPIO header. Most connectors sit in the same positions as on the original 3B. The board is powered over micro USB at 5V.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/19/lilygo-t-can485-c5-an-esp32-c5-board-with-can-bus-rs485-ethernet-digital-and-analog-inputs/" rel="noopener noreferrer">LILYGO T-CAN485 C5 adds CAN bus, RS485 and Ethernet to an ESP32-C5</a></h3>
+      <p class="src">CNX Software · 2026-12-19</p>
+      <p>LILYGO's T-CAN485 C5 uses an ESP32-C5-WROOM-1U module with dual-band WiFi 6, BLE and 802.15.4, plus CAN bus and RS485 RJ45 jacks and W5500 Ethernet. It also has a microSD slot, a 0-10V analog input, a 3.3-24V digital input and a QWIIC connector, and runs from 7-24V DC. The article says the wiki and GitHub repository only provide <code>ESP-IDF</code> code samples, even though Arduino IDE is listed as supported. It is priced around $27 to $31.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2" rel="noopener noreferrer">IBM's Granite Switch 4.1.2 retrains its Decision adapter and adds an MCP server of agent helpers</a></h3>
+      <p class="src">Hugging Face (IBM Granite) · 2026-12-17</p>
+      <p>IBM says Granite Switch 4.1.2 retrains the Decision adapter for Granite 4.1 8B and 30B, lifting the Jev Decision Index score from 53.8 to 67.6 for the 30B LoRA and from 48.2 to 64.4 for the 8B LoRA. The release also adds an MCP server offering query clarification, answerability checks, hallucination detection and citation generation to any tool-calling agent. IBM reports that its internal AskIBM agent, using the adapter, asked a clarifying question in 67 of 78 ambiguous conversations versus 31 without it.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/smolswarm" rel="noopener noreferrer">Hugging Face releases SmolSwarm, an open recipe for training small models to work in agent swarms</a></h3>
+      <p class="src">Hugging Face · 2026-12-17</p>
+      <p>Hugging Face fine-tuned Qwen3.5-9B on examples of its own successful multi-agent collaborations and released the result as SmolSwarm-9B along with the recipe. The authors report that four post-trained agents reach accuracy comparable to sixteen base-model agents while using substantially fewer tokens. They also say fine-tuning on individual solutions improves solo accuracy but lowers team performance. Early reinforcement-learning experiments are described as preliminary.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/" rel="noopener noreferrer">Barracuda patches Email Security Gateway zero-day CVE-2026-151754 exploited in attacks</a></h3>
+      <p class="src">BleepingComputer · 2026-12-18</p>
+      <p>Barracuda released firmware 9.4.0.033 and patch BNSF-40690 for CVE-2026-151754, an unauthenticated command-injection flaw in the Email Security Gateway reported by Mandiant. The company says it has seen exploitation of a limited number of appliances, with attackers gaining root access, installing persistent malware and removing logs. Barracuda notes that patching does not remove changes an attacker already made, and says versions 9.1.x and earlier get no patch. Admins who cannot patch are advised to restrict web interface access to trusted networks.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/" rel="noopener noreferrer">CISA flags critical PingAM flaw CVE-2026-133146 as exploited in the wild</a></h3>
+      <p class="src">SecurityWeek · 2026-12-18</p>
+      <p>CISA added CVE-2026-133146, a CVSS 9.5 improper-validation flaw in Ping Identity's PingAM, to its Known Exploited Vulnerabilities catalog. It affects default, unhardened self-hosted installs where self-service registration is exposed in the top-level realm, and lets an attacker register a username matching a reserved identity to gain temporary elevated access. SecurityWeek reports that no fixed release has been publicly confirmed because the vendor advisory requires a support login. Federal agencies were given a December 20 deadline.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/gitea-28-5-self-hosted-git-platform-fixes-22-security-vulnerabilities/" rel="noopener noreferrer">Gitea 28.5 fixes 22 security vulnerabilities, including a command execution flaw</a></h3>
+      <p class="src">Linuxiac · 2026-12-19</p>
+      <p>Gitea 28.5.0 patches 22 vulnerabilities, and the developers urge all users to upgrade. They include CVE-2026-72504, which could let a regular user run commands with the privileges of the Gitea system account, and CVE-2026-78035, which let anyone download Terraform state files of public users and organizations without signing in. Other fixes cover private-repository copying through migration, 2FA code reuse and several denial-of-service bugs, some triggerable by a single unauthenticated request.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://esa.int/articles/about-us/directorates/science/webb/evidence-stacks-up-webb-details-some-of-first-stars-to-form" rel="noopener noreferrer">Webb finds evidence of massive Population III stars in the pristine galaxy Hebe</a></h3>
+      <p class="src">ESA · 2026-12-18</p>
+      <p>ESA reports that the James Webb Space Telescope observed Hebe, a galaxy that existed when the Universe was 440 million years old, and found it likely contains a large fraction of Population III stars made only of hydrogen and helium. Researchers say the stars may average more than 100 times the Sun's mass. They also identified two star clusters that appear to be at least 50% Population III stars, which supports the theory that the first stars formed in clusters. The findings are described in three papers.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-stacks-starship-megarocket-ahead-of-flight-16-double-catch-mission-photos" rel="noopener noreferrer">SpaceX stacks Starship for Flight 16, which aims to catch both booster and ship</a></h3>
+      <p class="src">Space.com · 2026-12-19</p>
+      <p>Space.com reports that SpaceX stacked the 408-foot Starship at Starbase Pad 2 on December 19 ahead of a launch window opening at 4 p.m. EST on December 20. The plan is to catch the Super Heavy booster with the tower arms about 6.5 minutes after liftoff. The ship is to deploy 24 Starlink V3 satellites and return for its own catch about 22.5 hours later. SpaceX has never caught both stages on the same mission, so Flight 16 could be the first.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.bbc.com/news/articles/ck1wrwzzd1vxo" rel="noopener noreferrer">Romania says Russia launched drone attacks on three cargo ships in its Black Sea waters</a></h3>
+      <p class="src">BBC News · 2026-12-19</p>
+      <p>Romanian President Nicusor Dan said flight paths leave no doubt that the drones that hit three cargo ships on Friday were launched from Crimea. The Turkish captain of the most damaged ship is reportedly missing at sea. The BBC says 18 commercial ships have been struck in the region recently, and Russia denies targeting merchant shipping. The EU's Antonio Costa condemned the attacks, and a Romanian F-16 shot down a drone over the Black Sea on Saturday, according to the defence ministry.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-19">
   <h2><a href="#2026-12-19">2026-12-19</a></h2>
   <ol>
