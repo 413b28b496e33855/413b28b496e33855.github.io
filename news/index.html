@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->20 days, 200 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->21 days, 210 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-22">
+  <h2><a href="#2026-12-22">2026-12-22</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/20/color-e-ink-pokemon-gotta-dither-em-all" rel="noopener noreferrer">ESP32-C3 e-ink card shows a random Pokémon when shaken, with six-color dithered art</a></h3>
+      <p class="src">Hackaday · 2026-12-20</p>
+      <p>A maker going by Zeroshot built an electronic Pokémon trading card inside a case that mimics graded-card holders. A custom board connects an ESP32-C3 to a color e-ink driver, a microSD card and an accelerometer, using all of the chip's GPIO pins. The microcontroller sleeps until the accelerometer interrupt fires on a shake, then picks a card at random weighted by rarity. A cooldown protects the display, and a script dithers card art down to the display's six colors.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://blog.arduino.cc/2026/12/21/bringing-enterprise-grade-hardware-security-to-the-workbench-a-qa-with-pascal-urien/" rel="noopener noreferrer">Open-source library turns Arduino and ESP32 boards into small hardware security modules</a></h3>
+      <p class="src">Arduino Blog · 2026-12-21</p>
+      <p>In a Q&amp;A on the Arduino blog, researcher Pascal Urien describes his open-source SCLIB-ARDUINO library, which lets Arduino boards talk to ISO 7816 smartcards and Java Card secure elements. The approach turns ordinary microcontrollers into compact personal network HSMs and TLS 1.3 security servers, including the matchbox-sized ESP32-based LeMonolith. Urien explains how secure elements resist physical and fault-injection attacks and what it took to adapt smartcard timing for Arduino hardware.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://huggingface.co/blog/LiquidAI/lfm3-dflash2" rel="noopener noreferrer">Liquid AI releases drafters that speed up LFM3 on-device decoding by up to 4.5x</a></h3>
+      <p class="src">Hugging Face blog (Liquid AI) · 2026-12-21</p>
+      <p>Liquid AI released DFlash2 speculative-decoding drafters for its LFM3-1.7B and LFM3-VL-2B models, tuned for 4-bit versions. The company says LFM3-1.7B reaches 1,353 tokens per second on an Apple M5 Max (3.4x faster) and 178 tokens per second on a Samsung Galaxy S26 Ultra (4.5x faster). It says output matches the target model alone. Each drafter has 338.8M parameters, and the drafters are on Hugging Face, with DSpark variants for weaker chips such as Apple's M4.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/" rel="noopener noreferrer">Apple patches MobileBackup zero-day exploited in targeted iPhone attacks</a></h3>
+      <p class="src">BleepingComputer · 2026-12-22</p>
+      <p>Apple fixed CVE-2026-145459, an SQL injection flaw in the MobileBackup framework reported by Maddie Stone of OpenAI and Bill Marczak of The Citizen Lab. Apple says it may have been exploited in an extremely sophisticated attack against specific targeted individuals, and that a crafted SQLite database can lead to arbitrary code execution. The fix restricts the folders where databases are processed during backup. It ships in iOS 27.3.1 and iPadOS 27.3.1 for iPhone 11 and later and many recent iPads.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/" rel="noopener noreferrer">Ivanti takes all ITSM cloud environments offline after AI-assisted cyberattack</a></h3>
+      <p class="src">BleepingComputer · 2026-12-22</p>
+      <p>Ivanti suspended all IT Service Management cloud environments on December 21 after an attack first detected on Thursday in its Washington data center region spread to other environments around December 20. Ivanti reports suspicious logins from Hong Kong and Singapore and says the attackers used AI tools such as the ARTEX framework to abuse legitimate ITSM functionality. The company says only a handful of customers' data may be affected and that the incident is isolated from its other products. It advises customers to suspend Anonymous User functionality and has published indicators of compromise.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Linux-7.4-Released" rel="noopener noreferrer">Linux 7.4 released as final kernel of 2026, with AMD HDMI 2.1 on by default</a></h3>
+      <p class="src">Phoronix · 2026-12-20</p>
+      <p>Phoronix reports that the Linux 7.4 stable kernel is out as the last kernel release of 2026. It enables AMDGPU HDMI 2.1 support by default, adds AMD PerfOpt performance gains for APUs and brings initial Apple M4 and A18 Pro support that is not yet usable beyond a console. It also adds a device tree for the Steam VR headset and more Snapdragon X2 laptop device trees. Phoronix cites a comparison of LTS kernels from 5.10 to 7.4 showing a 24% geometric-mean improvement at 83% of the CPU power.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Linux-Faster-Writes-Cheap-Flash" rel="noopener noreferrer">Linux 7.5 speeds up writes to cheap FAT32 USB flash drives by 2-3x</a></h3>
+      <p class="src">Phoronix · 2026-12-21</p>
+      <p>A patch merged for Linux 7.5 speeds up writes to cheap USB 3.0 drives formatted FAT32 and mounted with the <code>flush</code> option, which is the UDisks default. Phoronix explains that the FAT driver did not set <code>I_SYNC</code> during writeback, so the close path and the background flusher could write the same inode at once. The patch authors report a 3 GiB copy rising from 6.8-9.1 MB/s to 17.2-18.0 MB/s on one PNY stick. They say higher-end drives see no change, and the patch was written with LLM help.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-flight-16-super-heavy-catch-starlink-satellites" rel="noopener noreferrer">SpaceX catches first Version 3 Super Heavy booster on Starship Flight 16</a></h3>
+      <p class="src">Space.com · 2026-12-21</p>
+      <p>Starship Flight 16 lifted off from Starbase on December 21 at 4:13 p.m. EST, a day later than planned after an attempt on December 20 was called off over a fuel leak in ground systems. Space.com reports the Super Heavy booster returned to its launch mount and was caught, the first catch of the advanced Version 3 booster. It was SpaceX's first Super Heavy catch since Flight 8 in March 2025. The Ship 43 upper stage was to stay in low Earth orbit until its own return attempt on December 22.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.space.com/space-exploration/international-space-station/nasa-working-to-fix-faulty-cooling-unit-on-the-international-space-station" rel="noopener noreferrer">NASA troubleshoots failed cooling loop on the International Space Station</a></h3>
+      <p class="src">Space.com · 2026-12-22</p>
+      <p>One of the station's two external cooling loops, Loop B, shut down unexpectedly on December 21 at about 9:30 a.m. EST, according to a NASA update cited by Space.com. NASA says the crew is safe and Loop A is operating normally. Controllers powered down non-essential equipment, and the crew reconfigured jumper cables to shift cooling loads. Teams traced the fault to a pump that has not restarted, and NASA says one or more spacewalks to install a spare pump are possible.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://bbc.co.uk/news/articles/ckq66r34m9z0o" rel="noopener noreferrer">US Congress passes AI chip export restrictions after Nvidia smuggling scandal</a></h3>
+      <p class="src">BBC News · 2026-12-21</p>
+      <p>The BBC reports that the US Congress passed legislation restricting overseas sales of the most advanced American AI chips and requiring firms to track products to prevent smuggling. The House voted 331-0 on Monday, a day after the Senate passed it unanimously, a margin the BBC calls veto-proof. The Match Act also puts restrictions on older chipmaking machines and their servicing, and ASML says it could further disrupt global chip supply chains. China and the European Union have criticised the measure, and Beijing has warned of countermeasures.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-21">
   <h2><a href="#2026-12-21">2026-12-21</a></h2>
   <ol>
