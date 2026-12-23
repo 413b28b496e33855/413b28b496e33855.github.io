@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->21 days, 210 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->22 days, 220 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-23">
+  <h2><a href="#2026-12-23">2026-12-23</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/23/feathers31d-an-esp32-s31-board-in-adafruit-feather-form-factor/" rel="noopener noreferrer">FeatherS31[D] brings the ESP32-S31 to the Adafruit Feather form factor</a></h3>
+      <p class="src">CNX Software · 2026-12-23</p>
+      <p>UnexpectedMaker's FeatherS31[D] is an ESP32-S31 development board in the Adafruit Feather format, with a 320 MHz RISC-V CPU, 16MB PSRAM, 16MB flash, Wi-Fi 6, Bluetooth 5.4 and an 802.15.4 radio for Thread, Zigbee and Matter. It has a USB-C port, two STEMMA QT connectors and LiPo charging, and ships with CircuitPython. CNX Software says it is the only S31 board so far that is compatible with FeatherWing add-ons. UnexpectedMaker lists it at $27 and says production has started.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/22/when-2-cores-are-faster-than-4-llm-decoding-on-raspberry-pi-5/" rel="noopener noreferrer">Why two cores can beat four for LLM decoding on a Raspberry Pi 5</a></h3>
+      <p class="src">CNX Software · 2026-12-22</p>
+      <p>Manu Nicholas Jacob used his open-source <code>llama-roofline</code> tool to benchmark Qwen2.5 models on a Raspberry Pi 5 2GB. Decode, which produces one token at a time, is limited by memory bandwidth, so two threads outperformed three or four: the 1.5B Q4 model reached 12.43 tok/s with two threads against 9.91 with four. Prompt processing (prefill) still sped up with more cores, reaching 326.5 tok/s on the 0.5B Q4 model with four. The tool installs with <code>pip install llama-roofline</code>.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://maccus.fr/en/local-llm-leaderboard-muse-glimmer-qwen4/" rel="noopener noreferrer">Hugging Face launches a Local LLM Leaderboard that scores the quantized files people download</a></h3>
+      <p class="src">MACCUS · 2026-12-23</p>
+      <p>Hugging Face's OpenEvals team announced a leaderboard that scores about 60 runs of open models as coding and terminal agents, using the exact files people download, mostly GGUF served with llama.cpp. MACCUS reports that a 3-bit, 11 GB build of Muse Glimmer 1.5 needs 15.6 GB of GPU memory and scores 69.0, against 62.5 for the best Qwen4 entry. The article notes the margins of error overlap and each task was run only once.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" rel="noopener noreferrer">ServiceNow AI Platform zero-day CVE-2026-138442 exploited in attacks</a></h3>
+      <p class="src">BleepingComputer · 2026-12-23</p>
+      <p>ServiceNow warned customers to patch CVE-2026-138442, a critical sandbox escape in its AI Platform that could let unauthenticated attackers run arbitrary code on unpatched instances. The company says it detected limited exploitation before remediation and notified affected customers directly. CISA added the flaw to its Known Exploited Vulnerabilities catalog on Tuesday and ordered federal agencies to secure their systems by Friday. ServiceNow says hosted instances are already updated, while self-hosted customers must apply the patch themselves.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/" rel="noopener noreferrer">Yazio breach exposed data of about 26.5 million users</a></h3>
+      <p class="src">SecurityWeek · 2026-12-22</p>
+      <p>Yazio GmbH, maker of a calorie-tracking app, notified users after attackers used compromised technical credentials to reach an internal analytics environment on November 15-16. Exposed data includes names, email addresses, dates of birth, nutrition and fitness profile details, and subscription and invoice information. The company says passwords, full card numbers and bank account numbers were not affected. A German data protection commissioner reportedly put the number of affected users at roughly 26.5 million, a figure Yazio has not stated publicly.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/linux-7-3-officially-confirmed-as-the-2026-lts-kernel/" rel="noopener noreferrer">Linux 7.3 confirmed as the 2026 long-term support kernel</a></h3>
+      <p class="src">Linuxiac · 2026-12-22</p>
+      <p>Greg Kroah-Hartman has designated Linux 7.3, released on October 18, 2026, as this year's LTS kernel, with support currently scheduled through October 2028. Linuxiac calls the pick unusual, since the last release of the year is traditionally chosen. Five branches are now under long-term maintenance: 7.3, 6.18, 6.12, 6.6 and 6.1. Kroah-Hartman and Sasha Levin will maintain the 7.3 branch.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Google-VROOOM-Vulkan" rel="noopener noreferrer">Google open-sources VROOOM, a CPU-based Vulkan driver written in Rust</a></h3>
+      <p class="src">Phoronix · 2026-12-22</p>
+      <p>Phoronix reports that Google has open-sourced VROOOM (Vulkan Rust Out-of-Order Machine), a CPU-based Vulkan driver for Android and Linux that is not based on Mesa. It targets x86_64 with AVX2 and ARM64 with NEON, and aims at Vulkan 1.4 with SPIR-V code generation. A public design document describes its goals, and the developers say they are working toward full Khronos Vulkan CTS conformance.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-anatomy-decode-responses-individual-retinal.html" rel="noopener noreferrer">Researchers classify individual cone cells in the living human eye without adaptive optics</a></h3>
+      <p class="src">Phys.org · 2026-12-21</p>
+      <p>Researchers at ICTER, part of the Polish Academy of Sciences, recorded how single retinal cones respond to a half-second pulse of red light. They combined optical coherence tomography with computational correction and AI, avoiding adaptive-optics hardware. L and M cones were distinguished in all three healthy volunteers and S cones in one. In one volunteer, 96-97% of cones classified across repeat scans received the same label. The work appears in the Journal of Physics: Photonics.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/" rel="noopener noreferrer">Voyager 1 is returning science data again after a month-long outage</a></h3>
+      <p class="src">NASA Science · 2026-12-22</p>
+      <p>NASA says Voyager 1 stopped sending science and engineering data on November 14, and the team commanded science transmission on December 17. The first data reached the Deep Space Network on December 19, along with memory readouts from two of its three onboard computers. Engineers will analyze the readouts over the coming week. A fix for a clock mismatch in the command subsystem is planned for the first weeks of 2027, according to mission manager Kareem Badaruddin.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/russia-ukraine-war-kyiv-missiles-attack-16ed459d78e231239a6012df8f8ef2d6" rel="noopener noreferrer">Russian missile barrages kill 10 in Ukraine on eve of Christmas ceasefire</a></h3>
+      <p class="src">AP · 2026-12-23</p>
+      <p>Ukrainian authorities say Russian ballistic missiles struck cities across Ukraine, killing 10 people and injuring dozens. Seven died in Zaporizhzhia, including a mother and her 11- and 13-year-old daughters, and two died in Kyiv, where 20 were wounded and power was cut across much of the capital. A woman was also killed earlier in the Dnipropetrovsk region. The attacks came on the eve of a U.S.-mediated Christmas ceasefire.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-22">
   <h2><a href="#2026-12-22">2026-12-22</a></h2>
   <ol>
