@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>glance — 0c0 arcade</title>
-<meta name="description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. 60 levels: the flash gets shorter and decoys, shapes and lures pile on. Modeled on the Useful Field of View training from the ACTIVE trial.">
+<meta name="description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. 60 levels: the flash shrinks every level, down to 3 ms, while decoys, shapes and lures pile on. Modeled on the Useful Field of View training from the ACTIVE trial.">
 <!-- meta:begin -->
 <link rel="canonical" href="https://0c0.us/arcade/glance/">
 <meta property="og:site_name" content="0c0">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://0c0.us/arcade/glance/">
 <meta property="og:title" content="glance — 0c0 arcade">
-<meta property="og:description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. 60 levels: the flash gets shorter and decoys, shapes and lures pile on. Modeled on the Useful Field of View training from the ACTIVE trial.">
+<meta property="og:description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. 60 levels: the flash shrinks every level, down to 3 ms, while decoys, shapes and lures pile on. Modeled on the Useful Field of View training from the ACTIVE trial.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
@@ -75,6 +75,7 @@
       <dl class="stat box">
         <dt>level</dt><dd id="sLv">1/60</dd>
         <dt>flash</dt><dd id="sMs">—</dd>
+        <dt title="refresh rate · frames shown · brightness of the flash">screen</dt><dd id="sScr" style="white-space:nowrap">—</dd>
         <dt>lives</dt><dd id="sLives">♥♥♥</dd>
         <dt>this</dt><dd id="sThis">—</dd>
         <dt>best</dt><dd id="sBest">—</dd>
@@ -96,28 +97,42 @@
 // Speed-of-processing task modeled on the Useful Field of View (UFOV) training used in ACTIVE:
 // central identification + peripheral localization, later with distractors, then a backward mask.
 // 60 levels in 6 tiers. Each tier adds something (decoys, more shapes, more spots, lures, smaller
-// shapes) and the flash gets shorter level by level. Clear a level with 4 of 5 right; 3 lives.
-// Flash length is counted in display frames using the measured refresh interval, so 60 Hz and
-// 120 Hz screens show the same duration; level times are snapped to whole 60 Hz frames.
-const S = 420, R = 150, LEVELS = 60, PER = 5, NEED = 4, LIVES = 3, KEY = "arcade.glance.level";
+// shapes); the flash shrinks ~7% every level, 200 ms at level 1 to 3 ms at level 60, never resetting.
+// Clear a level with 4 of 5 right; 3 lives.
+// Flash length is counted in display frames using the measured refresh interval (60/120/144/240 Hz).
+// Below one frame the screen can't show a shorter flash, so the flash stays one frame and its contrast
+// drops by eff/frame in linear light: Bloch's law (light x time trade off below ~50 ms) makes
+// that the same signal as a shorter flash. On a 240 Hz screen it's real time down to ~4 ms.
+const MS0 = 200, MS1 = 3, S = 420, R = 150, LEVELS = 60, PER = 5, NEED = 4, LIVES = 3, KEY = "arcade.glance.level";
 const TIERS = [ // levels, center shapes, ring spots, decoy rings (0/1/2), filled lures, shape size, flash ms first→last, what's new
-  { a: 1,  b: 10, shapes: 2, spokes: 8,  decoy: 0, lures: 0, size: 18, ms: [400, 100], news: "" },
-  { a: 11, b: 20, shapes: 2, spokes: 8,  decoy: 1, lures: 0, size: 18, ms: [300, 67],  news: "decoy rings" },
-  { a: 21, b: 30, shapes: 3, spokes: 8,  decoy: 2, lures: 0, size: 18, ms: [267, 50],  news: "a third shape + more decoys" },
-  { a: 31, b: 40, shapes: 3, spokes: 12, decoy: 2, lures: 0, size: 18, ms: [217, 50],  news: "12 spots on the ring" },
-  { a: 41, b: 50, shapes: 4, spokes: 16, decoy: 2, lures: 3, size: 18, ms: [183, 33],  news: "16 spots, a fourth shape, grey lure dots" },
-  { a: 51, b: 60, shapes: 4, spokes: 16, decoy: 2, lures: 5, size: 12, ms: [133, 17],  news: "small shapes, more lures, flashes down to one frame" },
+  { a: 1,  b: 10, shapes: 2, spokes: 8,  decoy: 0, lures: 0, size: 18, news: "" },
+  { a: 11, b: 20, shapes: 2, spokes: 8,  decoy: 1, lures: 0, size: 18, news: "decoy rings" },
+  { a: 21, b: 30, shapes: 3, spokes: 8,  decoy: 2, lures: 0, size: 18, news: "a third shape + more decoys" },
+  { a: 31, b: 40, shapes: 3, spokes: 12, decoy: 2, lures: 0, size: 18, news: "12 spots on the ring" },
+  { a: 41, b: 50, shapes: 4, spokes: 16, decoy: 2, lures: 3, size: 18, news: "16 spots, a fourth shape, grey lure dots" },
+  { a: 51, b: 60, shapes: 4, spokes: 16, decoy: 2, lures: 5, size: 12, news: "small shapes, more lures" },
 ];
 function cfg(L) {
   const t = TIERS.find(t => L >= t.a && L <= t.b) || TIERS[TIERS.length - 1], k = (L - t.a) / (t.b - t.a);
-  const raw = t.ms[0] * Math.pow(t.ms[1] / t.ms[0], k), f = Math.max(1, Math.round(raw * 60 / 1000));
-  return Object.assign({}, t, { L, tier: TIERS.indexOf(t) + 1, ms: Math.round(f * 1000 / 60) });
+  const ms = MS0 * Math.pow(MS1 / MS0, (L - 1) / (LEVELS - 1));
+  return Object.assign({}, t, { L, tier: TIERS.indexOf(t) + 1, ms });
 }
 const $ = id => document.getElementById(id), ov = $("ov"), cv = $("cv"), x = cv.getContext("2d"), board = $("board");
 let C = {}, dpr = 1, frameMs = 1000 / 60, raf = 0, timer = 0;
 let st = fresh(1);
 function fresh(L) { return { L, lives: LIVES, right: 0, wrong: 0, marks: [], hist: [], phase: "idle", cur: null, ok: false, intro: true, started: false }; }
 
+// under 50 ms (inside Bloch's critical duration) round frames up and dim to the exact effective time
+function plan(ms) { if (ms >= 50) return { frames: Math.max(1, Math.round(ms / frameMs)), alpha: 1 };
+  const f = Math.ceil(ms / frameMs - 1e-6), a = ms / (f * frameMs); return { frames: f, alpha: a > .97 ? 1 : a }; }
+const sub = ms => { const p = plan(ms); return p.frames === 1 && p.alpha < 1; };
+const fmt = ms => (ms < 10 ? ms.toFixed(1) : Math.round(ms)) + " ms";
+// mix two css colors in linear light (canvas alpha blends in sRGB, which would get the contrast wrong)
+const pc = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+function rgb(c) { pc.clearRect(0, 0, 1, 1); pc.fillStyle = c; pc.fillRect(0, 0, 1, 1); return [...pc.getImageData(0, 0, 1, 1).data].slice(0, 3); }
+const lin = v => (v /= 255) <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+const enc = v => Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055));
+function mix(bg, fg, a) { if (a >= 1) return fg; const b = rgb(bg), f = rgb(fg); return "rgb(" + b.map((v, i) => enc(lin(v) + a * (lin(f[i]) - lin(v)))).join(",") + ")"; }
 function colors() { const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   C = { bg: v("--bg"), panel: v("--panel"), line: v("--line"), fg: v("--fg"), dim: v("--dim"), acc: v("--accent"), warn: v("--warn") }; }
 
@@ -154,7 +169,8 @@ function pickDistinct(n, k, not) { const a = []; for (let i = 0; i < n; i++) if 
 function next() {
   const c = cfg(st.L), spoke = Math.random() * c.spokes | 0;
   st.cur = { c, shape: Math.random() * c.shapes | 0, spoke, lures: pickDistinct(c.spokes, c.lures, spoke), pick: null };
-  st.flashFrames = Math.max(1, Math.round(c.ms / frameMs)); st.frames = 0;
+  const pl = plan(c.ms); st.flashFrames = pl.frames; st.alpha = pl.alpha; st.frames = 0;
+  st.fc = { fg: mix(C.panel, C.fg, pl.alpha), dim: mix(C.panel, C.dim, pl.alpha), acc: mix(C.panel, C.acc, pl.alpha) };
   const wait = st.intro ? 1700 : 600;
   st.phase = "fix"; draw(); hud();
   timer = setTimeout(() => { st.intro = false; st.phase = "flash"; run(); }, wait);
@@ -193,8 +209,8 @@ function finish(r) {
   st.phase = "done";
   const won = r === "won", b = best();
   $("ovT").textContent = won ? "all 60 cleared" : "level " + st.L;
-  $("ovM").innerHTML = won ? "every level, down to a one-frame flash. that's the limit of the screen."
-    : "out of lives on level " + st.L + " (" + cfg(st.L).ms + " ms flash).<br>best: level " + b;
+  $("ovM").innerHTML = won ? "every level, down to a " + fmt(MS1) + " flash."
+    : "out of lives on level " + st.L + " (" + fmt(cfg(st.L).ms) + " flash).<br>best: level " + b;
   menu(); ov.hidden = false; hud(); draw();
 }
 function menu() {
@@ -215,14 +231,16 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) inter
 function hud() {
   const c = cfg(st.L);
   $("sLv").textContent = st.L + "/" + LEVELS;
-  $("sMs").textContent = st.started ? c.ms + " ms" : "—";
+  $("sMs").textContent = st.started ? fmt(c.ms) : "—";
+  const pl = plan(c.ms), hz = Math.round(1000 / frameMs);
+  $("sScr").textContent = hz + "Hz " + pl.frames + "f" + (pl.alpha < 1 ? " " + Math.round(pl.alpha * 100) + "%" : "");
   $("sLives").textContent = "♥".repeat(Math.max(0, st.lives)) + "·".repeat(LIVES - Math.max(0, st.lives));
   $("sThis").textContent = st.started ? st.marks.map(o => o ? "✓" : "✗").join("") + "○".repeat(Math.max(0, PER - st.marks.length)) : "—";
   const b = best(); $("sBest").textContent = b ? "level " + b : "—";
   const sp = $("spark"), w = sp.clientWidth, h = 48; if (!w) return;
   const g = sp.getContext("2d"); sp.width = w * dpr; sp.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const pts = st.hist.slice(-60), n = Math.max(40, pts.length);
-  const X = i => 2 + i / n * (w - 4), Y = v => 4 + (1 - Math.log(v / 16) / Math.log(400 / 16)) * (h - 8);
+  const X = i => 2 + i / n * (w - 4), Y = v => 4 + (1 - Math.log(v / MS1) / Math.log(MS0 / MS1)) * (h - 8);
   g.strokeStyle = C.line; g.beginPath(); g.moveTo(0, h - .5); g.lineTo(w, h - .5); g.stroke();
   g.strokeStyle = C.acc; g.lineWidth = 1.5; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(i), Y(p.ms)) : g.moveTo(X(i), Y(p.ms))); g.stroke();
   g.fillStyle = C.warn; pts.forEach((p, i) => { if (!p.ok) g.fillRect(X(i) - 1.5, Y(p.ms) - 1.5, 3, 3); });
@@ -247,20 +265,21 @@ function draw() {
   const ph = st.phase, c = st.cur, g = c && c.c;
   if (ph === "fix") {
     x.strokeStyle = C.dim; x.lineWidth = 1.5; x.beginPath(); x.moveTo(S/2-8, S/2); x.lineTo(S/2+8, S/2); x.moveTo(S/2, S/2-8); x.lineTo(S/2, S/2+8); x.stroke();
-    if (st.intro) { label("level " + st.L, S / 2 - 44, C.fg); label(g.ms + " ms", S / 2 + 40);
-      if (g.L === g.a && g.news) label("new: " + g.news, S / 2 + 62, C.acc); }
+    if (st.intro) { label("level " + st.L, S / 2 - 44, C.fg); label(fmt(g.ms), S / 2 + 40);
+      if (g.L === g.a && g.news) label("new: " + g.news, S / 2 + 62, C.acc);
+      else if (sub(g.ms) && (g.L === 1 || !sub(cfg(g.L - 1).ms))) { label("new: shorter than one frame of your screen,", S / 2 + 62, C.acc); label("so the flash dims instead (same light)", S / 2 + 80, C.acc); } }
   }
-  if (ph === "flash") {
-    x.fillStyle = C.fg; shape(c.shape, S / 2, S / 2, g.size, true);
+  if (ph === "flash") { const F = st.fc;
+    x.fillStyle = F.fg; shape(c.shape, S / 2, S / 2, g.size, true);
     if (g.decoy >= 1) {
-      x.strokeStyle = C.dim; x.lineWidth = 2;
+      x.strokeStyle = F.dim; x.lineWidth = 2;
       for (let i = 0; i < g.spokes; i++) if (i !== c.spoke && !c.lures.includes(i)) { const [a, b] = spokeXY(i, g.spokes); ring(a, b, 9); }
       if (g.decoy >= 2) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2;
         ring(S/2 + Math.cos(a) * (R - 60), S/2 + Math.sin(a) * (R - 60), 7);
         ring(S/2 + Math.cos(a + Math.PI/16) * (R + 42), S/2 + Math.sin(a + Math.PI/16) * (R + 42), 7); }
     }
-    x.fillStyle = C.dim; c.lures.forEach(i => { const [a, b] = spokeXY(i, g.spokes); x.beginPath(); x.arc(a, b, 9, 0, Math.PI * 2); x.fill(); });
-    const [a, b] = spokeXY(c.spoke, g.spokes); x.fillStyle = C.acc; x.beginPath(); x.arc(a, b, 10, 0, Math.PI * 2); x.fill();
+    x.fillStyle = F.dim; c.lures.forEach(i => { const [a, b] = spokeXY(i, g.spokes); x.beginPath(); x.arc(a, b, 9, 0, Math.PI * 2); x.fill(); });
+    const [a, b] = spokeXY(c.spoke, g.spokes); x.fillStyle = F.acc; x.beginPath(); x.arc(a, b, 10, 0, Math.PI * 2); x.fill();
   }
   if (ph === "mask") {
     x.strokeStyle = C.dim; x.lineWidth = 1.5; x.globalAlpha = .7;
@@ -312,7 +331,7 @@ ov.addEventListener("click", e => { const b = e.target.closest("[data-from]"); s
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { colors(); draw(); hud(); });
 addEventListener("resize", resize);
 colors(); menu(); resize();
-window.__glance = { get st() { return st; }, get frameMs() { return frameMs; }, cfg, score, newGame, answer, pickShape, pickSpoke, checkpoint, draw, LEVELS };
+window.__glance = { get st() { return st; }, get frameMs() { return frameMs; }, set frameMs(v) { frameMs = v; }, plan, mix, cfg, score, newGame, answer, pickShape, pickSpoke, checkpoint, draw, LEVELS };
 })();
 </script>
 </body>
