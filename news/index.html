@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->22 days, 220 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->23 days, 230 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-24">
+  <h2><a href="#2026-12-24">2026-12-24</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/23/waveshare-esp32-p4-wifi6-db-board-gains-dual-band-wifi-6-ships-with-optional-touch-display-camera-and-speaker/" rel="noopener noreferrer">Waveshare ESP32-P4-WIFI6-DB pairs an ESP32-P4 with an ESP32-C5 for dual-band WiFi 6</a></h3>
+      <p class="src">CNX Software · 2026-12-23</p>
+      <p>Waveshare's ESP32-P4-WIFI6-DB replaces the ESP32-C6 module of the earlier board with an ESP32-C5 module, adding dual-band WiFi 6, Bluetooth 5.0 LE and 802.15.4 (Zigbee/Thread). The board carries an ESP32-P4X RISC-V microcontroller with 32MB of PSRAM, 32MB of NOR flash, a microSD slot, a built-in microphone and MIPI DSI and CSI connectors. Waveshare targets HMI, edge AI and voice AI uses and offers eight variants, with Arduino IDE and ESP-IDF support. CNX Software lists prices from $26.99 to $83.99 on the Waveshare store.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/24/beagley-ai-ti-am67a-sbc-gains-thames-open-source-npu-driver/" rel="noopener noreferrer">Open-source Thames NPU driver brings the BeagleY-AI's 4 TOPS accelerator to Mesa and Linux</a></h3>
+      <p class="src">CNX Software · 2026-12-24</p>
+      <p>Developer Tomeu Vizoso's Thames project adds a fully open-source NPU stack for the 4 TOPS accelerator in the Texas Instruments AM67A, the chip in the BeagleY-AI board. It consists of a Mesa userspace driver, a Linux kernel driver and firmware. The first model, SSDLite MobileDet, runs at 15.8 ms per inference on one DSP core, and only signed 8-bit quantized additions and convolutions are supported so far. Vizoso says he reverse-engineered the C7x instruction set to avoid the proprietary compiler. None of the three parts is merged upstream yet, though upstreaming is in progress.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://ailerondaily.com/nvidia-releases-dory2-0-4b-an-open-weight-model-that-reruns-its-own-layers-up-to-four-times-to-trade-computing-power-for-accuracy/" rel="noopener noreferrer">Nvidia releases Dory2.0 4B, an open-weight model that reruns its own layers up to four times</a></h3>
+      <p class="src">Aileron Daily · 2026-12-23</p>
+      <p>Nvidia released Nemotron-Labs Dory2.0 4B on December 22. The 4-billion-parameter model reuses one shared block of layers one to four times per token, so its size stays fixed while compute per request is adjustable. Nvidia says going from one loop to four raises AIME25 from 74.8 to 94.6 and SWE-bench Verified from 47.1 to 65.5, in single runs on its own test setup. Weights come in BF16, NVFP4 and GGUF with a 256K context. Support in vLLM is still under review, so a separate development branch is needed for now.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://lmstudio.ai/blog/bionic-ios" rel="noopener noreferrer">LM Studio launches Bionic for iOS to control desktop agent sessions and chat with local models</a></h3>
+      <p class="src">LM Studio · 2026-12-22</p>
+      <p>LM Studio's team announced Bionic for iOS, available on iPhone and iPad. It works as a standalone chat app for cloud models, local models hosted through LM Studio, or Apple on-device models. In Remote mode it starts and continues agent sessions on linked computers over LM Link, an end-to-end encrypted transport built with Tailscale. Users can inspect file diffs, approve tool calls and get notifications when a run finishes. Dictation can run on the device with Parakeet, Cohere Transcribe 2 or Apple Speech.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" rel="noopener noreferrer">W3C breached through critical Nu HTML Checker flaw; maintainers ship fix in 26.12.22</a></h3>
+      <p class="src">The Hacker News · 2026-12-22</p>
+      <p>The W3C says an attacker entered its network through the public HTML validator and copied hashed account passwords, after 32 hours inside. The bug is in the open-source Nu HTML Checker (GHSA-h42g-x9f9-rgvr, CVSS 9.8, no CVE) and allows unauthenticated command execution on servers running it as a web service. The maintainers fixed it in version 26.12.22 and advise operators to rotate credentials the checker's user can read. W3C reset every account password and says it found no evidence yet that the stolen data was misused.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" rel="noopener noreferrer">CISA adds exploited Quantum CatDV and Movable Type flaws to its KEV catalog</a></h3>
+      <p class="src">The Hacker News · 2026-12-24</p>
+      <p>CISA added four actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog on December 23. Two affect Quantum CatDV Server: CVE-2026-156441 (CVSS 9.1) lets an unauthenticated attacker create administrator accounts, and CVE-2026-156442 is an SQL injection. Quantum says both were exploited as zero-days at a customer running CatDV Server 10.8.0, where attackers used the reporting feature to write files to the server. The other two affect Six Apart Movable Type: an OS command injection in <code>mt-wizard.cgi</code> (CVE-2026-125615) and a Data API information leak (CVE-2026-144980).</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/GNU-Coreutils-9.13" rel="noopener noreferrer">GNU Coreutils 9.13 speeds up cut, wc, tee and cat</a></h3>
+      <p class="src">Phoronix · 2026-12-23</p>
+      <p>GNU Coreutils 9.13 was released on December 23 with several performance improvements, according to Phoronix. <code>cat</code> on small files now avoids large kernel allocations, <code>cut -c</code> is said to be 10x faster on UTF-8 input, and <code>tee</code> gains up to 1.6x throughput. <code>wc -m</code> is 14x faster on ASCII input and 7x faster on UTF-8. The release also adds <code>timeout -q</code>, lets <code>stty -g</code> save and restore speeds, and supports multi-call invocation syntax.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Linux-7.5-SoC" rel="noopener noreferrer">Linux 7.5 SoC merge drops most ARM32 board files and adds Apple M4/M5 and Qualcomm Maili</a></h3>
+      <p class="src">Phoronix · 2026-12-23</p>
+      <p>Phoronix reports that the Linux 7.5 SoC tree merge is about 50% larger than the one for 7.4 and removes 54k lines of old ARM code. Most remaining pre-Device-Tree ARM32 board files are gone, as is support for No-MMU and ARM1136r2 platforms, following the declaration of Linux 7.3 as the 2026 LTS kernel. New SoC support includes initial Apple M4 Pro, M4 Max and M5 targets, which only boot to a console for now. Also added are the Rockchip RK3506, Qualcomm Kuno and Maili and the Allwinner A733.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-asteroid-samples-earth-mercury-outer.html" rel="noopener noreferrer">Asteroid samples suggest half of Earth's mercury came from the outer solar system</a></h3>
+      <p class="src">Phys.org · 2026-12-22</p>
+      <p>A study in Nature compared mercury isotopes in samples from the asteroids Ryugu and Bennu with those in meteorites. The measurements separate inner and outer solar system material. Simulations that match Earth's estimated mercury abundance and mantle isotope composition suggest the outer solar system supplied roughly half of Earth's mercury, despite making up only about 9% of its mass. The researchers note that mercury vaporizes easily, which makes it hard to know how much a meteorite originally held.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/pakistan-funeral-bombing-northwest-85b9b651ac246fdf24edbb4fc076f188" rel="noopener noreferrer">Suicide bomber kills 27 at a funeral in northwestern Pakistan</a></h3>
+      <p class="src">Associated Press · 2026-12-24</p>
+      <p>At least 27 people were killed and about 20 wounded, several critically, when a suicide bomber detonated an explosive vest at a funeral in northwestern Pakistan on Thursday, AP reports. No group claimed responsibility. The Pakistani Taliban (TTP) denied involvement and said its targets were security forces. AP notes that attacks on funerals are rare, though violence in Pakistan has surged in recent years and much of it is blamed on the TTP, which Pakistan says Afghanistan's Taliban government shelters.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-23">
   <h2><a href="#2026-12-23">2026-12-23</a></h2>
   <ol>
