@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>glance — 0c0 arcade</title>
-<meta name="description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. The flash gets shorter as you improve. Modeled on the Useful Field of View training from the ACTIVE trial.">
+<meta name="description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. 60 levels: the flash gets shorter and decoys, shapes and lures pile on. Modeled on the Useful Field of View training from the ACTIVE trial.">
 <!-- meta:begin -->
 <link rel="canonical" href="https://0c0.us/arcade/glance/">
 <meta property="og:site_name" content="0c0">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://0c0.us/arcade/glance/">
 <meta property="og:title" content="glance — 0c0 arcade">
-<meta property="og:description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. The flash gets shorter as you improve. Modeled on the Useful Field of View training from the ACTIVE trial.">
+<meta property="og:description" content="A speed-of-processing game: a shape flashes in the center while a dot flashes on a ring. Name the shape, tap where the dot was. 60 levels: the flash gets shorter and decoys, shapes and lures pile on. Modeled on the Useful Field of View training from the ACTIVE trial.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)">
@@ -24,6 +24,8 @@
 <style>
   .board canvas { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   #spark { display:block; width:100%; height:48px; }
+  #ovS button { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: .35rem .8rem; margin: .6rem .2rem .3rem; cursor: pointer; }
+  #ovS button:hover { border-color: var(--accent); color: var(--accent); }
   .cite { color: var(--dim); font-size: .8rem; margin-top: 1.5rem; max-width: 44rem; }
   .cite a { color: var(--dim); border-bottom: 1px solid var(--line); }
   .cite a:hover { color: var(--accent); border-bottom-color: var(--accent); }
@@ -65,22 +67,23 @@
       <canvas id="cv" aria-label="game board"></canvas>
       <div class="overlay" id="ov">
         <div class="big" id="ovT">glance</div>
-        <div id="ovM">a shape flashes in the center while a dot flashes on the ring.<br>name the shape, then tap where the dot was.</div>
-        <div class="small" id="ovS">click, tap or press space to start · 40 flashes · about 4 min</div>
+        <div id="ovM">a shape flashes in the center while a dot flashes on the ring.<br>name the shape, then tap where the dot was.<br>4 of 5 right clears a level · 3 lives</div>
+        <div class="small" id="ovS">click, tap or press space to start · 60 levels</div>
       </div>
     </div>
     <aside class="side">
       <dl class="stat box">
+        <dt>level</dt><dd id="sLv">1/60</dd>
         <dt>flash</dt><dd id="sMs">—</dd>
-        <dt>trial</dt><dd id="sN">0/40</dd>
-        <dt>stage</dt><dd id="sStage">1</dd>
+        <dt>lives</dt><dd id="sLives">♥♥♥</dd>
+        <dt>this</dt><dd id="sThis">—</dd>
         <dt>best</dt><dd id="sBest">—</dd>
       </dl>
       <div class="box sparkBox"><h2>flash length</h2><canvas id="spark"></canvas></div>
       <div class="keys">
-        <kbd>1</kbd> / <kbd>2</kbd> or click: shape<br>
+        <kbd>1</kbd>–<kbd>4</kbd> or click: shape<br>
         click the ring: where the dot was<br>
-        <kbd>space</kbd> start · shorter flash = better
+        <kbd>space</kbd> start · <kbd>c</kbd> from checkpoint
       </div>
     </aside>
   </div>
@@ -92,13 +95,28 @@
 "use strict";
 // Speed-of-processing task modeled on the Useful Field of View (UFOV) training used in ACTIVE:
 // central identification + peripheral localization, later with distractors, then a backward mask.
-// Flash length follows a 2-down/1-up staircase (converges near 71% correct); the score is the mean
-// of the last 6 reversals. Flash length is counted in display frames, using the measured refresh
-// interval, so 60 Hz and 120 Hz screens show the same duration.
-const S = 420, TRIALS = 40, R = 150, MIN_MS = 17, MAX_MS = 500, START_MS = 300, KEY = "arcade.glance.best";
+// 60 levels in 6 tiers. Each tier adds something (decoys, more shapes, more spots, lures, smaller
+// shapes) and the flash gets shorter level by level. Clear a level with 4 of 5 right; 3 lives.
+// Flash length is counted in display frames using the measured refresh interval, so 60 Hz and
+// 120 Hz screens show the same duration; level times are snapped to whole 60 Hz frames.
+const S = 420, R = 150, LEVELS = 60, PER = 5, NEED = 4, LIVES = 3, KEY = "arcade.glance.level";
+const TIERS = [ // levels, center shapes, ring spots, decoy rings (0/1/2), filled lures, shape size, flash ms first→last, what's new
+  { a: 1,  b: 10, shapes: 2, spokes: 8,  decoy: 0, lures: 0, size: 18, ms: [400, 100], news: "" },
+  { a: 11, b: 20, shapes: 2, spokes: 8,  decoy: 1, lures: 0, size: 18, ms: [300, 67],  news: "decoy rings" },
+  { a: 21, b: 30, shapes: 3, spokes: 8,  decoy: 2, lures: 0, size: 18, ms: [267, 50],  news: "a third shape + more decoys" },
+  { a: 31, b: 40, shapes: 3, spokes: 12, decoy: 2, lures: 0, size: 18, ms: [217, 50],  news: "12 spots on the ring" },
+  { a: 41, b: 50, shapes: 4, spokes: 16, decoy: 2, lures: 3, size: 18, ms: [183, 33],  news: "16 spots, a fourth shape, grey lure dots" },
+  { a: 51, b: 60, shapes: 4, spokes: 16, decoy: 2, lures: 5, size: 12, ms: [133, 17],  news: "small shapes, more lures, flashes down to one frame" },
+];
+function cfg(L) {
+  const t = TIERS.find(t => L >= t.a && L <= t.b) || TIERS[TIERS.length - 1], k = (L - t.a) / (t.b - t.a);
+  const raw = t.ms[0] * Math.pow(t.ms[1] / t.ms[0], k), f = Math.max(1, Math.round(raw * 60 / 1000));
+  return Object.assign({}, t, { L, tier: TIERS.indexOf(t) + 1, ms: Math.round(f * 1000 / 60) });
+}
 const $ = id => document.getElementById(id), ov = $("ov"), cv = $("cv"), x = cv.getContext("2d"), board = $("board");
 let C = {}, dpr = 1, frameMs = 1000 / 60, raf = 0, timer = 0;
-let st = { ms: START_MS, trial: 0, streak: 0, hist: [], reversals: [], lastDir: 0, phase: "idle", cur: null, ok: false };
+let st = fresh(1);
+function fresh(L) { return { L, lives: LIVES, right: 0, wrong: 0, marks: [], hist: [], phase: "idle", cur: null, ok: false, intro: true, started: false }; }
 
 function colors() { const v = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   C = { bg: v("--bg"), panel: v("--panel"), line: v("--line"), fg: v("--fg"), dim: v("--dim"), acc: v("--accent"), warn: v("--warn") }; }
@@ -122,20 +140,24 @@ function resize() {
   draw(); hud();
 }
 
-const best = () => +localStorage.getItem(KEY) || 0;
-const stage = ms => ms > 160 ? 1 : ms > 80 ? 2 : 3;   // 1: target only, 2: + 7 decoy rings, 3: + 32 decoys on two more rings
+const best = () => Math.min(LEVELS, +localStorage.getItem(KEY) || 0);
+const checkpoint = () => Math.floor((Math.max(1, best()) - 1) / 10) * 10 + 1;   // first level of the best tier reached
+function saveBest() { if (st.L > best()) try { localStorage.setItem(KEY, st.L); } catch {} }
 
-function newGame() {
+function newGame(from = 1) {
   clearTimeout(timer); cancelAnimationFrame(raf);
-  st = { ms: START_MS, trial: 0, streak: 0, hist: [], reversals: [], lastDir: 0, phase: "idle", cur: null, ok: false };
+  st = fresh(Math.max(1, Math.min(LEVELS, from | 0))); st.started = true; saveBest();
   ov.hidden = true; hud(); next();
 }
+function pickDistinct(n, k, not) { const a = []; for (let i = 0; i < n; i++) if (i !== not) a.push(i);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, k); }
 function next() {
-  if (st.trial >= TRIALS) return finish();
-  st.cur = { shape: Math.random() * 2 | 0, spoke: Math.random() * 8 | 0, stage: stage(st.ms), pick: null };
-  st.flashFrames = Math.max(1, Math.round(st.ms / frameMs)); st.frames = 0;
-  st.phase = "fix"; draw();
-  timer = setTimeout(() => { st.phase = "flash"; run(); }, 600);
+  const c = cfg(st.L), spoke = Math.random() * c.spokes | 0;
+  st.cur = { c, shape: Math.random() * c.shapes | 0, spoke, lures: pickDistinct(c.spokes, c.lures, spoke), pick: null };
+  st.flashFrames = Math.max(1, Math.round(c.ms / frameMs)); st.frames = 0;
+  const wait = st.intro ? 1700 : 600;
+  st.phase = "fix"; draw(); hud();
+  timer = setTimeout(() => { st.intro = false; st.phase = "flash"; run(); }, wait);
 }
 function run() {
   cancelAnimationFrame(raf);
@@ -146,30 +168,39 @@ function run() {
     draw(); raf = requestAnimationFrame(f);
   });
 }
-function answer(ok) {
-  st.trial++; st.hist.push({ ms: st.ms, ok });
-  let dir = 0;
-  if (ok) { if (++st.streak >= 2) { st.streak = 0; dir = -1; } } else { st.streak = 0; dir = 1; }
-  if (dir) {
-    if (st.lastDir && dir !== st.lastDir) st.reversals.push(st.ms);
-    st.lastDir = dir;
-    st.ms = Math.round(Math.min(MAX_MS, Math.max(MIN_MS, dir < 0 ? st.ms * 0.85 : st.ms / 0.85)));
+// level bookkeeping, no timers (the audit drives this directly): returns "", "pass", "fail", "over" or "won"
+function score(ok) {
+  st.hist.push({ L: st.L, ms: cfg(st.L).ms, ok }); st.marks.push(ok);
+  ok ? st.right++ : st.wrong++;
+  if (st.right >= NEED) {
+    if (st.L >= LEVELS) return "won";
+    if (st.L % 10 === 0) st.lives = Math.min(LIVES, st.lives + 1);   // clearing a tier gives a life back
+    st.L++; saveBest(); st.right = st.wrong = 0; st.marks = []; st.intro = true; return "pass";
   }
-  st.phase = "feedback"; st.ok = ok; draw(); hud();
-  timer = setTimeout(next, ok ? 450 : 900);
+  if (st.wrong > PER - NEED) {
+    st.lives--; st.right = st.wrong = 0; st.marks = []; st.intro = true;
+    return st.lives <= 0 ? "over" : "fail";
+  }
+  return "";
 }
-function threshold() {
-  const r = st.reversals.slice(-6);
-  return Math.round(r.length >= 2 ? r.reduce((a, b) => a + b, 0) / r.length : st.ms);
+function answer(ok) {
+  const r = score(ok);
+  st.phase = "feedback"; st.ok = ok; st.result = r; draw(); hud();
+  if (r === "over" || r === "won") return timer = setTimeout(() => finish(r), 1100);
+  timer = setTimeout(next, r ? 1300 : ok ? 450 : 900);
 }
-function finish() {
+function finish(r) {
   st.phase = "done";
-  const t = threshold(), b = best(), nb = !b || t < b;
-  if (nb) localStorage.setItem(KEY, t);
-  $("ovT").textContent = t + " ms";
-  $("ovM").innerHTML = "your threshold: the flash length where you get about 70% right." + (nb ? "<br>new best" : "<br>best " + b + " ms");
-  $("ovS").textContent = "click or press space to go again";
-  ov.hidden = false; hud(); draw();
+  const won = r === "won", b = best();
+  $("ovT").textContent = won ? "all 60 cleared" : "level " + st.L;
+  $("ovM").innerHTML = won ? "every level, down to a one-frame flash. that's the limit of the screen."
+    : "out of lives on level " + st.L + " (" + cfg(st.L).ms + " ms flash).<br>best: level " + b;
+  menu(); ov.hidden = false; hud(); draw();
+}
+function menu() {
+  const cp = checkpoint();
+  $("ovS").innerHTML = '<button data-from="1">level 1</button>' + (cp > 1 ? ' <button data-from="' + cp + '">level ' + cp + '</button>' : "")
+    + '<br>space = level 1' + (cp > 1 ? " · c = level " + cp : "") + " · " + LEVELS + " levels";
 }
 // leaving the tab mid-trial voids that trial and restarts it, so a hidden flash never counts
 function interrupt() {
@@ -182,41 +213,54 @@ addEventListener("blur", interrupt);
 document.addEventListener("visibilitychange", () => { if (document.hidden) interrupt(); });
 
 function hud() {
-  $("sMs").textContent = st.phase === "idle" && !st.trial ? "—" : st.ms + " ms";
-  $("sN").textContent = st.trial + "/" + TRIALS; $("sStage").textContent = stage(st.ms);
-  const b = best(); $("sBest").textContent = b ? b + " ms" : "—";
+  const c = cfg(st.L);
+  $("sLv").textContent = st.L + "/" + LEVELS;
+  $("sMs").textContent = st.started ? c.ms + " ms" : "—";
+  $("sLives").textContent = "♥".repeat(Math.max(0, st.lives)) + "·".repeat(LIVES - Math.max(0, st.lives));
+  $("sThis").textContent = st.started ? st.marks.map(o => o ? "✓" : "✗").join("") + "○".repeat(Math.max(0, PER - st.marks.length)) : "—";
+  const b = best(); $("sBest").textContent = b ? "level " + b : "—";
   const sp = $("spark"), w = sp.clientWidth, h = 48; if (!w) return;
-  const c = sp.getContext("2d"); sp.width = w * dpr; sp.height = h * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const X = i => 2 + i / TRIALS * (w - 4), Y = v => 4 + (1 - Math.log(v / MIN_MS) / Math.log(MAX_MS / MIN_MS)) * (h - 8);
-  const pts = st.hist.map(p => p.ms).concat(st.ms);
-  c.strokeStyle = C.line; c.beginPath(); c.moveTo(0, h - .5); c.lineTo(w, h - .5); c.stroke();
-  c.strokeStyle = C.acc; c.lineWidth = 1.5; c.beginPath(); pts.forEach((v, i) => i ? c.lineTo(X(i), Y(v)) : c.moveTo(X(i), Y(v))); c.stroke();
-  c.fillStyle = C.warn; st.hist.forEach((p, i) => { if (!p.ok) c.fillRect(X(i) - 1.5, Y(p.ms) - 1.5, 3, 3); });
+  const g = sp.getContext("2d"); sp.width = w * dpr; sp.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pts = st.hist.slice(-60), n = Math.max(40, pts.length);
+  const X = i => 2 + i / n * (w - 4), Y = v => 4 + (1 - Math.log(v / 16) / Math.log(400 / 16)) * (h - 8);
+  g.strokeStyle = C.line; g.beginPath(); g.moveTo(0, h - .5); g.lineTo(w, h - .5); g.stroke();
+  g.strokeStyle = C.acc; g.lineWidth = 1.5; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(i), Y(p.ms)) : g.moveTo(X(i), Y(p.ms))); g.stroke();
+  g.fillStyle = C.warn; pts.forEach((p, i) => { if (!p.ok) g.fillRect(X(i) - 1.5, Y(p.ms) - 1.5, 3, 3); });
 }
 
 // ---- drawing (logical 420×420)
-const spokeXY = (i, r = R) => { const a = i * Math.PI / 4 - Math.PI / 2; return [S / 2 + Math.cos(a) * r, S / 2 + Math.sin(a) * r]; };
+const spokeXY = (i, n, r = R) => { const a = i * 2 * Math.PI / n - Math.PI / 2; return [S / 2 + Math.cos(a) * r, S / 2 + Math.sin(a) * r]; };
 function shape(k, cx, cy, s, fill) {
-  x.beginPath(); if (k === 0) x.arc(cx, cy, s, 0, Math.PI * 2); else x.rect(cx - s * .88, cy - s * .88, s * 1.76, s * 1.76);
+  x.beginPath();
+  if (k === 0) x.arc(cx, cy, s, 0, Math.PI * 2);
+  else if (k === 1) x.rect(cx - s * .88, cy - s * .88, s * 1.76, s * 1.76);
+  else if (k === 2) { x.moveTo(cx, cy - s * 1.1); x.lineTo(cx + s * 1.05, cy + s * .8); x.lineTo(cx - s * 1.05, cy + s * .8); x.closePath(); }
+  else { x.moveTo(cx, cy - s * 1.15); x.lineTo(cx + s * 1.15, cy); x.lineTo(cx, cy + s * 1.15); x.lineTo(cx - s * 1.15, cy); x.closePath(); }
   fill ? x.fill() : x.stroke();
 }
 function ring(cx, cy, r) { x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.stroke(); }
-function label(t, y) { x.fillStyle = C.dim; x.font = "13px ui-monospace,Consolas,monospace"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, S / 2, y); }
+function label(t, y, col) { x.fillStyle = col || C.dim; x.font = "13px ui-monospace,Consolas,monospace"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(t, S / 2, y); }
+const pickX = (k, n) => S / 2 + (k - (n - 1) / 2) * 80;
 function draw() {
   x.fillStyle = C.panel; x.fillRect(0, 0, S, S);
   x.strokeStyle = C.line; x.lineWidth = 1; ring(S / 2, S / 2, R);
-  const ph = st.phase, c = st.cur;
-  if (ph === "fix") { x.strokeStyle = C.dim; x.lineWidth = 1.5; x.beginPath(); x.moveTo(S/2-8, S/2); x.lineTo(S/2+8, S/2); x.moveTo(S/2, S/2-8); x.lineTo(S/2, S/2+8); x.stroke(); }
+  const ph = st.phase, c = st.cur, g = c && c.c;
+  if (ph === "fix") {
+    x.strokeStyle = C.dim; x.lineWidth = 1.5; x.beginPath(); x.moveTo(S/2-8, S/2); x.lineTo(S/2+8, S/2); x.moveTo(S/2, S/2-8); x.lineTo(S/2, S/2+8); x.stroke();
+    if (st.intro) { label("level " + st.L, S / 2 - 44, C.fg); label(g.ms + " ms", S / 2 + 40);
+      if (g.L === g.a && g.news) label("new: " + g.news, S / 2 + 62, C.acc); }
+  }
   if (ph === "flash") {
-    x.fillStyle = C.fg; shape(c.shape, S / 2, S / 2, 18, true);
-    if (c.stage >= 2) {
+    x.fillStyle = C.fg; shape(c.shape, S / 2, S / 2, g.size, true);
+    if (g.decoy >= 1) {
       x.strokeStyle = C.dim; x.lineWidth = 2;
-      for (let i = 0; i < 8; i++) if (i !== c.spoke) { const [a, b] = spokeXY(i); ring(a, b, 9); }
-      if (c.stage >= 3) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2;
+      for (let i = 0; i < g.spokes; i++) if (i !== c.spoke && !c.lures.includes(i)) { const [a, b] = spokeXY(i, g.spokes); ring(a, b, 9); }
+      if (g.decoy >= 2) for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2;
         ring(S/2 + Math.cos(a) * (R - 60), S/2 + Math.sin(a) * (R - 60), 7);
         ring(S/2 + Math.cos(a + Math.PI/16) * (R + 42), S/2 + Math.sin(a + Math.PI/16) * (R + 42), 7); }
     }
-    const [a, b] = spokeXY(c.spoke); x.fillStyle = C.acc; x.beginPath(); x.arc(a, b, 10, 0, Math.PI * 2); x.fill();
+    x.fillStyle = C.dim; c.lures.forEach(i => { const [a, b] = spokeXY(i, g.spokes); x.beginPath(); x.arc(a, b, 9, 0, Math.PI * 2); x.fill(); });
+    const [a, b] = spokeXY(c.spoke, g.spokes); x.fillStyle = C.acc; x.beginPath(); x.arc(a, b, 10, 0, Math.PI * 2); x.fill();
   }
   if (ph === "mask") {
     x.strokeStyle = C.dim; x.lineWidth = 1.5; x.globalAlpha = .7;
@@ -227,44 +271,48 @@ function draw() {
   if (ph === "shape") {
     label("what was in the middle?", S / 2 - 52);
     x.strokeStyle = C.fg; x.lineWidth = 2;
-    [0, 1].forEach(k => shape(k, S / 2 + (k ? 40 : -40), S / 2, 18, false));
-    x.fillStyle = C.dim; x.fillText("1", S / 2 - 40, S / 2 + 42); x.fillText("2", S / 2 + 40, S / 2 + 42);
+    for (let k = 0; k < g.shapes; k++) shape(k, pickX(k, g.shapes), S / 2, 18, false);
+    x.fillStyle = C.dim; for (let k = 0; k < g.shapes; k++) x.fillText(String(k + 1), pickX(k, g.shapes), S / 2 + 42);
   }
   if (ph === "where") {
     label("where was the dot?", S / 2);
-    x.strokeStyle = C.fg; x.lineWidth = 1.5; for (let i = 0; i < 8; i++) { const [a, b] = spokeXY(i); ring(a, b, 13); }
+    x.strokeStyle = C.fg; x.lineWidth = 1.5; for (let i = 0; i < g.spokes; i++) { const [a, b] = spokeXY(i, g.spokes); ring(a, b, g.spokes > 12 ? 12 : 13); }
   }
   if (ph === "feedback") {
-    const [a, b] = spokeXY(c.spoke); x.fillStyle = C.acc; x.beginPath(); x.arc(a, b, 10, 0, Math.PI * 2); x.fill();
-    x.fillStyle = C.fg; shape(c.shape, S / 2, S / 2, 18, true);
+    const [a, b] = spokeXY(c.spoke, g.spokes); x.fillStyle = C.acc; x.beginPath(); x.arc(a, b, 10, 0, Math.PI * 2); x.fill();
+    x.fillStyle = C.fg; shape(c.shape, S / 2, S / 2, g.size, true);
     x.fillStyle = st.ok ? C.acc : C.warn; x.font = "600 16px ui-monospace,Consolas,monospace"; x.textAlign = "center"; x.fillText(st.ok ? "✓" : "✗", S / 2, S / 2 + 48);
+    const msg = { pass: "level " + (st.L - 1) + " cleared", fail: "missed level " + st.L + " · −1 life", over: "out of lives", won: "level 60 cleared" }[st.result];
+    if (msg) label(msg, S / 2 + 74, st.result === "pass" || st.result === "won" ? C.acc : C.warn);
   }
 }
 
 // ---- input
-function pickShape(k) { if (st.phase === "shape") { st.cur.pick = k; st.phase = "where"; draw(); } }
+function pickShape(k) { if (st.phase === "shape" && k >= 0 && k < st.cur.c.shapes) { st.cur.pick = k; st.phase = "where"; draw(); } }
 function pickSpoke(i) { if (st.phase === "where") answer(st.cur.pick === st.cur.shape && i === st.cur.spoke); }
 cv.addEventListener("pointerdown", e => {
   e.preventDefault();
   const r = cv.getBoundingClientRect(), px = (e.clientX - r.left) * S / r.width, py = (e.clientY - r.top) * S / r.height;
-  if (st.phase === "shape") { if (Math.abs(py - S / 2) < 44 && Math.abs(Math.abs(px - S / 2) - 40) < 36) pickShape(px > S / 2 ? 1 : 0); }
+  if (st.phase === "shape") { const n = st.cur.c.shapes, k = Math.round((px - S / 2) / 80 + (n - 1) / 2);
+    if (Math.abs(py - S / 2) < 44 && k >= 0 && k < n && Math.abs(px - pickX(k, n)) < 36) pickShape(k); }
   else if (st.phase === "where") {
     if (Math.hypot(px - S / 2, py - S / 2) < R - 55) return;
-    const a = Math.atan2(py - S / 2, px - S / 2) + Math.PI / 2;
-    pickSpoke(((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8);
+    const n = st.cur.c.spokes, a = Math.atan2(py - S / 2, px - S / 2) + Math.PI / 2;
+    pickSpoke(((Math.round(a / (2 * Math.PI / n)) % n) + n) % n);
   }
 });
-function start() { st.phase === "paused" ? resume() : newGame(); }
+function start(from) { st.phase === "paused" ? resume() : newGame(from); }
 addEventListener("keydown", e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === "1" || e.key === "2") { e.preventDefault(); pickShape(+e.key - 1); }
-  if ((e.key === " " || e.key === "Enter") && !ov.hidden) { e.preventDefault(); start(); }
+  if (e.key >= "1" && e.key <= "4") { e.preventDefault(); pickShape(+e.key - 1); }
+  if (!ov.hidden && (e.key === " " || e.key === "Enter")) { e.preventDefault(); start(1); }
+  if (!ov.hidden && (e.key === "c" || e.key === "C") && st.phase !== "paused") { e.preventDefault(); start(checkpoint()); }
 });
-ov.addEventListener("click", start);
+ov.addEventListener("click", e => { const b = e.target.closest("[data-from]"); start(b ? +b.dataset.from : 1); });
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => { colors(); draw(); hud(); });
 addEventListener("resize", resize);
-colors(); resize();
-window.__glance = { get st() { return st; }, get frameMs() { return frameMs; }, newGame, answer, pickShape, pickSpoke, threshold, draw };
+colors(); menu(); resize();
+window.__glance = { get st() { return st; }, get frameMs() { return frameMs; }, cfg, score, newGame, answer, pickShape, pickSpoke, checkpoint, draw, LEVELS };
 })();
 </script>
 </body>
