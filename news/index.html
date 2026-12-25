@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->23 days, 230 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->24 days, 240 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-25">
+  <h2><a href="#2026-12-25">2026-12-25</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://blog.arduino.cc/2026/12/22/edge-ai-enables-gaming-through-eyeball-movement/" rel="noopener noreferrer">Arduino Nicla Vision eye-tracking glasses let players control games with eye movement</a></h3>
+      <p class="src">Arduino Blog · 2026-12-22</p>
+      <p>Maker Samuel Alexander built 3D-printable, lens-free glasses that use an Arduino Nicla Vision board to turn eye movement into game input. A local OpenMV model trained and deployed through Edge Impulse captures images of the eye, finds the iris and determines its position. That position triggers keyboard inputs such as the right arrow on a PC. The Arduino blog says it needs no subscription or internet access and currently supports only four directions, though it could be reconfigured for other actions.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/23/lilygo-t-deck-max-a-blackberry-like-handheld-with-esp32-s3-lora-e-paper-touchscreen-and-4g-lte-support/" rel="noopener noreferrer">LILYGO T-Deck Max pairs ESP32-S3, LoRa, e-paper touchscreen and 4G LTE in a BlackBerry-style handheld</a></h3>
+      <p class="src">CNX Software · 2026-12-23</p>
+      <p>CNX Software describes the LILYGO T-Deck Max as an ESP32-S3-based LoRa messenger with a 3.1-inch front-lit e-paper touchscreen, a QWERTY keyboard and an SX1262 LoRa transceiver. It also includes a u-blox MIA-M10Q GPS module, a SIMCom A7682E 4G LTE Cat 1 modem, an audio codec, an IMU and a 1,400mAh battery. It can be programmed with the Arduino IDE, PlatformIO or ESP-IDF, and LILYGO says source code, schematics and STL enclosure files are on GitHub.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://vllm.ai/blog/2026-12-23-glm54-day0" rel="noopener noreferrer">vLLM adds day-0 serving support for Z.ai's 754B looped-layer GLM-5.4 model</a></h3>
+      <p class="src">vLLM Blog · 2026-12-23</p>
+      <p>The vLLM project says it supports GLM-5.4, Z.ai's new multimodal mixture-of-experts model with 754B total parameters, about 32B active, and a 1M-token context. The model runs 28 middle decoder layers twice, so each token passes through 106 layers of compute while the checkpoint stores 78. vLLM reports serving the MXFP8 checkpoint on GB300 hardware at a P90 of 465 tokens/s per user for a single agentic session. The post is aimed at datacenter-class GPUs rather than consumer hardware.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b13688" rel="noopener noreferrer">llama.cpp build b13688 adds text support for GLM-5.4's looped architecture</a></h3>
+      <p class="src">GitHub (llama.cpp) · 2026-12-24</p>
+      <p>The pre-release llama.cpp build b13688 adds text-only support for GLM-5.4, according to its release notes (pull request #35707). Follow-up commits place the model's shared looped layers once, using the physical layer count for GPU placement and fitting. They also keep the second pass on its source device with the same RoPE scaling, and reuse the existing top-k mask for both decode and prefill. Prebuilt binaries are listed for macOS, Linux, Android and Windows.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" rel="noopener noreferrer">PaperCut says attackers are exploiting unpatched zero-days in internet-facing NG/MF print servers</a></h3>
+      <p class="src">The Hacker News · 2026-12-24</p>
+      <p>PaperCut says it is aware of targeted exploitation of multiple zero-day vulnerabilities in internet-facing NG/MF servers, in what it describes as AI-generated, multi-step attacks. The company says Anthropic's security research lab helped identify the exploit chains. It has not published CVE identifiers or said who is behind the attacks. Fixes are expected in versions 26.0.8 and 25.0.15 on December 28, 2026. PaperCut advises customers to check for unknown administrator accounts, unexpected plugins in <code>server/lib-ext/</code> and altered <code>server.log</code> files.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" rel="noopener noreferrer">Attackers exploit three critical Trellix HX flaws, including a CVSS 10.0 command-execution bug</a></h3>
+      <p class="src">The Hacker News · 2026-12-24</p>
+      <p>Three critical flaws in Trellix HX appliances are under active exploitation, according to European cybersecurity agencies. CVE-2026-107101 and CVE-2026-107105 are authentication bypasses rated CVSS 9.2, and CVE-2026-13403 is an SSRF flaw rated CVSS 10.0 that can allow unauthenticated command execution. The Dutch NCSC says they can be exploited without authentication and that exploitation is known from reliable sources. Trellix says it confirmed zero-day exploitation on December 5 and urges customers to apply the HX-DMZ HF1 patch.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/microsoft-releases-litebox-0-2-with-improved-linux-compatibility/" rel="noopener noreferrer">Microsoft releases LiteBox 0.2, its Rust-based sandboxing library OS, with breaking API changes</a></h3>
+      <p class="src">Linuxiac · 2026-12-23</p>
+      <p>Linuxiac reports that Microsoft's open-source, Rust-based LiteBox has reached version 0.2, about two months after its first release. LiteBox implements operating-system functionality as a library to limit how applications interact with the host OS. The update adds symbolic-link support, TCP connection state tracking, <code>shutdown()</code> on Internet sockets and fixes for threading race conditions. Memory-page management was redesigned, and the OP-TEE layer now verifies trusted application signatures. The release includes breaking API changes around memory pages and filesystem path resolution.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html" rel="noopener noreferrer">Curiosity becomes the longest-operating mission on the Martian surface</a></h3>
+      <p class="src">Phys.org (NASA) · 2026-12-23</p>
+      <p>NASA says its Curiosity rover reached its 5,112th Martian day on December 23, one more than Opportunity's 5,111, making it the longest-operating mission on the Martian surface. To mark the milestone it released a selfie assembled from images taken on December 11 and 17 in a valley nicknamed Valle Grande, with a butte called Cordillera behind it. NASA says the rover recently drilled a rock there and scientists noticed rice-grain-size flakes of crystallized sediment.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-hubble-star-magnetic-field-siphoning.html" rel="noopener noreferrer">Hubble sees a young star's magnetic field funnelling a Neptune-sized planet's escaping atmosphere</a></h3>
+      <p class="src">Phys.org (NASA) · 2026-12-24</p>
+      <p>Astronomers using the Hubble Space Telescope detected hydrogen streaming toward the young star DS Tuc A at 100 to 400 km/s, both ahead of and behind its planet DS Tucanae A b. NASA says the observations are best explained by the star's magnetic field channeling the escaping atmosphere toward the star, a never-before-seen example of magnetic siphoning. The study is published in Nature Astronomy. The planet is a warm, Neptune-sized world that orbits its star, about 140 light-years away, every eight days.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/bangladesh-sheikh-hasina-return-india-782193e60273326953ca2cadad1e4a23" rel="noopener noreferrer">Bangladesh's ousted leader Hasina plans to end exile in India and return home Saturday, aide says</a></h3>
+      <p class="src">AP News · 2026-12-23</p>
+      <p>AP reports that former Bangladeshi Prime Minister Sheikh Hasina plans to return through a land border with India, ending about two years of exile. She earlier told overseas supporters she would return between December 25 and 27, and had postponed a December 16 plan. Bangladesh's government says she will be arrested without an extradition from India, which has turned down repeated requests. Protests have disrupted communication between Dhaka and the southern regions, and armed personnel have been deployed to guard the country's largest bridge.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-24">
   <h2><a href="#2026-12-24">2026-12-24</a></h2>
   <ol>
