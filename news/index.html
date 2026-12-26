@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->24 days, 240 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->25 days, 250 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-26">
+  <h2><a href="#2026-12-26">2026-12-26</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/23/cmrx-an-open-source-rtos-with-automatic-memory-protection-for-arm-cortex-m-and-risc-v-microcontrollers/" rel="noopener noreferrer">CMRX open-source RTOS adds automatic memory protection for Cortex-M and RISC-V MCUs</a></h3>
+      <p class="src">CNX Software · 2026-12-23</p>
+      <p>CMRX is an MIT-licensed, C-based microkernel RTOS for MMU-less Arm Cortex-M0+/M3/M4/M7/M23/M33 chips with an MPU, plus preliminary support for the Hazard3 RISC-V cores in the Raspberry Pi RP2350. The article says firmware is split into static libraries registered as separate processes, and the build system generates the MPU configuration automatically. Drivers run in user space with restricted peripheral access. The kernel needs about 1KB RAM and 8KB flash at minimum, or roughly 2KB RAM and 13KB flash fully featured. The report notes that FreeRTOS and Zephyr require memory regions to be configured manually.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/26/viewe-desknob-a-50-esp32-s31-smart-rotary-knob-with-a-2-1-inch-touchscreen-wi-fi-6-zigbee-and-thread/" rel="noopener noreferrer">VIEWE DeskNob is an ESP32-S31 rotary knob with a round touchscreen, Wi-Fi 6, Zigbee and Thread</a></h3>
+      <p class="src">CNX Software · 2026-12-26</p>
+      <p>VIEWE has launched DeskNob, a battery-powered programmable rotary knob built on the Espressif ESP32-S31. It has a 2.1-inch 360x360 round IPS touchscreen, Wi-Fi 6, Bluetooth 5.4 and 802.15.4 for Zigbee 3.0 and Thread. The listed hardware includes 16MB PSRAM, 16MB flash, a microSD slot, a microphone and speaker, twelve RGB LEDs, a 750mAh battery and USB-C for power and programming. VIEWE targets smart home control, desktop media controllers, voice assistants and custom HMI projects.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515" rel="noopener noreferrer">SenseTime open-sources SenseNova Decision 4B, a small multimodal decision model with GGUF builds</a></h3>
+      <p class="src">SenseTime · 2026-12-23</p>
+      <p>SenseTime has released SenseNova Decision 4B, an open multimodal model that takes text, images and video and makes decisions from natural-language instructions. The company says it scored 77.41 overall on Decision Index 0.4.1 and 79.02 on Vision Public, ranking first among models of comparable size. One described use is checking whether an AI agent's proposed command matches the user's request, so a risky action such as wiping a database can be blocked. Weights, source code and GGUF files are listed on GitHub and Hugging Face; the benchmark claims come from the vendor.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/" rel="noopener noreferrer">LLM-jp-4.2 8B released as an open reasoning model with training data and GGUF builds</a></h3>
+      <p class="src">NII LLM R&amp;D Center · 2026-12-25</p>
+      <p>Japan's National Institute of Informatics LLM-jp project has published the LLM-jp-4.2 series, starting with an 8B model. The post says reinforcement learning was added to the pipeline, improving STEM and agent performance. Separate math, code and software-bug-fixing expert models were merged and then distilled into the final <code>llm-jp-4.2-8b-thinking</code> model. Releases include FP8 and GGUF versions, an EAGLE3 draft model, and the SFT, DPO and RL datasets. The institute says 32B-A3B and 33B models will follow.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html" rel="noopener noreferrer">Google researchers find a root backdoor in Debian's anacron package, also shipped in Ubuntu</a></h3>
+      <p class="src">The Hacker News · 2026-12-25</p>
+      <p>Google researcher Charlie Schaezlein reported a backdoor in Debian's anacron versions 2.3-46 through 2.3-53, introduced in a commit on December 16, 2025. According to the report, it lets an attacker run a 4 KB payload matching a specific SHA-256 hash as root, and the payload itself is unknown. The change was disguised as a fix adding hash checks for anacron files. Ubuntu said it fixed CVE-2026-159651 in 2.3-50ubuntu1.1 for 26.10. The article compares the case to the 2024 XZ Utils backdoor.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/digicert-barnes-and-noble-sites-compromised-to-steal-credit-cards/" rel="noopener noreferrer">QuickFetch skimmer hits DigiCert checkout and Barnes &amp; Noble sites via third-party scripts</a></h3>
+      <p class="src">BleepingComputer · 2026-12-23</p>
+      <p>Security firm Sansec attributes a supply-chain card-skimming campaign to a threat actor it tracks as QuickFetch. On December 21 the actor modified two scripts hosted by Clarip, affecting Barnes &amp; Noble and four other sites. On December 22 a skimmer was found in DigiCert's shopping cart, injected through TransPerfect's OneLink translation service. It captured card numbers, expiry dates, CVVs and contact details, encrypted them with an RSA key and sent them out over WebRTC. Sansec says the group has been active since at least June and is now targeting larger businesses.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://9to5linux.com/distrobox-2-0-released-with-a-complete-rewrite-in-go-and-a-new-migration-tool" rel="noopener noreferrer">Distrobox 2.0 is rewritten in Go and adds a <code>distrobox migrate</code> command</a></h3>
+      <p class="src">9to5Linux · 2026-12-24</p>
+      <p>Distrobox 2.0, the tool for running other Linux distributions in containers, is now a single Go binary with a test suite and a reusable Go package. The report says v1 CLI arguments, manifests and config files keep working. A new <code>distrobox migrate</code> subcommand moves old containers to the new layout, and <code>distrobox migrate --all</code> handles all of them. Other additions include <code>ephemeral</code> and <code>stop</code> commands, automatic detection of Podman, Docker or podman-launcher, Azure Linux 4.0 guest support, shell completion, and improved NVIDIA and ROCm integration.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/LZ4-1.12-Released" rel="noopener noreferrer">LZ4 1.12 lands 300+ commits as maintainers describe a flood of AI-generated contributions</a></h3>
+      <p class="src">Phoronix · 2026-12-24</p>
+      <p>LZ4 1.12 arrived less than two months after 1.11, integrating over 300 commits in six weeks. The release notes say the project faced a deluge of AI-generated requests and contributions of varying quality that cost substantial review time, and that the effort is a one-off and not sustainable long term. The release itself brings higher decompression and checksum throughput, multi-threading improvements, progressive decoding for low latency, safer file handling and API enhancements, according to Phoronix.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-moonfall-drones-mission-scout-lunar.html" rel="noopener noreferrer">NASA JPL builds MoonFall hopping drones to scout the lunar south pole by 2028</a></h3>
+      <p class="src">Phys.org · 2026-12-23</p>
+      <p>About 140 JPL engineers and specialists have worked on NASA's MoonFall mission since it was announced in March 2026. By the end of 2028, three three-legged propulsive drones, each about 2 meters in diameter, are due to launch from Cape Canaveral on a Blue Origin New Glenn rocket, with a fourth kept on Earth as a spare. Each drone is to make up to four hops to map terrain that rovers and astronauts cannot reach, look for signs of subsurface ice and measure radiation. The first drone is expected to be ready for environmental testing in about a year, and a seismometer package is designed to survive the lunar night for about 18 months.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.theguardian.com/world/2026/dec/25/nato-bolster-defences-suspected-russian-missile-shot-down-over-finland" rel="noopener noreferrer">NATO to strengthen eastern defences after suspected Russian missile shot down over Finland</a></h3>
+      <p class="src">The Guardian · 2026-12-25</p>
+      <p>Finland reported that an airspace violation on 23 December was likely a Russian cruise missile, and its air force intercepted it. NATO said it will continue to strengthen security along its eastern flank. According to the report, Finland's jets shot down the object over central Finland, and officials described it as probably an explosive-armed Kh-101. Finnish President Alexander Stubb said there was no sign of a deliberate act against Finland, and the foreign minister summoned Russia's ambassador.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-25">
   <h2><a href="#2026-12-25">2026-12-25</a></h2>
   <ol>
