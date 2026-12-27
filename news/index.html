@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->25 days, 250 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->26 days, 260 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-27">
+  <h2><a href="#2026-12-27">2026-12-27</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/27/xiao-ch32x035-a-tiny-one-dollar-usb-c-risc-v-development-board/" rel="noopener noreferrer">Seeed's XIAO CH32X035 is a $1 USB-C RISC-V development board</a></h3>
+      <p class="src">CNX Software · 2026-12-27</p>
+      <p>Seeed Studio has launched its cheapest XIAO board so far, built around a 48 MHz WCH CH32X035 RISC-V microcontroller with 18 GPIOs and a native USB-C port. It has 20 KB of SRAM and 62 KB of flash, of which 46 KB is available for applications with the default TinyUF2 layout, and no wireless. CNX Software says it can be programmed with the Arduino IDE or PlatformIO and that Seeed has released the KiCad design files. The first 1,000-piece batch sold out, and the board remains available on backorder for $1.00.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://tech.yahoo.com/computing/articles/macos-27-runs-natively-raspberry-143000889.html" rel="noopener noreferrer">Project Malum and Pectin run macOS 27 natively on a Raspberry Pi 5</a></h3>
+      <p class="src">Tom&#x27;s Hardware · 2026-12-26</p>
+      <p>Two open-source tools, Project Malum and Pectin, can install and run macOS 27.2.1 on a Raspberry Pi 5, a Compute Module 5 or a Pi 500+, according to Tom's Hardware. They reportedly use custom Metal drivers and kernelcache translation rather than virtualization or emulation. The desktop is GPU-accelerated and Wi-Fi, Bluetooth and USB work, but Safari is partly broken and features relying on the Neural Engine or Secure Enclave do not. Setup requires an Apple Silicon Mac with 100 GB of free storage.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://mlq.ai/news/tencent-releases-open-weight-hy41-flash-220b-parameters-12b-active/" rel="noopener noreferrer">Tencent releases open weights for Hy4.1 flash, a 220B model with 12B active parameters</a></h3>
+      <p class="src">MLQ.ai · 2026-12-24</p>
+      <p>Tencent has published open weights, plus an INT4 version, for Hy4.1 flash on Hugging Face, ModelScope and AtomGit. The model has 220B total parameters with about 12B active per token and a context window of 1,048,576 tokens. Tencent reports a 74.9% task success rate on the OSWorld 2.1 computer-use benchmark, a figure that has not been independently reproduced. The weights use the Tencent Hy License, which requires a separate license for large model-as-a-service providers.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://fosspost.org/blog/ant-group-releases-ling-3-3-flash-a-560b-open-weight-model-under-mit-license" rel="noopener noreferrer">Ant Group publishes Ling-3.3-flash, a 560B open-weight model under the MIT license</a></h3>
+      <p class="src">FOSS Post · 2026-12-25</p>
+      <p>Ant Group's inclusionAI team has released Ling-3.3-flash on Hugging Face under the MIT license. It is a multimodal mixture-of-experts model with 560B total parameters, 25B active per token and a context window of about 1 million tokens. FOSS Post reports an Artificial Analysis Intelligence Index score of 41, up from 30 for Ling-3.2-flash, and notes the score is listed independently by Artificial Analysis. All 560B parameters must fit in GPU memory, so the article says most people will not run it locally.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" rel="noopener noreferrer">Orlando Health confirms its outage was caused by the AI-powered ARTEX attack tool</a></h3>
+      <p class="src">BleepingComputer · 2026-12-26</p>
+      <p>Orlando Health says it took IT systems offline on December 20 after an attack by ARTEX, which it describes as an AI-enabled hacking tool affecting organizations worldwide. Staff switched to pen and paper, and the health system says its emergency rooms stayed open. It has required employee password resets, and Epic is supplying 400 Chromebooks. In a Saturday update, Orlando Health said it believes the attack has been contained and is verifying that its systems are secure.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://blog.rust-lang.org/2026/12/24/Rust-1.101.0" rel="noopener noreferrer">Rust 1.101.0 stabilizes per-function optimize attributes and Cargo trim-paths</a></h3>
+      <p class="src">Rust Blog · 2026-12-24</p>
+      <p>The Rust team has released version 1.101.0, which stabilizes the <code>#[optimize(size)]</code>, <code>#[optimize(speed)]</code> and <code>#[optimize(none)]</code> attributes for per-function optimization hints. Cargo gains a stable <code>trim-paths</code> profile setting that sanitizes absolute paths in build outputs, which the team says can leak usernames and hinder reproducible builds. New <code>build.profile</code> and <code>install.profile</code> settings choose default compilation profiles. Users can update with <code>rustup update stable</code>.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://www.phoronix.com/news/Linux-7.5-Driver-Core" rel="noopener noreferrer">Linux 7.5 makes driver_override opt-in per driver</a></h3>
+      <p class="src">Phoronix · 2026-12-26</p>
+      <p>The driver core changes merged for Linux 7.5 disable <code>driver_override</code> by default, so only drivers with legitimate use cases opt in. Phoronix says the change followed a flood of bogus AI-fueled bug reports about the sysfs bind/unbind feature. Linus Torvalds reported that an AI agent he used to review the patches found several documented uses that would break, including vhost_vdpa, gpio-aggregator and SPI new_device, and follow-up patches are planned. A new <code>allow_driver_override</code> boot parameter restores the old behavior. The same pull also adds Rust SR-IOV and VFIO infrastructure.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-astronauts-spacewalk-iss-cooling.html" rel="noopener noreferrer">Astronauts prepare a second spacewalk to replace a failed ISS cooling pump</a></h3>
+      <p class="src">Phys.org · 2026-12-26</p>
+      <p>Joshua Kutryk and Anil Menon are scheduled to begin a second spacewalk on Sunday to replace a pump in one of the International Space Station's two external cooling loops, which shut down on Monday. On the Christmas Eve spacewalk they detached two of four ammonia lines, but a balky clamp stopped work on a remaining line. NASA says the seven-person crew is safe and the second cooling loop is operating normally. A third spacewalk could be scheduled if tasks remain.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html" rel="noopener noreferrer">JWST finds 'The Bazaar,' five early galaxies that may be forming a cluster core</a></h3>
+      <p class="src">Phys.org · 2026-12-24</p>
+      <p>Astronomers using the James Webb Space Telescope report a compact group of five candidate galaxies at redshift 3.74, about 1.7 billion years after the Big Bang. The group appears to be assembling into a brightest cluster galaxy and includes a massive central galaxy and a gas-rich merger hosting an active black hole. It mixes star-forming and quiescent galaxies, which the authors suggest means close interactions may have suppressed star formation. Three members are spectroscopically confirmed, and the results are in an arXiv preprint.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/congo-ebola-outbreak-d5c75fa14b524ec7af9db9d58806757c" rel="noopener noreferrer">Congo's Ebola outbreak passes 7,000 deaths</a></h3>
+      <p class="src">Associated Press · 2026-12-26</p>
+      <p>Congo's Health Ministry said on Saturday that 7,021 people have died out of 13,946 confirmed cases in the country's fastest-growing Ebola outbreak. Another 3,921 people have recovered, according to government data cited by the Associated Press. The report says violence is hindering efforts to contain the virus.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-26">
   <h2><a href="#2026-12-26">2026-12-26</a></h2>
   <ol>
