@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->26 days, 260 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->27 days, 270 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-28">
+  <h2><a href="#2026-12-28">2026-12-28</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/27/emulating-the-fairchild-f8-processor-with-an-avr/" rel="noopener noreferrer">Andrew Holme replaces a Racal receiver's 1975 Fairchild F8 CPU with an ATmega328P</a></h3>
+      <p class="src">Hackaday · 2026-12-27</p>
+      <p>After battery leakage damaged the processor board of a Racal RA1792 HF receiver, Andrew Holme designed a custom board that replaces the original Fairchild F8 CPU and its peripheral chips with an ATmega328P. Hackaday notes the AVR suits the job because many AVRs run natively at 5V, avoiding level shifters. The F8 emulator is cycle-accurate, so the AVR spends most of its time executing NOPs to match the original 2 MHz part. The assembly listing and PCB files are published on the project page.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/26/vape-breathes-new-life-as-metronome/" rel="noopener noreferrer">A disposable vape's Cortex-M0+ chip is reflashed as a pocket metronome</a></h3>
+      <p class="src">Hackaday · 2026-12-26</p>
+      <p>The developer fernangus reused the board, display, battery and USB-C charging circuit from a disposable vape to build a metronome. The chip is a PUYA ARM Cortex-M0+ at 24 MHz with 24 KB of program memory and 2 KB of RAM, which was flashed using a Raspberry Pi Pico. A rotary encoder sets 30-199 bpm and a magnetic buzzer provides the beat. The parts list, wiring diagrams and firmware are documented on GitHub.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://af.net/realtime/telegram-releases-tinyasr-on-device-speech-recognition-for-75-languages/" rel="noopener noreferrer">Telegram releases TinyASR, open-source on-device speech recognition for 75 languages</a></h3>
+      <p class="src">AIFOD (af.net) · 2026-12-28</p>
+      <p>Telegram has released TinyASR, open-source speech recognition models that run locally on phones, desktops and in browsers, according to AlphaSignal. Each of the 75 language packs is 30-38 MiB at INT4 quantization, and the runtime is a Rust library with C bindings and WebAssembly targets. Release benchmarks reportedly show lower word error rates than Google ML Kit and Apple Speech on FLEURS and Common Voice 17, and 120x real-time speed on an Apple M5 Pro. Code and weights are licensed GPL-3.0-or-later.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://prompt-smith-ai.net/news/fermion-neutrino-2-sub-2-bit-compression" rel="noopener noreferrer">Fermion's Neutrino-2 squeezes a 26B reasoning model into 4.8 GB</a></h3>
+      <p class="src">Prompt Smith AI · 2026-12-27</p>
+      <p>Fermion Research published Neutrino-2 on Hugging Face, a sub-2-bit compression of Thinking Machines Lab's Inkling-2-Mini. The weights are 4.80 GB versus 19.53 GB for the official release, with a 131,072-token context. The lab reports 102.1 tokens per second on a fanless 16 GB M5 MacBook Air and 98.82% of the original's benchmark average, with the largest drop on GPQA-Diamond (6.8 points). All figures are the lab's own, and the Fermion Community License 1.1 requires registration above $1M in revenue or funding.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://techradar.com/pro/vodafone-says-some-customer-details-exposed-in-hack-around-25-000-uk-users-affected-heres-what-we-know" rel="noopener noreferrer">Vodafone confirms cyberattack exposing partial payment and bank details of about 25,000 UK customers</a></h3>
+      <p class="src">TechRadar · 2026-12-27</p>
+      <p>Vodafone says it detected unauthorized access to part of its digital network on December 22 and disabled the affected system. Customers began receiving notifications on December 27 saying that email addresses, contact details, partial payment card details, bank account numbers and sort codes, and recent device purchases were accessed. Vodafone says passwords and online banking credentials were not exposed and that it has notified the ICO and other regulators. TechRadar notes that Virgin Media O2 and TalkTalk were recently caught in a separate supply chain attack.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://freenet.org/about/news/freenet-1-0/" rel="noopener noreferrer">Freenet 1.0 ships as a stable release of the decentralized, server-free web platform</a></h3>
+      <p class="src">Freenet · 2026-12-25</p>
+      <p>Founder Ian Clarke announced Freenet 1.0, which he describes as a decentralized replacement for the World Wide Web where apps run on users' nodes without servers. The project says the network has run for a year, and that 1.0 is a commitment to backwards compatibility for deployed contracts and delegates. Clarke lists group chat, forums, games and encrypted file transfer among apps built on it, with over 180 in the Atlas directory. He acknowledges the system is still experimental in many respects.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/videolan-releases-dav1d-1-6-with-faster-av1-decoding/" rel="noopener noreferrer">dav1d 1.6 decodes AV1 up to 40% faster on 64 threads with lower memory use</a></h3>
+      <p class="src">Linuxiac · 2026-12-27</p>
+      <p>VideoLAN's dav1d 1.6.0, the AV1 decoder used in VLC, FFmpeg and web browsers, shows up to 40% faster decoding on 64 threads and up to 17% lower peak memory at 1080p, according to the project's benchmarks. A redesigned thread scheduler by Henrik Gramner cuts context switches 20 times at 64 threads. AVX2 film grain routines are two to three times faster on x86, and ARM64 gains faster film grain and 10-bit decoding on Cortex-A53 and A55 cores. The release also fixes rare stalls, deadlocks and out-of-bounds accesses, and adds a <code>--help</code> option.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-kea-parrots-dolphins-play-joy.html" rel="noopener noreferrer">Kea parrots and dolphins use play calls beyond play, while chimpanzee laughter stays tied to play</a></h3>
+      <p class="src">Phys.org · 2026-12-27</p>
+      <p>A study in PNAS from the Joyful by Nature project compared play-associated calls in kea parrots, bottlenose dolphins and chimpanzees. Kea warble calls occurred four times more often in sunny conditions regardless of play, which the researchers say may mark contentment. Dolphin burst pulses with modified click rates also appeared in other positive contexts. Chimpanzees laughed only while playing, using a similar panting sound in more ambiguous situations.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-intensely-star-galaxies-universe-billion.html" rel="noopener noreferrer">Two dust-hidden galaxies confirmed forming stars intensely less than a billion years after the Big Bang</a></h3>
+      <p class="src">Phys.org · 2026-12-25</p>
+      <p>Astronomers led by Shuowen Jin confirmed two hyperluminous infrared galaxies, AzTECC63 and S2COS-84, at redshifts of 6.092 and 5.90 using ALMA and NOEMA data. The galaxies are forming stars at roughly 1,000 and 2,300 solar masses per year, versus under 2 for the Milky Way. With no fresh gas supply they would exhaust their reserves in 40-60 million years, so the team says they may be progenitors of the earliest massive quiescent galaxies. The result comes from an arXiv preprint.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://wtop.com/national/2026/12/trump-says-us-has-launched-strikes-on-cubas-drone-and-missile-program/" rel="noopener noreferrer">US launches airstrikes on Cuba in a major escalation, Trump says</a></h3>
+      <p class="src">Associated Press · 2026-12-28</p>
+      <p>President Trump said the US launched airstrikes on Cuba to eliminate its drone and missile program, though AP reports it was unclear whether such a program exists. The Trump administration described them as precision strikes by F-35 jets, and the US said it hit a naval shipyard in Havana. Cuban President Miguel Diaz-Canel said one person was injured and infrastructure was damaged, and warned of a forceful response to aggression. AP journalists outside the shipyard saw no smoke or visible damage behind its gates.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-27">
   <h2><a href="#2026-12-27">2026-12-27</a></h2>
   <ol>
