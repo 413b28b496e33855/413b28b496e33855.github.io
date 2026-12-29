@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->27 days, 270 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->28 days, 280 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-29">
+  <h2><a href="#2026-12-29">2026-12-29</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/28/40c3-liberating-distance-measurement-on-the-esp32-c3/" rel="noopener noreferrer">Researchers open up ESP32-C3 WiFi timing data for distance measurement</a></h3>
+      <p class="src">Hackaday · 2026-12-28</p>
+      <p>At 40c3, Daniel von Kirschten and maxdos presented work on the closed-source WiFi stack of the ESP32-C3 that gives direct access to Fine Timing Measurement (FTM) data in WiFi packets. The timestamps have nanosecond resolution, which allows time-of-flight distance estimates down to about 30 cm. Listening in promiscuous mode with several receivers at known positions could enable indoor localization. The demo is a proximity-based secure unlock system. The code is open source on GitHub as <code>tum-itsec/timestamps-unchained</code>, and the authors say they are reverse engineering FTM on other chips.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/29/99-16-channel-usb-3-0-open-source-hardware-logic-analyzer-can-work-with-ai-agents-through-an-mcp-server/" rel="noopener noreferrer">Logic Boole 16 open-hardware USB 3.0 logic analyzer adds an MCP server for AI agents</a></h3>
+      <p class="src">CNX Software · 2026-12-29</p>
+      <p>Near Field Supply's Logic Boole 16 is a 16-channel USB 3.0 logic analyzer built around a Spartan 6 FPGA and an Infineon EZ-USB FX3, sampling at 200 MS/s. It adds a hardware trigger, inputs designed for ±25 V, per-pod thresholds and a Raspberry Pi mode. Software includes a browser app, a command-line tool and a Python package installed with <code>pipx install logicboole</code>, and captures open in PulseView and Sigrok. An included MCP server and skill file let an MCP client set thresholds, trigger captures and decode I2C, SPI and UART. The design is released as open-source hardware.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://worldindebug.com/articles/inclusionai-uni-merge-qwen4-35b-10in1-december-2026/" rel="noopener noreferrer">inclusionAI releases Uni-Merge, a ten-specialist merge of Qwen4-35B-A3B with GGUF builds</a></h3>
+      <p class="src">World in Debug · 2026-12-27</p>
+      <p>Ant Group's inclusionAI published Uni-Merge-Qwen4-35B-A3B-General-10in1 on Hugging Face under Apache 2.0, with official Q8_0 and Q4_K_M GGUF builds for llama.cpp. According to the model card, it merges ten specialists, covering math, software engineering, GUI use, security, code, tool calling and more, without retraining and with no added inference cost. The card reports gains over the base model, such as SecEval rising from 60.6 to 78.0 and HumanEval+ from 87.8 to 90.9. These figures are vendor-reported.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.tensorplay.cn/blog/posts/soulplay-27b-release/" rel="noopener noreferrer">TensorPlay releases SoulPlay-27B, an Apache-2.0 bilingual chat model with GGUF builds</a></h3>
+      <p class="src">TensorPlay blog · 2026-12-26</p>
+      <p>TensorPlay announced SoulPlay-27B, an open-weights Chinese and English conversational model built on Qwen3.8-27B and trained on MetaX C550 GPUs under the Apache-2.0 license. The company reports an EQ-Bench score of 76.80 on the model card. Weights are on Hugging Face and ModelScope, including a W4A16 edition of 18.12 GiB for a single 24 GB GPU and an imatrix-calibrated GGUF with a vision projector. TensorPlay says it can be deployed with Ollama, vLLM, llama.cpp and transformers.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/" rel="noopener noreferrer">CISA confirms SonicWall SMA1000 authentication bypass is exploited in attacks</a></h3>
+      <p class="src">BleepingComputer · 2026-12-29</p>
+      <p>CISA added CVE-2026-152654 to its Known Exploited Vulnerabilities catalog on Monday and ordered federal agencies to secure their systems by December 31. The flaw is an authentication bypass in the management console REST API of SonicWall SMA1000 appliances (6210, 7210, 8200v). It lets remote attackers without privileges hijack the underlying OS if SSH is also reachable. SonicWall had warned two weeks earlier of suspected exploitation attempts. Shadowserver tracks nearly 400 exposed SMA1000 IP addresses.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" rel="noopener noreferrer">Citrix Endpoint Management cloud breached through known Apache Axis flaw</a></h3>
+      <p class="src">SecurityWeek · 2026-12-29</p>
+      <p>Citrix reported that an attacker exploited CVE-2026-90436, an unauthenticated remote code execution flaw in the discontinued Apache Axis 1.x, to compromise a Citrix Endpoint Management cloud server on December 24. The attacker accessed customer databases, backups and service credentials. Potentially exposed data includes names, emails, phone numbers, device location histories and authentication secrets. Citrix says it is treating every stored credential and key for affected customers as exposed, and advises replacing certificates, API keys and directory credentials. The company has not said how many customers are affected.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/home-assistant-gets-an-official-cross-platform-installer/" rel="noopener noreferrer">Home Assistant releases an official cross-platform installer</a></h3>
+      <p class="src">Linuxiac · 2026-12-27</p>
+      <p>Home Assistant Installer 1.0 is a free desktop app for Linux, Windows and macOS that downloads the right Home Assistant OS image and writes it to a storage device. It can also create a bootable USB stick, generate an ISO, and build Proxmox virtual machines directly, replacing third-party helper scripts. The OS image now ships with Home Assistant preinstalled, removing the roughly 20-minute first-boot preparation. Linuxiac reports that the app needs no account and collects no diagnostics. It supports fresh installs only and cannot upgrade or migrate existing ones.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-cluster-perseus-isnt-true-binary.html" rel="noopener noreferrer">Perseus Double Cluster is not a true binary, new simulations indicate</a></h3>
+      <p class="src">Phys.org · 2026-12-28</p>
+      <p>A study in Monthly Notices of the Royal Astronomical Society finds that NGC 869 and NGC 884, the Perseus Double Cluster, are not gravitationally bound, although they share a common origin. Both clusters are about 12 million years old and lie roughly 2.29 kiloparsecs away. N-body simulations indicate their separation will exceed 1 kiloparsec within 100 million years, whichever mass estimates are used. For decades before Gaia, the pair was the only known example of a binary open cluster.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-arrives-at-pad-for-tanking-test/" rel="noopener noreferrer">Artemis III SLS short stack reaches Pad 39B for tanking test</a></h3>
+      <p class="src">NASA · 2026-12-28</p>
+      <p>NASA says the Artemis III SLS core stage and solid rocket boosters, in a short stack configuration without the upper stage, arrived at Launch Pad 39B at about 4 p.m. EST on December 28. The crawler-transporter made the 4-mile trip from the Vehicle Assembly Building in roughly ten hours. NASA plans a tanking test to verify redesigned quick-disconnect interfaces for the liquid hydrogen umbilical line, where leaks occurred during Artemis I and II tanking. The launch team will also practice countdown procedures.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/russia-putin-slovakia-fico-ukraine-war-b26ba8553d961ca586f46c9617468094" rel="noopener noreferrer">Putin hosts Slovak prime minister Fico in rare EU leader visit to Moscow</a></h3>
+      <p class="src">AP · 2026-12-28</p>
+      <p>Russian President Vladimir Putin hosted Slovak Prime Minister Robert Fico in the Kremlin on Monday, December 28. The Associated Press describes it as a rare visit to Moscow by an EU leader, as the conflict in Ukraine nears its five-year mark. AP calls Fico Europe's most pro-Russian leader since Hungary's Viktor Orbán was ousted.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-28">
   <h2><a href="#2026-12-28">2026-12-28</a></h2>
   <ol>
