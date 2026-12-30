@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->28 days, 280 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->29 days, 290 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-30">
+  <h2><a href="#2026-12-30">2026-12-30</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://tech.yahoo.com/computing/articles/developer-turns-20-microcontroller-board-010500023.html" rel="noopener noreferrer">Developer turns a $20 ESP32-S31 board into a one-phone 4G base station</a></h3>
+      <p class="src">TechRadar via Yahoo Tech · 2026-12-28</p>
+      <p>The open-source ChipCell project uses a single ESP32-S31 microcontroller on a roughly $20 board as an LTE base station for one phone. In shielded tests, an iPhone 16 and a vivo S17t joined the cell on LTE Band 41 and loaded a 660-byte web page stored on the chip. The project's own benchmarks put downloads at 56.2 kbps. The article notes there is no voice, SMS or second-phone support, and no independent reproduction has been posted to the repository.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/29/a-muon-was-detected-to-ring-this-bell/" rel="noopener noreferrer">Muon-triggered Christmas ornament rings a bell using an ESP32-S3</a></h3>
+      <p class="src">Hackaday · 2026-12-29</p>
+      <p>Sean Hodgins built a Christmas-tree ornament that rings a bell each time a cosmic-ray muon passes through it. The detector's sensors fire for about 100 ns, and circuitry stretches the pulse to 20 μs so the microcontroller can catch it. An ESP32-S3 runs a live web dashboard, drives a servo to ring the bell and turns an LED teal. The design files, including a KiCad schematic, are published on GitHub.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://unicornapi.net/blog/openbmb-releases-open-weights-minicpm-o-5-5-live-voice-video-ai" rel="noopener noreferrer">OpenBMB releases open weights for MiniCPM-o 5.5 live voice-and-video model</a></h3>
+      <p class="src">Unicorn API · 2026-12-29</p>
+      <p>OpenBMB published the MiniCPM-o 5.5 weights on Hugging Face on 29 December under the Apache 2.0 licence, six days after an API-only launch. The model is a 35B mixture-of-experts design with about 3B active parameters per token that keeps listening and watching while it talks and calls tools. The report says it runs on vLLM, SGLang-Omni and llama.cpp variants. On a 32 GB Mac, tool calling must be turned off to avoid stuttering voice, and the benchmark figures are OpenBMB's own and not independently reproduced.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://periclinelabs.com/blog/introducing-bead-1" rel="noopener noreferrer">Pericline Labs releases Bead 1 Mini, a 50M-parameter open instruct model</a></h3>
+      <p class="src">Pericline Labs · 2026-12-27</p>
+      <p>Pericline Labs released Bead 1 Mini on Hugging Face under Apache 2.0. It is a 16-layer model of about 50M parameters, trained from scratch, in which layers 4 to 11 loop one to four times. The lab says this lets the tiny model reason better on math, code and word problems. It loads through the Transformers library, and the lab says it runs on any GPU and even some CPUs, suiting lightweight chat, routing and single-turn tool use.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach" rel="noopener noreferrer">Google confirms hackers stole Gemini 4 model code in cloud test-environment breach</a></h3>
+      <p class="src">BleepingComputer · 2026-12-29</p>
+      <p>In an SEC Form 8-K filing, Alphabet said an attacker breached a standalone cloud testing environment on December 24 and 25 by exploiting a vulnerability involving an employee credential. The attacker stole code from two publicly available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says there are no signs of model tampering, insider involvement or access to customer, user or training data. It also says its unreleased models were not accessed.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/halopsa-zero-day-halo2shell-exploited-one-day-after-disclosure/" rel="noopener noreferrer">HaloPSA zero-day Halo2Shell exploited one day after public disclosure</a></h3>
+      <p class="src">SecurityWeek · 2026-12-29</p>
+      <p>Researcher Sean Bales published a working exploit on December 27 for an unauthenticated remote code execution chain in HaloPSA, tracked as CVE-2026-160777. The exploit can create an administrator API key, reset the admin password and run programs on the server. Huntress observed 223 exploit requests from three IP addresses against one organization and found no evidence of code execution. Halo says hosted instances are patched, and it urges self-hosted customers to take instances offline and update to 2.250.115 or beta 2.264.9.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://undeadly.org/cgi?action=article;sid=20261228210003" rel="noopener noreferrer">OpenSSH 10.7 released, with more frequent releases planned amid AI-found bug reports</a></h3>
+      <p class="src">OpenBSD Journal · 2026-12-28</p>
+      <p>OpenSSH 10.7 was released on 2026-12-28 with strengthened cryptographic defaults and many bug fixes. The release notes say the team is receiving many security reports found by AI models or with AI help, and will make more frequent releases for now. They state that more changes were committed between 10.6 and 10.7 than in all of 2025. The notes also warn that a future release will start disabling compression in the server and more aggressively disable classical key-agreement schemes.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-infrared-class-carbon-based-molecules.html" rel="noopener noreferrer">JWST spectra give first infrared hint of cyano-substituted carbon molecules in the Jewel Bug Nebula</a></h3>
+      <p class="src">Phys.org · 2026-12-28</p>
+      <p>A Chapman University team led by Vincent Esposito used James Webb Space Telescope spectra of the planetary nebula NGC 7027. They report the first plausible infrared detection of CN-substituted polycyclic aromatic hydrocarbons outside a cold molecular cloud. These molecules had previously been detected only by radio observations. Laboratory spectra and quantum calculations were used to separate their infrared signatures from those of deuterated analogues. The identification is described as tentative, and two companion papers present the work.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.bioscience.com.pk/en/subject/astronomy/astronomers-found-2-gamma-ray-bursts-29-23-days-apart-and-one-galaxy-may-have-mirrored-them" rel="noopener noreferrer">Two gamma-ray bursts 29 days apart may be lensed images of a single explosion</a></h3>
+      <p class="src">BioScience · 2026-12-29</p>
+      <p>A team led by Péter Veres at the University of Alabama in Huntsville reports that GRB 251115A and GRB 251214B, recorded by Fermi 29.23 days apart, may be gravitationally lensed images of one burst. Both share the same four-pulse lightcurve, and the first is 3.14 times brighter across all tested energy bands. The team says a lensed pair could help estimate the universe's expansion rate. The analysis is an arXiv preprint and has not been peer reviewed.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/china-us-military-report-taiwan-pentagon-report-28b02624fff6da232ee2d16468519cfe" rel="noopener noreferrer">Pentagon report says China increased its capability to forcibly unify with Taiwan</a></h3>
+      <p class="src">AP News · 2026-12-30</p>
+      <p>An annual Pentagon assessment released Tuesday says China's military increased its pace of operations around Taiwan and its ability to forcibly unify with the island in 2025. The report says the People's Liberation Army ran exercises simulating elements of a blockade and ballistic-missile live-fire activities, the closest to Taiwan since 1996. It puts China's nuclear warhead stockpile at between 600 and 700, a slight increase. It says the military purges likely caused near-term problems for preparation, leadership and modernization.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-29">
   <h2><a href="#2026-12-29">2026-12-29</a></h2>
   <ol>
