@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->29 days, 290 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->30 days, 300 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2026-12-31">
+  <h2><a href="#2026-12-31">2026-12-31</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2026/12/30/run-windows-95-freedos-dos-games-and-more-on-esp32-p4-pc-board-with-espc386-x86-emulator/" rel="noopener noreferrer">ESPC386 emulator runs Windows 95 and FreeDOS on the Olimex ESP32-P4-PC</a></h3>
+      <p class="src">CNX Software · 2026-12-30</p>
+      <p>The ESPC386 emulator lets Olimex's ESP32-P4-PC board run Windows 95, Windows 3.1, FreeDOS 1.4 and DOS games such as Prince of Persia through x86 emulation. It builds on the tiny386 emulator and the SLJIT JIT library, and emulates a 486 with FPU, 16 MB of RAM, VGA, Sound Blaster 16 and AdLib. Output goes to an 800x480 panel or HDMI up to 1280x720, with USB keyboard and mouse support. Ethernet serves a web interface for managing disk images, but the emulated PC itself has no network on this board.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://blog.adafruit.com/2026/12/30/picolinux-linux-6-12-running-natively-on-a-stock-raspberry-pi-pico-2-w-520-kb-of-ram-no-psram-no-sd-card/" rel="noopener noreferrer">PicoLinux boots Linux 6.12 on a stock Raspberry Pi Pico 2 W with 520 KB of RAM</a></h3>
+      <p class="src">Adafruit Blog · 2026-12-30</p>
+      <p>Andrei-Alexandru Staicu has released PicoLinux, which runs Linux 6.12 natively on an unmodified Raspberry Pi Pico 2 W. The kernel executes in place from flash on the RP2350's Cortex-M33, with no PSRAM or SD card needed. It includes a shell, more than 200 commands, WiFi, an SSH server, a package manager, a C compiler and a small text web browser. Linux runs on core 0 while core 1 handles networking, USB and flash writes. A second image adds a character-based desktop, which is in public beta.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://news.flowsynt.com/llama-cpp-b13844-granite-docling-v2-anthropic-streaming-dfly2-2026-12-31/" rel="noopener noreferrer">llama.cpp builds b13841-b13844 add native HY4 Flash drafting and fix Anthropic-style streaming</a></h3>
+      <p class="src">FlowSynt News · 2026-12-31</p>
+      <p>Builds b13841 to b13844 of llama.cpp, merged on 30 December, add native DFly2 drafting for HY4 Flash, which the PR author measured at 282.27 tokens per second against a 201.26 baseline at four slots (1.40x). Build b13843 fixes the <code>/v1/messages</code> Anthropic-style stream so a dropped thinking block and a dropped first tool call no longer occur in the reported SDK case. Build b13844 adds coarse-only Granite Docling V2 support in <code>mtmd</code>. Another change removes an idle yield wakeup, measured at +2.80% output throughput on one RTX 5090 Windows setup.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/" rel="noopener noreferrer">Critical UI-TARS flaw (CVE-2026-81735) in ByteDance's open-source AI agent is exploited in attacks</a></h3>
+      <p class="src">SecurityWeek · 2026-12-30</p>
+      <p>SecurityWeek reports that attackers are exploiting CVE-2026-81735, a CVSS 10 missing-authentication flaw in UI-TARS, ByteDance's open-source GUI agent. When the MCP servers run in HTTP mode, <code>startServer.ts</code> listens on all network interfaces instead of localhost, as the documentation states. The command server exposes tools that let anyone who can connect run shell commands, and the filesystem server allows listing, reading and writing files. The fix exists in the source code but was never pushed to NPM, so the affected packages remain unpatched.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/" rel="noopener noreferrer">Zoho discloses customer data theft after two employees fall for social engineering</a></h3>
+      <p class="src">SecurityWeek · 2026-12-31</p>
+      <p>Zoho says two US-based employees in customer-facing roles were tricked into revealing work credentials, which an attacker used to copy customer records. The data potentially exposed includes names, job titles, email addresses, phone numbers and company details, plus subscription, contract, invoice, payment and renewal information and sales and support interaction records. Zoho says customer login credentials, data stored in its applications, and card or bank account numbers were not affected. The company says it has cut off the attacker's access, secured the accounts and is notifying authorities and affected customers.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/apprise-2-5-notification-tool-adds-20-new-integrations/" rel="noopener noreferrer">Apprise 2.5 adds 20 notification services and an <code>overflow=attach</code> option</a></h3>
+      <p class="src">Linuxiac · 2026-12-31</p>
+      <p>Apprise, a Python library and CLI for sending notifications to hundreds of services, has released version 2.5 with 20 new integrations, including Adafruit IO, Todoist Comms and swiftDialog on macOS. Appending <code>?overflow=attach</code> to a service URL makes Apprise send oversized messages as .txt, .md or .html attachments rather than truncating or splitting them. Several providers that returned HTTP 200 despite rejecting a message, such as Vonage and PushDeer, now report failure correctly. The release also fixes Matrix messages being dropped because of reused transaction IDs.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/calibre-web-automated-5-0-gives-its-self-hosted-e-book-server-a-major-overhaul/" rel="noopener noreferrer">Calibre-Web Automated 5.0 overhauls the self-hosted e-book server</a></h3>
+      <p class="src">Linuxiac · 2026-12-29</p>
+      <p>Calibre-Web Automated 5.0 brings a redesigned interface with virtual bookshelves, eight themes and an installable Progressive Web App. The developer reports that importing 10,000 EPUB files took about 70 seconds, compared with an estimated seven to eight hours on the 4.0.x series, thanks to a new library writer that uses SQL directly. The developer also says a stress test that froze the previous version within two minutes ran for over six hours without a freeze. New features include weekly series release tracking, per-user personal libraries with parental controls, and a metadata manager.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://phys.org/news/2026-12-astronauts-successfully-cooling-iss-nasa.html" rel="noopener noreferrer">Astronauts finish replacing the failed ISS cooling pump in a third spacewalk</a></h3>
+      <p class="src">Phys.org (AFP) · 2026-12-30</p>
+      <p>NASA astronaut Anil Menon and Canada's Joshua Kutryk completed installation of a new cooling pump on the International Space Station during a six-hour, 27-minute spacewalk, their third in a week. The pump replaced one that failed on 21 December. NASA's Mission Control said the station now has two functional cooling loops and that the pump passed initial checkout. Nonessential systems shut down to reduce the cooling load will be reactivated gradually. NASA stresses that the seven-person crew remained safe throughout.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-life-survive-mars-harsh-conditions.html" rel="noopener noreferrer">Perspective in PNAS Nexus outlines five ways life could survive on present-day Mars</a></h3>
+      <p class="src">Phys.org · 2026-12-30</p>
+      <p>A perspective published in PNAS Nexus by Dirk Schulze-Makuch and Kai Waldemar Finster explores five adaptation strategies that could let microbes persist on Mars, where temperatures run from -150 °C to +25 °C. The strategies include living underground or in lava tubes, alternating dormancy with brief metabolic activity, drawing water from vapor using hygroscopic salts, tolerating chlorate or perchlorate brines, and possibly alternative biochemistry. The authors say Martian life would almost certainly need to combine several of these, and no known Earth microbe has them all. They identify salt deposits, lava tubes and the deep subsurface as promising targets for future missions.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://www.bbc.com/news/articles/ckz66dxqwvqyo" rel="noopener noreferrer">Russia and Ukraine swap 700 more prisoners as a 48-hour new year ceasefire appears to hold</a></h3>
+      <p class="src">BBC News · 2026-12-31</p>
+      <p>BBC News reports that the second of three 48-hour Russia-Ukraine ceasefires took effect at 23:00 on Wednesday and appeared to hold overnight, with no air raid sirens in Kyiv or reports of frontline confrontation. Another 700 prisoners of war were released on Thursday, completing what the report calls the largest exchange so far. Ukrainian authorities say a further exchange of 500 prisoners is agreed for early January. Putin and Trump discussed the possibility of another round of peace talks in January, and a third truce is set for 6 and 7 January.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-30">
   <h2><a href="#2026-12-30">2026-12-30</a></h2>
   <ol>
