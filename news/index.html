@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->30 days, 300 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->31 days, 310 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2027-01-01">
+  <h2><a href="#2027-01-01">2027-01-01</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/31/a-look-inside-the-esp32-s3s-multi-die-package/" rel="noopener noreferrer">Teardown shows the ESP32-S3 package holds three separate dies</a></h3>
+      <p class="src">Hackaday · 2026-12-31</p>
+      <p>Hackaday reports that the YouTuber electronupdate opened an ESP32-S3 and found three dies in the package: the RF section, the digital logic and processor, and PSRAM. The article says using separate dies lets the RF die be reused across ESP32 variants while in-package flash and PSRAM amounts change at packaging time. The same video found about three times more GitHub projects targeting the ESP32-S3 than the ESP32-C3. The analysis also notes that optical microscopy is reaching its limits at resolving features of the main die.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://hackaday.com/2026/12/31/diy-e-paper-clamshell-typer/" rel="noopener noreferrer">DIY e-paper clamshell typer pairs an ESP32-S3 with a 4.26-inch display and 40-key keyboard</a></h3>
+      <p class="src">Hackaday · 2026-12-31</p>
+      <p>Hackaday reports that HVT Lab built a portable writing deck around an ESP32-S3, a 4.26-inch e-paper display, a 40-key mechanical keyboard and a 3D-printed clamshell case. The display uses partial refresh for a responsive feel, and the device autosaves to an SD card. A Wi-Fi mode lets content be managed from other computers, and the unit can also act as a Bluetooth keyboard. The builder added a rigid LED filament strip with adjustable brightness as a front light, and full documentation is published.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://www.corewire.ai/blog/minicpm-o-5-5-local" rel="noopener noreferrer">MiniCPM-o 5.5 voice and vision model can run locally on a 32 GB machine</a></h3>
+      <p class="src">Corewire · 2026-12-30</p>
+      <p>Corewire reports that openbmb open-sourced MiniCPM-o 5.5 on 29 December 2026 under Apache 2.0. It is a 35B-A3B mixture-of-experts model that handles text, images, live video and audio in and text and speech out. The 4-bit GGUF language model is 21.2 GB, or 24.7 GB with the vision, audio and speech parts. The article says the full voice experience needs openbmb's own llama.cpp-omni engine, while stock llama.cpp handles text and images only.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release" rel="noopener noreferrer">China Telecom open-sources Xing4.1-Flash, a 285B agentic MoE model under Apache 2.0</a></h3>
+      <p class="src">Pandaily · 2026-12-31</p>
+      <p>Pandaily reports that China Telecom's XingChen AGI Lab released Xing4.1-Flash weights on Hugging Face under Apache 2.0 on December 30. The sparse mixture-of-experts model has 285B total and 17B active parameters and a native 1M-token context, and the company says it was trained on 8,192 Ascend 910C chips. Converted safetensors weights can be loaded with Transformers, vLLM and SGLang. At BF16 the weights alone need about eight 80 GB GPUs, and the benchmark scores cited are the lab's own.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/" rel="noopener noreferrer">CISA flags third VMware vCenter flaw exploited in two months</a></h3>
+      <p class="src">SecurityWeek · 2026-12-31</p>
+      <p>SecurityWeek reports that CISA added CVE-2026-149566, an authenticated command injection in vCenter's sendmail workflow (CVSS 7.2), to its Known Exploited Vulnerabilities catalog on December 30. Exploitation requires network access and administrative privileges. Broadcom disclosed and patched the bug on December 17 in vCenter 9.1.2.0100, 9.0.2.0400 and 8.0 U3n, and no workarounds exist. CISA set a January 2, 2027 deadline for federal agencies to patch.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/nist-deprecates-ed25519-sets-timeline-for-rsa-retirement/" rel="noopener noreferrer">NIST deprecates Ed25519 and P-256 and sets a timeline for retiring RSA</a></h3>
+      <p class="src">Linuxiac · 2026-12-31</p>
+      <p>Linuxiac reports that NIST on December 30 deprecated elliptic-curve cryptography on curves under 384 bits, including P-256 and Ed25519, effective immediately, as part of an accelerated move to post-quantum cryptography. Existing Ed25519 SSH keys keep working, but after December 31, 2027 the algorithms will not be permitted for new protection. NIST plans to deprecate RSA and P-384 and larger curves after December 31, 2028. It recommends ML-KEM, ML-DSA and SLH-DSA as replacements.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/contour-0-9-terminal-emulator-makes-persistent-sessions-the-default/" rel="noopener noreferrer">Contour 0.9 terminal keeps shells alive after the window closes</a></h3>
+      <p class="src">Linuxiac · 2026-12-31</p>
+      <p>Contour 0.9 runs terminal sessions in a background daemon by default, so closing the window no longer ends the shells inside it. Users can connect to a daemon on another machine over SSH or TLS, and the daemon can be upgraded without interrupting running programs outside the Flatpak build. The release adds a workspace sidebar, a drop-down terminal, regex search and JSON-capable command-line controls. The previous behavior can be restored with <code>daemon: { mode: in_process }</code> in <code>contour.yml</code>.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-evidence-solar-neutrino-absorption-argon.html" rel="noopener noreferrer">DEAP-3600 reports first evidence of solar neutrino absorption on argon</a></h3>
+      <p class="src">Phys.org · 2026-12-31</p>
+      <p>The DEAP Collaboration reports six candidate events of solar electron-neutrino absorption on argon-40 in data from the DEAP-3600 detector, with fewer than one background event expected. The paper, published in Physical Review Letters, estimates an average cross section 2.4 times the reference prediction for neutrino energies of 12.0 to 14.5 MeV, with substantial uncertainty. The team says the idea came from a 1986 paper by R.S. Raghavan that proposed using the interaction to study low-energy neutrinos.</p>
+    </li>
+    <li>
+      <div class="kind">space</div>
+      <h3><a href="https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained/" rel="noopener noreferrer">NASA plans Artemis III SLS short stack tanking test no earlier than January 6</a></h3>
+      <p class="src">NASA · 2026-12-30</p>
+      <p>NASA says it will run a tanking test of the SLS short stack, the core stage and twin boosters, no earlier than January 6 after rolling it to Launch Pad 39B on December 28. Teams will load the core stage with liquid hydrogen and liquid oxygen to check redesigned quick disconnect interfaces and updated loading procedures. The test includes terminal count down to T-30 seconds and a recycle to T-10 minutes for more objectives. NASA says the Artemis III crew will test rendezvous and docking objectives in low Earth orbit.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/russia-ukraine-war-new-year-ceasefire-kyiv-fb1f9355495cc735fd996a8810320e53" rel="noopener noreferrer">Ukraine says Russian attacks killed six as both sides accuse each other of breaking New Year truce</a></h3>
+      <p class="src">AP News · 2027-01-01</p>
+      <p>AP reports that Ukraine's General Staff said Russian attacks killed six people and wounded 15 after a U.S.-brokered New Year ceasefire began. The truce runs until midnight Moscow time on January 2. Ukraine accused Russia of breaking it more than 5,700 times, largely with drones, while Russia's Defense Ministry said Ukrainian troops breached it more than 4,000 times. An earlier Christmas truce also collapsed amid mutual accusations, and a third is scheduled for January 6 to 8.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2026-12-31">
   <h2><a href="#2026-12-31">2026-12-31</a></h2>
   <ol>
