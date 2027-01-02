@@ -71,9 +71,75 @@
 <main>
   <nav class="site"><a href="/" class="home">0<span>c</span>0</a> <span class="grp"><a href="/#read" class="g" aria-current="true">read</a><span class="sep">›</span><a href="/news/" aria-current="page">news</a><a href="/links/">links</a></span> <a href="/#tools">tools</a> <a href="/#learn">learn</a> <a href="/#play">play</a></nav>
   <h1>n<span>e</span>ws</h1>
-  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->31 days, 310 stories<!-- /NEWS:COUNT --></span></p>
+  <p class="tag">// ten things worth reading, a new set every day since 2026-12-02 · <span id="count"><!-- NEWS:COUNT -->32 days, 320 stories<!-- /NEWS:COUNT --></span></p>
 
   <!-- NEWS:NEXT -->
+  <section class="day" id="2027-01-02">
+  <h2><a href="#2027-01-02">2027-01-02</a></h2>
+  <ol>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://www.cnx-software.com/2027/01/02/nucode-nu-54v-dk-nrf54l15-board-is-supported-by-an-open-source-zephyr-based-arduino-core/" rel="noopener noreferrer">NUCODE NU-54V DK brings the nRF54L15 to the Arduino IDE via a Zephyr-based core</a></h3>
+      <p class="src">CNX Software · 2027-01-02</p>
+      <p>NUCODE's NU-54V DK is a dev board built around Nordic's nRF54L15 wireless SoC, with a Cortex-M33 at up to 128 MHz, a RISC-V coprocessor, BLE 6.0 with Channel Sounding, Thread, Zigbee and Matter. The company has released an open-source Arduino core built on Nordic's nRF Connect SDK 3.4.2 and Zephyr 4.4.2, which it says offers in-IDE debugging, 25 libraries and 205 examples. The kit is listed at about $36, though CNX Software notes sales are currently suspended.</p>
+    </li>
+    <li>
+      <div class="kind">hardware</div>
+      <h3><a href="https://blog.adafruit.com/2026/12/30/espix-a-unix-like-kernel-runtime-environment-for-esp32/" rel="noopener noreferrer">espix: an MIT-licensed Unix-like kernel for the ESP32 that answers Linux syscalls</a></h3>
+      <p class="src">Adafruit Blog · 2026-12-30</p>
+      <p>Developer Roan Brand has released espix on GitHub, a Unix-like kernel and runtime for the ESP32 built on ESP-IDF and FreeRTOS. It has a shell, processes and a desktop served over VNC on boards with PSRAM, and programs can be written in C or Python. Because the kernel answers Linux system calls, ordinary C programs can be rebuilt for it, and htop, BusyBox, SQLite, MicroPython and Doom are already ported. Tailscale and WireGuard are supported, and the plan is to cover every ESP32 model, with the P4 next.</p>
+    </li>
+    <li>
+      <div class="kind">ai</div>
+      <h3><a href="https://openmodelweights.com/news/agnes-3-1-flash-pro-open-weights-20270101" rel="noopener noreferrer">Agnes 3.1 Flash and Pro open-weight models released with different licenses</a></h3>
+      <p class="src">Open Model Weights · 2027-01-01</p>
+      <p>Agnes AI published two multimodal mixture-of-experts checkpoints on December 31. Flash has about 42B parameters with 4.4B active and a 1,048,576-token context, and is licensed Apache 2.0; the publisher estimates about 84 GB of GPU memory plus about 41 GB of host memory. Pro has roughly 147B language-model parameters and needs about 345 GB of GPU memory, under the Qwen Community License 1.0 with commercial conditions. The benchmark figures come from the publisher's model cards, and no independent test was run.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://cybersecuritynews.com/foxit-microsoft-entra-id-breach/" rel="noopener noreferrer">Foxit admin console breach exposes customer Entra ID secrets used for sign-ins</a></h3>
+      <p class="src">Cyber Security News · 2027-01-01</p>
+      <p>Foxit says attackers who breached its Admin Console took client secrets used for directory synchronization, plus SAML single sign-on credentials, and used them for unauthorized Microsoft Entra sign-ins. Huntress reported more than 100 attempts, including 75 successful sign-ins, from <code>149.88.98[.]71</code>. Foxit's December 30 fix closed the vulnerability but did not revoke stolen secrets, so the company tells customers to delete all directory synchronization secrets in Entra and check service principal sign-in logs.</p>
+    </li>
+    <li>
+      <div class="kind">security</div>
+      <h3><a href="https://insight.tmcnet.com/insight/cloud-breach-exposes-thingsboard-customer-secrets-and-keys-977975" rel="noopener noreferrer">ThingsBoard Cloud breach exposes customer secrets, encryption keys and device credentials</a></h3>
+      <p class="src">TMC Insight · 2027-01-01</p>
+      <p>ThingsBoard says an attacker stole customer secrets, the keys protecting them, some device credentials and some AI assistant logs from its U.S. cloud region on December 31, 2026. The company says EU customer data and self-managed installations were not affected. It advises U.S. customers to rotate credentials in connected services such as GitHub and AWS, replace device credentials and API keys, and review logs. ThingsBoard suspects AI-assisted automation but has published no evidence, and its next update is due by January 10.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://linuxiac.com/arch-linux-releases-its-first-iso-for-2027-powered-by-linux-kernel-7-3-11" rel="noopener noreferrer">Arch Linux's January ISO ships Linux 7.3.11, systemd 263 and Plasma 6.8.4</a></h3>
+      <p class="src">Linuxiac · 2027-01-01</p>
+      <p>Arch Linux released ISO 2027.01.01 with Linux kernel 7.3.11, up from 7.3.6 in December's image. The month's updates include systemd 263, KDE Plasma 6.8.4 and GNOME 51.2. Linuxiac notes that Linux 7.3 was recently confirmed as the 2026 LTS kernel, supported through October 2028, while Arch's <code>linux-lts</code> package is still on the 6.18 branch. The 1.2 GB ISO is available from the project's website and mirrors.</p>
+    </li>
+    <li>
+      <div class="kind">tech</div>
+      <h3><a href="https://chipdispatch.com/articles/developer-boots-linux-on-nearly-every-68000-machine-after-m68k-cleanup" rel="noopener noreferrer">Developer says Linux now boots on nearly every 68000-family machine after m68k cleanup</a></h3>
+      <p class="src">Chip Dispatch · 2027-01-02</p>
+      <p>Kernel developer Daniel Palmer reported on the m68k mailing list that a cleanup of bit-rotted machine-specific code, done with help from Anthropic's Claude, lets Linux boot on most 68000-family machines with an MMU. That includes Sun-3, Macintosh and Palm Pilot hardware, and SMP now works. The work began as an attempt to boot a virtual Sun-3 in QEMU, and testing later moved to a roughly $100 FPGA card. A second developer confirmed a kernel boot on a real Sun3/60.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://phys.org/news/2026-12-astronomers-transiting-exocomet.html" rel="noopener noreferrer">TESS data doubles the known transiting exocomet systems from two to four</a></h3>
+      <p class="src">Phys.org · 2026-12-30</p>
+      <p>A paper led by Aislyn Bell of Johns Hopkins University, using TESS photometry, identified 79 transiting exocomet candidates around two stars with extreme debris disks. Asymmetric brightness dips consistent with comet dust tails account for 76 events around one star and three around the other. This doubles the known transiting exocomet systems from two to four. The paper is an arXiv preprint and has not been peer reviewed.</p>
+    </li>
+    <li>
+      <div class="kind">science</div>
+      <h3><a href="https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks" rel="noopener noreferrer">Dead bacteria can shift cells' circadian clocks by up to 12 hours, study finds</a></h3>
+      <p class="src">Ars Technica · 2027-01-01</p>
+      <p>A team led by Priya Crosby and Jacqueline Kimmey, at the University of Edinburgh and UC Santa Cruz, found that exposure to bacteria shifted the internal clocks of mouse cells by as much as 12 hours in lab dishes, even when the bacteria were dead. Human cells, plants and algae also responded, though less strongly, with seedlings and algae shifting by up to two hours. The team suggests microbes may be an unrecognized timekeeping cue. The work was done in cells, not whole organisms.</p>
+    </li>
+    <li>
+      <div class="kind">world</div>
+      <h3><a href="https://apnews.com/article/iran-us-israel-trump-khamenei-d9b59bdb470d0c2389b49999b4b51876" rel="noopener noreferrer">US and Israel launch new strikes on Iran, targeting senior leaders and nuclear sites</a></h3>
+      <p class="src">AP News · 2027-01-02</p>
+      <p>The Associated Press reports that the US and Israel launched new joint strikes on Iran on Saturday, targeting the supreme leader, other senior officials, and military and nuclear sites. It marks a return to major operations after a months-long lull in the 10-month-old war. The fate of Ayatollah Mojtaba Khamenei was not immediately known, according to AP's anonymous sources. Iran says it has retaliated, and officials on both sides indicated they are prepared for an extended campaign.</p>
+    </li>
+  </ol>
+  </section>
+
   <section class="day" id="2027-01-01">
   <h2><a href="#2027-01-01">2027-01-01</a></h2>
   <ol>
